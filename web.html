@@ -408,6 +408,41 @@
 
   .clarity-line{margin-top:8px!important;font-size:15px!important;line-height:1.7!important;color:var(--dim)!important}
   .clarity-line .tagchip{font-size:13.5px;padding:4px 11px;margin-right:6px}
+  /* 臨場改賠率即算 */
+  .live-odds-box{margin-top:12px;background:var(--surface);border:1.5px solid var(--border-soft);border-radius:18px;padding:12px 15px}
+  .live-odds-box.active{background:#fff8eb;border-color:#b08a3e}
+  .lo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
+  .lo-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14.5px;font-weight:700;color:var(--text)}
+  .lo-badge{background:#16233a;color:#fff;font-size:12.5px;font-weight:900;padding:3px 10px;border-radius:999px}
+  .live-odds-box.active .lo-badge{background:#b08a3e}
+  .lo-btns{display:flex;flex-wrap:wrap;gap:6px}
+  .lo-btn{min-height:40px;padding:7px 14px;border-radius:11px;font-size:14.5px;font-weight:900;cursor:pointer;border:1.5px solid var(--border);background:var(--surface2);color:var(--text)}
+  .lo-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lo-btn.reset{background:#fff;border-color:#b3402e;color:#b3402e}
+  .lo-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .lo-chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #d9c293;color:var(--text)}
+  .lo-chip.drop{border-color:#b3402e;color:#b3402e}
+  .lo-chip.drift{border-color:#2b4c9b;color:#2b4c9b}
+  .lo-drawer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--border)}
+  .lo-help{margin:0 0 10px;font-size:13.5px;color:var(--dim);line-height:1.55}
+  .lo-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:600px){.lo-grid{grid-template-columns:1fr 1fr}}
+  .lo-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border-soft);border-radius:12px}
+  .lo-row.changed{background:#fff4dc;border-color:#b08a3e}
+  .lo-who{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+  .lo-who .silk{width:30px;height:30px;font-size:13px;flex:none}
+  .lo-name{font-size:15px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+  .lo-orig{font-size:12px;color:var(--dim);font-weight:700}
+  .lo-ctrl{display:flex;align-items:center;gap:5px;flex:none}
+  .lo-delta{font-size:12px;font-weight:900;min-width:34px;text-align:right}
+  .lo-delta.drop{color:#b3402e}
+  .lo-delta.drift{color:#2b4c9b}
+  .lo-inp{width:76px;min-height:40px;padding:6px 8px;border:1.5px solid var(--border);border-radius:10px;font-size:16px;font-weight:900;text-align:right;background:#fff;color:var(--text)}
+  .lo-inp:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .lo-inp.bad{border-color:#b3402e;background:#fff0ee}
+  .lo-clr{min-width:32px;min-height:36px;padding:0;border:1px solid var(--border-soft);border-radius:9px;background:#fff;color:var(--dim);font-size:14px;font-weight:900;cursor:pointer}
+  .lo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  .lo-msg{font-size:13px;color:#b3402e;font-weight:700;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -1175,11 +1210,12 @@ function paceDistHtml(race,rows){
 }
 function oddsChartHtml(race,rows){
   var tracked=rows.filter(function(r){var h=ODDS_HISTORY[race.raceNo+"-"+r.no];return h&&h.length>=2;})
-    .sort(function(a,b){return a.odds-b.odds;}).slice(0,3);
+    .sort(function(a,b){return (a.odds==null?9999:a.odds)-(b.odds==null?9999:b.odds);}).slice(0,3);
   var head='<h4 style="margin:22px 0 0;font-size:17px;font-weight:900">賠率動向</h4>';
   if(tracked.length<2){
-    var byOdds=rows.slice().sort(function(a,b){return a.odds-b.odds;});
-    var maxM=Math.max.apply(null,rows.map(function(r){return r.pMarket||0;}).concat([0.01]));
+    var byOdds=rows.filter(function(r){return r.odds!=null;}).sort(function(a,b){return a.odds-b.odds;});
+    if(!byOdds.length)return "";
+    var maxM=Math.max.apply(null,byOdds.map(function(r){return r.pMarket||0;}).concat([0.01]));
     return head+'<p class="hint">賠率愈低，市場愈睇好。</p>'
       +'<div class="field-chart">'+byOdds.map(function(r,i){
           return '<div class="field-row"><span class="rk mono">'+(i+1)+'</span>'
@@ -1370,17 +1406,168 @@ function exportCsv(race,rows){
   URL.revokeObjectURL(url);
 }
 
-var state={raceNo:1,tab:"focus",betType:"quinella",showOneClick:false,openNo:null,selectedNo:null,search:"",compareA:null,compareB:null};
+var state={raceNo:1,tab:"focus",betType:"quinella",showOneClick:false,showOddsEditor:false,openNo:null,selectedNo:null,search:"",compareA:null,compareB:null};
+var LIVE_OVERRIDES={};
 var MODEL={};
+function effectiveRaceFor(race){
+  var ov=LIVE_OVERRIDES[race.raceNo];
+  if(!ov||!Object.keys(ov).length)return race;
+  var clone={};for(var k in race)clone[k]=race[k];
+  clone.runners=race.runners.map(function(r){
+    var nr={};for(var rk in r)nr[rk]=r[rk];
+    if(ov[r.no]!=null&&ov[r.no]>1)nr.odds=ov[r.no];
+    return nr;
+  });
+  return clone;
+}
+function buildRaceModel(race){
+  var eff=effectiveRaceFor(race);
+  var rows=modelForRace(eff);
+  MODEL[race.raceNo]={race:eff,origRace:race,rows:rows,dist:null,
+    hasOdds:rows.some(function(r){return r.odds!=null;}),
+    byModel:rows.slice().sort(function(a,b){return b.pModel-a.pModel;})};
+}
 /* 玩法概率懶計算：開頁只計每場勝率（平），九種玩法嘅排列組合
    （四重彩每場過萬個結果）等用家撳入嗰場「玩法」先計嗰一場，
    計完快取喺 MODEL，之後轉玩法／一鍵／返嚟同一場都唔使重計。 */
-RACES.forEach(function(race){
-  var rows=modelForRace(race);
-  MODEL[race.raceNo]={race:race,rows:rows,dist:null,
-    hasOdds:rows.some(function(r){return r.odds!=null;}),
-    byModel:rows.slice().sort(function(a,b){return b.pModel-a.pModel;})};
-});
+RACES.forEach(buildRaceModel);
+function recomputeRaceModel(raceNo){
+  var base=RACES.filter(function(x){return x.raceNo===raceNo;})[0];
+  if(!base)return;
+  buildRaceModel(base);
+  renderOverview();
+  renderRace();
+}
+function liveOddsBoxHtml(raceNo){
+  var m=MODEL[raceNo],orig=m.origRace||m.race;
+  var ov=LIVE_OVERRIDES[raceNo]||{};
+  var changedNos=Object.keys(ov).map(Number).sort(function(a,b){return a-b;});
+  var active=changedNos.length>0;
+  var byNo={};orig.runners.forEach(function(r){byNo[r.no]=r;});
+  var chips=changedNos.map(function(no){
+    var r=byNo[no];if(!r)return "";
+    var o0=r.odds,o1=ov[no];
+    var cls=o0!=null?(o1<o0?"drop":o1>o0?"drift":""):"";
+    var arr=o0!=null?(o1<o0?"↓":o1>o0?"↑":""):"";
+    return '<span class="lo-chip '+cls+' mono">#'+no+' '+esc(r.horseZh)+' '
+      +(o0!=null?o0.toFixed(1)+'→':'')+o1.toFixed(1)+arr+'</span>';
+  }).join("");
+  var out='<section class="live-odds-box'+(active?' active':'')+'" id="liveOddsBox" aria-label="臨場改賠率即算">'
+    +'<div class="lo-bar"><div class="lo-status">'
+    +'<span class="lo-badge">'+(active?'臨場重算中':'臨場工具')+'</span>'
+    +'<span>'+(active?('已改 '+changedNos.length+' 匹賠率，勝率與 9 種玩法已即時重算（僅限本機預覽，不影響帳本）'):'開跑前見到臨場落飛／回飛？改賠率即可即時重算')+'</span>'
+    +'</div><div class="lo-btns">'
+    +'<button type="button" class="lo-btn'+(state.showOddsEditor?'':' primary')+'" id="loToggleBtn">'
+    +(state.showOddsEditor?'收起輸入框':(active?'再改賠率':'臨場改賠率即算'))+'</button>'
+    +(active?'<button type="button" class="lo-btn reset" id="loResetTopBtn">還原同步賠率</button>':'')
+    +'</div></div>';
+  if(active)out+='<div class="lo-chips">'+chips+'</div>';
+  if(state.showOddsEditor){
+    var ordered=orig.runners.slice().sort(function(a,b){return a.no-b.no;});
+    out+='<div class="lo-drawer">'
+      +'<p class="lo-help">只需修改有變動的馬匹（留空或按 ✕ 代表沿用同步賠率；賠率須大於 1.0）。按「套用並即時重算」即更新全場勝率與 9 種玩法。</p>'
+      +'<div class="lo-actions" style="margin-top:0;margin-bottom:10px">'
+      +'<button type="button" class="lo-btn primary" id="loApplyTopBtn">套用並即時重算</button>'
+      +'<button type="button" class="lo-btn reset" id="loResetMidBtn">還原同步賠率</button>'
+      +'</div>'
+      +'<div class="lo-grid">'+ordered.map(function(r){
+        var cur=ov[r.no];
+        var origTxt=r.odds!=null?r.odds.toFixed(1):"—";
+        var dTxt="",dCls="";
+        if(cur!=null&&r.odds!=null&&Math.abs(cur-r.odds)>=0.05){
+          if(cur<r.odds){dTxt="↓落飛";dCls="drop";}
+          else{dTxt="↑回飛";dCls="drift";}
+        }
+        return '<div class="lo-row'+(cur!=null?' changed':'')+'" data-lo-row="'+r.no+'">'
+          +'<div class="lo-who">'+silk(r.no)+'<div><div class="lo-name">'+esc(r.horseZh)+'</div>'
+          +'<div class="lo-orig mono">同步 '+origTxt+' 倍</div></div></div>'
+          +'<div class="lo-ctrl">'
+          +'<span class="lo-delta '+dCls+'" data-lo-delta="'+r.no+'">'+dTxt+'</span>'
+          +'<input type="number" class="lo-inp mono" inputmode="decimal" step="0.1" min="1.1" max="999" '
+          +'data-lo-no="'+r.no+'" data-lo-orig="'+(r.odds!=null?r.odds:'')+'" '
+          +'placeholder="'+origTxt+'" value="'+(cur!=null?cur:'')+'" aria-label="'+r.no+'號 '+esc(r.horseZh)+' 臨場賠率" />'
+          +'<button type="button" class="lo-clr" data-lo-clr="'+r.no+'" title="還原同步賠率" aria-label="還原 '+r.no+'號賠率">✕</button>'
+          +'</div></div>';
+      }).join("")+'</div>'
+      +'<div class="lo-actions">'
+      +'<button type="button" class="lo-btn primary" id="loApplyBotBtn">套用並即時重算</button>'
+      +'<button type="button" class="lo-btn reset" id="loResetBotBtn">還原同步賠率</button>'
+      +'</div><div id="loMsg" class="lo-msg" aria-live="polite"></div></div>';
+  }
+  out+='</section>';
+  return out;
+}
+function bindLiveOddsEvents(raceNo){
+  var tog=document.getElementById("loToggleBtn");
+  if(tog)tog.addEventListener("click",function(){state.showOddsEditor=!state.showOddsEditor;renderRace();});
+  function doReset(){
+    delete LIVE_OVERRIDES[raceNo];
+    state.showOddsEditor=false;
+    recomputeRaceModel(raceNo);
+  }
+  function doApply(){
+    var next={},bad=0;
+    Array.prototype.forEach.call(document.querySelectorAll(".lo-inp"),function(inp){
+      var raw=inp.value.trim();
+      if(!raw)return;
+      var v=parseFloat(raw),orig=parseFloat(inp.getAttribute("data-lo-orig"));
+      if(!isFinite(v)||v<=1.0){bad++;inp.classList.add("bad");return;}
+      inp.classList.remove("bad");
+      if(!isFinite(orig)||Math.abs(v-orig)>=0.005)next[+inp.getAttribute("data-lo-no")]=Math.round(v*100)/100;
+    });
+    if(bad>0){
+      var msg=document.getElementById("loMsg");
+      if(msg)msg.textContent="有 "+bad+" 格輸入無效（賠率必須大於 1.0），請更正或清空留空。";
+      return;
+    }
+    if(Object.keys(next).length)LIVE_OVERRIDES[raceNo]=next;
+    else delete LIVE_OVERRIDES[raceNo];
+    state.showOddsEditor=false;
+    recomputeRaceModel(raceNo);
+  }
+  ["loResetTopBtn","loResetMidBtn","loResetBotBtn"].forEach(function(id){
+    var b=document.getElementById(id);if(b)b.addEventListener("click",doReset);
+  });
+  ["loApplyTopBtn","loApplyBotBtn"].forEach(function(id){
+    var b=document.getElementById(id);if(b)b.addEventListener("click",doApply);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".lo-inp"),function(inp){
+    inp.addEventListener("input",function(){
+      var no=inp.getAttribute("data-lo-no"),raw=inp.value.trim();
+      var orig=parseFloat(inp.getAttribute("data-lo-orig"));
+      var row=document.querySelector('[data-lo-row="'+no+'"]');
+      var del=document.querySelector('[data-lo-delta="'+no+'"]');
+      if(!raw){
+        inp.classList.remove("bad");
+        if(row)row.classList.remove("changed");
+        if(del){del.textContent="";del.className="lo-delta";}
+        return;
+      }
+      var v=parseFloat(raw);
+      if(!isFinite(v)||v<=1.0){
+        inp.classList.add("bad");
+        if(del){del.textContent="無效";del.className="lo-delta drop";}
+        return;
+      }
+      inp.classList.remove("bad");
+      var diff=isFinite(orig)?(v-orig):0;
+      if(row)row.classList.toggle("changed",!isFinite(orig)||Math.abs(diff)>=0.005);
+      if(del){
+        if(isFinite(orig)&&diff<=-0.05){del.textContent="↓落飛";del.className="lo-delta drop";}
+        else if(isFinite(orig)&&diff>=0.05){del.textContent="↑回飛";del.className="lo-delta drift";}
+        else{del.textContent="";del.className="lo-delta";}
+      }
+    });
+    inp.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();doApply();}});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".lo-clr"),function(btn){
+    btn.addEventListener("click",function(){
+      var no=btn.getAttribute("data-lo-clr");
+      var inp=document.querySelector('.lo-inp[data-lo-no="'+no+'"]');
+      if(inp){inp.value="";inp.dispatchEvent(new Event("input"));}
+    });
+  });
+}
 function distForRace(raceNo){
   var m=MODEL[raceNo];
   if(!m.dist)m.dist=betDistributions(m.rows);
@@ -1403,7 +1590,7 @@ function renderTabs(){
 function applyTab(){
   var view=document.getElementById("raceView");
   Array.prototype.forEach.call(view.children,function(el){
-    if(el.classList.contains("race-head")){el.hidden=false;return;}
+    if(el.classList.contains("race-head")||el.classList.contains("live-odds-box")){el.hidden=false;return;}
     if(el.classList.contains("top3")){el.hidden=state.tab!=="focus";return;}
     var t=TAB_OF[el.getAttribute("aria-label")];
     el.hidden=t?state.tab!==t:false;
@@ -1420,14 +1607,14 @@ function renderOverview(){
     var top=MODEL[race.raceNo].byModel[0];
     var second=MODEL[race.raceNo].byModel[1],third=MODEL[race.raceNo].byModel[2];
     var hasOdds=MODEL[race.raceNo].hasOdds;
-    var fav=hasOdds?MODEL[race.raceNo].rows.slice().sort(function(a,b){return a.odds-b.odds;})[0]:null;
+    var fav=hasOdds?MODEL[race.raceNo].rows.filter(function(r){return r.odds!=null;}).sort(function(a,b){return a.odds-b.odds;})[0]:null;
     return '<button type="button" class="ov-card" data-race="'+race.raceNo+'" aria-label="睇第 '+race.raceNo+' 場">'
       +'<div class="ov-top"><span class="ov-race">第 '+race.raceNo+' 場 · '+esc(race.name)+'</span><span class="ov-time mono">'+race.postTime+'</span></div>'
       +'<div class="ov-meta">'+esc(race.cls)+' · '+race.dist+' 米 · '+esc(surfaceText(race))+' · '+race.runners.length+' 匹</div>'
       +(function(){var c=raceClarity(MODEL[race.raceNo].rows),pl=paceLabel(race.raceNo);return '<div class="ov-pace">'+(pl?'步速：'+pl+' · ':'')+'形勢：'+c.label+'</div>';})()
       +'<div class="ov-pick">機率排名第 1 位 <b>'+top.no+' 號 '+esc(top.horseZh)+'</b> <span class="ov-pct mono">估計勝率 '+pct(top.pModel)+'</span><br>'
       +'<span style="color:var(--dim);font-size:13.5px">騎師 '+esc(top.jockey)+' · 練馬師 '+esc(top.trainer)+(top.rating!=null?' · 評分 '+top.rating:'')+'</span><br>'
-      +(hasOdds?'<span style="font-size:13.5px;font-weight:700;color:var(--accent-bright)">大熱 '+fav.no+' 號 '+esc(fav.horseZh)+' · 賠率 '+fav.odds.toFixed(1)+'</span>':'')
+      +(hasOdds&&fav?'<span style="font-size:13.5px;font-weight:700;color:var(--accent-bright)">大熱 '+fav.no+' 號 '+esc(fav.horseZh)+' · 賠率 '+fav.odds.toFixed(1)+'</span>':'')
       +'<div class="ov-top3">第 2 位 '+second.no+' 號 '+esc(second.horseZh)+' '+pct(second.pModel)
       +' · 第 3 位 '+third.no+' 號 '+esc(third.horseZh)+' '+pct(third.pModel)+'</div>'
       +'</div>'
@@ -1435,7 +1622,7 @@ function renderOverview(){
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll(".ov-card"),function(btn){
     btn.addEventListener("click",function(){
-      state.raceNo=+btn.getAttribute("data-race");state.tab="focus";state.openNo=null;state.showOneClick=false;state.selectedNo=null;state.search="";state.compareA=null;state.compareB=null;
+      state.raceNo=+btn.getAttribute("data-race");state.tab="focus";state.openNo=null;state.showOneClick=false;state.showOddsEditor=false;state.selectedNo=null;state.search="";state.compareA=null;state.compareB=null;
       renderTabs();renderPicker();renderRace();scrollToContent();
     });
   });
@@ -1447,7 +1634,7 @@ function renderPicker(){
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll(".race-btn"),function(btn){
     btn.addEventListener("click",function(){
-      state.raceNo=+btn.getAttribute("data-race");state.openNo=null;state.showOneClick=false;state.selectedNo=null;state.search="";state.compareA=null;state.compareB=null;
+      state.raceNo=+btn.getAttribute("data-race");state.openNo=null;state.showOneClick=false;state.showOddsEditor=false;state.selectedNo=null;state.search="";state.compareA=null;state.compareB=null;
       renderPicker();renderRace();scrollToContent();
     });
   });
@@ -1474,6 +1661,7 @@ function renderRace(){
     +PACE_RACES[race.raceNo].line+'</p>':"")
     +(function(){var c=raceClarity(rows);return '<p class="clarity-line"><span class="tagchip '+c.tone+'">場次形勢：'+c.label+'</span>'+esc(c.detail)+'</p>';})()
     +'</div></div>';
+  html+=liveOddsBoxHtml(race.raceNo);
 
   html+='<div class="top3">'+top3.map(function(r,i){
     var ri=shortReason(r,race.raceNo,rows);
@@ -1494,7 +1682,8 @@ function renderRace(){
 
   
   if(m.hasOdds){
-    var byOdds=rows.slice().sort(function(a,b){return a.odds-b.odds;});
+    var byOdds=rows.filter(function(r){return r.odds!=null;}).sort(function(a,b){return a.odds-b.odds;});
+    if(byOdds.length){
     var favH=byOdds[0],coldH=byOdds[byOdds.length-1];
     var maxMarket=Math.max.apply(null,rows.map(function(r){return r.pMarket||0;}).concat([0.01]));
     var heatTags=["大熱","次熱","三熱"];
@@ -1510,6 +1699,7 @@ function renderRace(){
       +'<p class="spread-line">大熱 <b>'+favH.no+' 號 '+esc(favH.horseZh)+' 估計勝率 '+pct(favH.pModel)+'</b>'
       +'，最冷 <b>'+coldH.no+' 號 '+esc(coldH.horseZh)+' 賠率 '+coldH.odds.toFixed(1)+'、估計勝率 '+pct(coldH.pModel)+'</b>。</p>'
       +'</section>';
+    }
   }
 
   
@@ -1669,6 +1859,7 @@ function renderRace(){
 
   document.getElementById("raceView").innerHTML=html;
   applyTab();
+  bindLiveOddsEvents(race.raceNo);
 
   Array.prototype.forEach.call(document.querySelectorAll(".bet-btn"),function(btn){
     btn.addEventListener("click",function(){state.betType=btn.getAttribute("data-bet");renderRace();});
