@@ -64,17 +64,20 @@
   .race-btn:hover{border-color:var(--border-strong);background:#fff}
   .race-btn .rn{display:block;font-size:14.5px;font-weight:800;line-height:1.15}
   .race-btn .rt{display:block;font-size:11px;color:var(--dim);margin-top:2px;font-weight:600}
+  .race-btn.done{background:#f2faf5;border-color:rgba(15,107,70,.22)}
+  .race-btn.done .rt{color:var(--accent-bright);font-weight:700}
+  .race-btn .rdone{font-style:normal;color:var(--accent);font-size:11.5px;margin-left:2px}
   .race-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;
     box-shadow:0 2px 8px rgba(15,107,70,.26)}
-  .race-btn[aria-pressed="true"] .rt{color:rgba(255,255,255,.85)}
+  .race-btn[aria-pressed="true"] .rt,.race-btn[aria-pressed="true"] .rdone{color:rgba(255,255,255,.9)}
 
-  .tab-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:8px;
+  .tab-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:8px;
     background:#eaf0ed;padding:3px;border-radius:12px}
-  .tab-btn{background:transparent;border:none;border-radius:9px;padding:6px 4px;
+  .tab-btn{background:transparent;border:none;border-radius:9px;padding:6px 2px;
     color:var(--dim);min-height:40px;text-align:center}
   .tab-btn:hover{color:var(--text)}
-  .tab-btn .tl{display:block;font-size:14px;font-weight:800;line-height:1.15}
-  .tab-btn .ts{display:block;font-size:10.5px;color:var(--faint);margin-top:1px;font-weight:600}
+  .tab-btn .tl{display:block;font-size:13.5px;font-weight:800;line-height:1.15}
+  .tab-btn .ts{display:block;font-size:10px;color:var(--faint);margin-top:1px;font-weight:600}
   .tab-btn[aria-pressed="true"]{background:#fff;color:var(--accent);
     box-shadow:0 1px 3px rgba(15,23,42,.1)}
   .tab-btn[aria-pressed="true"] .ts{color:var(--accent-bright)}
@@ -418,6 +421,84 @@
   .cmp-row .ca{text-align:right;font-weight:700;min-width:0;overflow-wrap:anywhere}
   .cmp-row .cb{text-align:left;font-weight:700;min-width:0;overflow-wrap:anywhere}
   .cmp-win{color:var(--accent);font-weight:900}
+  .res-card{margin-top:12px;background:var(--surface);border:1.5px solid rgba(15,107,70,.26);
+    border-radius:18px;padding:15px 16px;box-shadow:var(--shadow)}
+  .res-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+  .res-title{display:flex;align-items:center;gap:8px;margin:0;font-size:17px;font-weight:800;letter-spacing:-.015em;color:var(--text)}
+  .res-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+  .res-pill{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;
+    background:var(--accent);color:#fff;white-space:nowrap}
+  .res-pill.seal{background:var(--surface2);color:var(--dim);border:1px solid var(--border-strong);font-weight:700}
+  .podium-grid{display:grid;grid-template-columns:1fr;gap:7px;margin-top:11px}
+  @media(min-width:680px){.podium-grid{grid-template-columns:1fr 1fr}}
+  .podium-item{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:9px 11px;border-radius:13px;background:var(--surface2);border:1px solid var(--border-soft)}
+  .podium-item.p1{background:#f2faf5;border-color:rgba(15,107,70,.26)}
+  .podium-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+  .podium-left .silk{width:30px;height:30px;flex:none}
+  .podium-left .silk span{font-size:12px}
+  .pos-medal{flex:none;width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:900;background:#e2e8f0;color:#334155}
+  .podium-item.p1 .pos-medal{background:var(--accent);color:#fff}
+  .podium-item.p2 .pos-medal{background:#1e293b;color:#fff}
+  .podium-item.p3 .pos-medal{background:#92400e;color:#fff}
+  .podium-nm{font-size:15px;font-weight:800;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .podium-right{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+  .podium-sp{font-size:13px;font-weight:800;color:var(--text)}
+  .podium-mr{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#fff;border:1px solid var(--border-strong);color:var(--dim)}
+  .podium-mr.hit{background:var(--accent-soft);border-color:rgba(15,107,70,.28);color:var(--accent-bright);font-weight:800}
+  .div-sec{margin-top:12px;padding-top:11px;border-top:1px solid var(--border-soft)}
+  .div-kicker{font-size:12px;font-weight:800;color:var(--dim);margin-bottom:7px;display:flex;justify-content:space-between}
+  .div-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  @media(min-width:680px){.div-grid{grid-template-columns:repeat(4,1fr)}}
+  .div-tile{background:var(--surface2);border:1px solid var(--border-soft);border-radius:11px;padding:8px 10px}
+  .div-pool{font-size:11.5px;font-weight:800;color:var(--accent-bright)}
+  .div-lines{margin-top:3px;display:grid;gap:2px;font-size:12.5px;line-height:1.35}
+  .div-line{display:flex;justify-content:space-between;gap:6px}
+  .div-comb{color:var(--dim);font-weight:700}
+  .div-pay{color:var(--text);font-weight:900}
+  details.div-more{margin-top:7px;background:var(--surface2);border:1px solid var(--border-soft);border-radius:11px;padding:0 11px}
+  details.div-more summary{cursor:pointer;list-style:none;padding:8px 0;font-size:12.5px;font-weight:700;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+  details.div-more summary::-webkit-details-marker{display:none}
+  details.div-more summary:after{content:"展開 ▾";color:var(--accent);font-weight:800;font-size:12px}
+  details.div-more[open] summary:after{content:"收起 ▴"}
+  .div-exotic-list{padding-bottom:9px;display:grid;gap:4px;border-top:1px solid var(--border-soft);padding-top:7px}
+  .div-exotic-row{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+  .rv-box{margin-top:12px;background:#f5faf7;border:1px solid rgba(15,107,70,.2);border-radius:14px;padding:12px 13px}
+  .rv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+  .rv-head b{font-size:14px;font-weight:800;color:var(--accent-bright)}
+  .rv-chips{display:flex;flex-wrap:wrap;gap:5px}
+  .rv-chip{font-size:11.5px;font-weight:800;padding:2.5px 8px;border-radius:999px;
+    background:#fff;border:1px solid var(--border-strong);color:var(--dim)}
+  .rv-chip.hit{background:var(--accent);border-color:var(--accent);color:#fff}
+  .rv-chip.good{background:var(--accent-soft);border-color:rgba(15,107,70,.28);color:var(--accent-bright)}
+  .rv-chip.miss{background:var(--amber-soft);border-color:rgba(180,83,9,.25);color:var(--amber)}
+  .rv-text{margin:7px 0 0;font-size:13.5px;line-height:1.62;color:var(--text)}
+  .rv-foot{margin-top:9px;display:flex;justify-content:flex-end}
+  .fin-pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:2.5px 8px;border-radius:999px;white-space:nowrap}
+  .fin-pill.p1{background:#fef3c7;border:1px solid #f59e0b;color:#92400e}
+  .fin-pill.p2{background:#e2e8f0;border:1px solid #94a3b8;color:#1e293b}
+  .fin-pill.p3{background:#ffedd5;border:1px solid #fdba74;color:#9a3412}
+  .fin-pill.p4{background:var(--surface2);border:1px solid var(--border-strong);color:var(--dim)}
+  .win-hit{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;
+    background:var(--accent);color:#fff;margin-left:6px;vertical-align:1px;white-space:nowrap}
+  .combo.won,.oc-item.won{border-color:rgba(15,107,70,.42);background:#eefaf3}
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  @media(min-width:680px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+  .kpi-tile{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 13px}
+  .kpi-tile.hi{background:#f2faf5;border-color:rgba(15,107,70,.24)}
+  .kpi-lbl{font-size:12px;font-weight:700;color:var(--dim)}
+  .kpi-val{font-size:24px;font-weight:900;color:var(--text);line-height:1.15;margin-top:4px;letter-spacing:-.02em}
+  .kpi-tile.hi .kpi-val{color:var(--accent)}
+  .kpi-sub{font-size:11.5px;font-weight:600;color:var(--dim);margin-top:3px}
+  .rv-list{display:grid;gap:9px;margin-top:12px}
+  .rv-item{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 13px}
+  .rv-item-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+  .rv-item-title{font-size:15px;font-weight:800;color:var(--text)}
+  .rv-podium-line{margin-top:6px;font-size:13px;font-weight:700;color:var(--text);line-height:1.5}
+  .rv-picks-line{margin-top:4px;font-size:12.5px;color:var(--dim);line-height:1.6}
+  .rv-picks-line b.hit{display:inline-block;white-space:nowrap;color:var(--accent-bright);background:var(--accent-soft);padding:1px 6px;border-radius:6px}
+  .tr-seal{font-size:11px;color:var(--faint);margin-top:4px}
   footer{margin-top:24px;border-top:1px solid var(--border);padding-top:14px;font-size:12.5px;line-height:1.75;color:var(--dim)}
   footer strong{color:var(--text)}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -447,10 +528,12 @@
       <button type="button" class="tab-btn" data-tab="field" aria-pressed="false"><span class="tl">全場</span><span class="ts">逐匹睇</span></button>
       <button type="button" class="tab-btn" data-tab="detail" aria-pressed="false"><span class="tl">拆解</span><span class="ts">圖表拆解</span></button>
       <button type="button" class="tab-btn" data-tab="bets" aria-pressed="false"><span class="tl">玩法</span><span class="ts">九種玩法</span></button>
+      <button type="button" class="tab-btn" data-tab="review" aria-pressed="false"><span class="tl">覆盤</span><span class="ts">賽果往績</span></button>
     </div>
   </div>
 
   <div id="raceView"></div>
+  <div id="reviewPanel" hidden></div>
 
   <details class="fold">
     <summary><span>全日各場一覽<span class="sum-sub">頭 4 位速睇</span></span></summary>
@@ -1398,27 +1481,57 @@ function exportCsv(race,rows){
   URL.revokeObjectURL(url);
 }
 
-var state={raceNo:1,tab:"focus",betType:"quinella",showOneClick:false,showOddsEditor:false,openNo:null,selectedNo:null,search:"",compareA:null,compareB:null};
+var state={raceNo:1,userPickedRace:false,tab:"focus",betType:"quinella",showOneClick:false,showOddsEditor:false,openNo:null,selectedNo:null,search:"",compareA:null,compareB:null};
 var MEETING_META={"date":"2027-01-01","venue":"ST"};
+var RACE_RESULTS={"1":{"status":"RESULT","top4":[{"pos":1,"no":10,"name":"果然僥倖","sp":7.5},{"pos":2,"no":8,"name":"增旺","sp":3.7},{"pos":3,"no":11,"name":"建測精英","sp":9.9},{"pos":4,"no":9,"name":"紅衣財神","sp":44.0}],"dividends":[{"comb":"10","payout":"75.50","pool":"獨贏"},{"comb":"10","payout":"24.50","pool":"位置"},{"comb":"8","payout":"15.50","pool":"位置"},{"comb":"11","payout":"25.00","pool":"位置"},{"comb":"8,10","payout":"145.50","pool":"連贏"},{"comb":"8,10","payout":"56.00","pool":"位置Q"},{"comb":"10,11","payout":"111.00","pool":"位置Q"},{"comb":"8,11","payout":"58.50","pool":"位置Q"},{"comb":"10,8","payout":"296.00","pool":"二重彩"},{"comb":"10,8,11","payout":"1,929.00","pool":"三重彩"},{"comb":"8,10,11","payout":"355.00","pool":"單T"},{"comb":"8,9,10,11","payout":"2,824.00","pool":"四連環"},{"comb":"10,8,11,9","payout":"35,958.00","pool":"四重彩"}]},"2":{"status":"RESULT","top4":[{"pos":1,"no":6,"name":"騰雲絕影","sp":4.6},{"pos":2,"no":1,"name":"丙午傳奇","sp":1.9},{"pos":3,"no":10,"name":"跨境駿馬","sp":19.0},{"pos":4,"no":13,"name":"美好夢想","sp":18.0}],"dividends":[{"comb":"6","payout":"46.50","pool":"獨贏"},{"comb":"6","payout":"15.00","pool":"位置"},{"comb":"1","payout":"12.00","pool":"位置"},{"comb":"10","payout":"43.50","pool":"位置"},{"comb":"1,6","payout":"46.50","pool":"連贏"},{"comb":"1,6","payout":"21.50","pool":"位置Q"},{"comb":"6,10","payout":"92.50","pool":"位置Q"},{"comb":"1,10","payout":"90.00","pool":"位置Q"},{"comb":"6,1","payout":"131.00","pool":"二重彩"},{"comb":"6,1,10","payout":"834.00","pool":"三重彩"},{"comb":"1,6,10","payout":"169.00","pool":"單T"},{"comb":"1,6,10,13","payout":"494.00","pool":"四連環"},{"comb":"6,1,10,13","payout":"5,866.00","pool":"四重彩"}]},"3":{"status":"RESULT","top4":[{"pos":1,"no":5,"name":"櫻花酒杯","sp":11.0},{"pos":2,"no":7,"name":"千帆駒","sp":5.9},{"pos":3,"no":3,"name":"超輕鬆","sp":15.0},{"pos":4,"no":1,"name":"包裝戰仕","sp":1.3}],"dividends":[{"comb":"5","payout":"112.50","pool":"獨贏"},{"comb":"5","payout":"19.50","pool":"位置"},{"comb":"7","payout":"15.00","pool":"位置"},{"comb":"3","payout":"19.00","pool":"位置"},{"comb":"5,7","payout":"207.00","pool":"連贏"},{"comb":"5,7","payout":"42.50","pool":"位置Q"},{"comb":"3,5","payout":"85.50","pool":"位置Q"},{"comb":"3,7","payout":"42.00","pool":"位置Q"},{"comb":"5,7","payout":"398.00","pool":"二重彩"},{"comb":"5,7,3","payout":"2,842.00","pool":"三重彩"},{"comb":"3,5,7","payout":"476.00","pool":"單T"},{"comb":"1,3,5,7","payout":"58.00","pool":"四連環"},{"comb":"5,7,3,1","payout":"4,498.00","pool":"四重彩"}]},"4":{"status":"RESULT","top4":[{"pos":1,"no":13,"name":"滿洛城","sp":8.1},{"pos":2,"no":1,"name":"傲聖","sp":17.0},{"pos":3,"no":4,"name":"喜豐年","sp":3.7},{"pos":4,"no":14,"name":"智多多寶","sp":8.9}],"dividends":[{"comb":"13","payout":"81.00","pool":"獨贏"},{"comb":"13","payout":"26.00","pool":"位置"},{"comb":"1","payout":"48.50","pool":"位置"},{"comb":"4","payout":"17.50","pool":"位置"},{"comb":"1,13","payout":"679.00","pool":"連贏"},{"comb":"1,13","payout":"214.00","pool":"位置Q"},{"comb":"4,13","payout":"66.50","pool":"位置Q"},{"comb":"1,4","payout":"119.50","pool":"位置Q"},{"comb":"13,1","payout":"1,232.00","pool":"二重彩"},{"comb":"13,1,4","payout":"6,470.00","pool":"三重彩"},{"comb":"1,4,13","payout":"935.00","pool":"單T"},{"comb":"1,4,13,14","payout":"2,039.00","pool":"四連環"},{"comb":"13,1,4,14","payout":"53,346.00","pool":"四重彩"}]}};
+var RACE_FREEZES={"2":{"race_id":"2027-01-01_ST_R2","frozen_at":"12:46","timing":"on_time","sha10":"bf81ba79e5","runners":[{"no":1,"name":"丙午傳奇","odds":2.6,"p_market":0.311266,"p_model":0.346831},{"no":2,"name":"騰龍踏雪","odds":80.0,"p_market":0.010116,"p_model":0.009523},{"no":3,"name":"共利高","odds":17.0,"p_market":0.047605,"p_model":0.044934},{"no":4,"name":"烈火寶貝","odds":102.0,"p_market":0.007934,"p_model":0.007406},{"no":5,"name":"魯班傳承","odds":31.0,"p_market":0.026106,"p_model":0.023798},{"no":6,"name":"騰雲絕影","odds":3.3,"p_market":0.24524,"p_model":0.247746},{"no":7,"name":"智盛人生","odds":35.0,"p_market":0.023123,"p_model":0.021752},{"no":8,"name":"青春無敵","odds":8.1,"p_market":0.099912,"p_model":0.093158},{"no":9,"name":"錶之星晨","odds":26.0,"p_market":0.031127,"p_model":0.029305},{"no":10,"name":"跨境駿馬","odds":11.0,"p_market":0.073572,"p_model":0.068494},{"no":11,"name":"時尚歡欣","odds":33.0,"p_market":0.024524,"p_model":0.02084},{"no":12,"name":"千杯敬典","odds":24.0,"p_market":0.03372,"p_model":0.031244},{"no":13,"name":"美好夢想","odds":20.0,"p_market":0.040465,"p_model":0.034226},{"no":14,"name":"加州勇勝","odds":32.0,"p_market":0.02529,"p_model":0.020744}]},"3":{"race_id":"2027-01-01_ST_R3","frozen_at":"12:46","timing":"on_time","sha10":"270f7eaf79","runners":[{"no":1,"name":"包裝戰仕","odds":1.2,"p_market":0.666497,"p_model":0.698176},{"no":2,"name":"太陽勇士","odds":25.0,"p_market":0.031992,"p_model":0.033117},{"no":3,"name":"超輕鬆","odds":10.0,"p_market":0.07998,"p_model":0.077381},{"no":4,"name":"風再起時","odds":15.0,"p_market":0.05332,"p_model":0.048222},{"no":5,"name":"櫻花酒杯","odds":14.0,"p_market":0.057128,"p_model":0.050381},{"no":6,"name":"一起美麗","odds":18.0,"p_market":0.044433,"p_model":0.037652},{"no":7,"name":"千帆駒","odds":12.0,"p_market":0.06665,"p_model":0.055071}]},"4":{"race_id":"2027-01-01_ST_R4","frozen_at":"13:19","timing":"on_time","sha10":"2bcbfdff53","runners":[{"no":1,"name":"傲聖","odds":18.0,"p_market":0.045273,"p_model":0.050273},{"no":2,"name":"雙贏","odds":20.0,"p_market":0.040745,"p_model":0.043331},{"no":3,"name":"澄心知遇","odds":8.2,"p_market":0.099379,"p_model":0.105978},{"no":4,"name":"喜豐年","odds":4.1,"p_market":0.198758,"p_model":0.216307},{"no":5,"name":"本領多好","odds":46.0,"p_market":0.017715,"p_model":0.017321},{"no":6,"name":"奪寶奇兵","odds":84.0,"p_market":0.009701,"p_model":0.009948},{"no":7,"name":"風起雲湧","odds":13.0,"p_market":0.062685,"p_model":0.059701},{"no":8,"name":"日出沙頭","odds":82.0,"p_market":0.009938,"p_model":0.00904},{"no":9,"name":"浪漫老撾","odds":12.0,"p_market":0.067909,"p_model":0.066764},{"no":10,"name":"捷足奔馳","odds":7.3,"p_market":0.111631,"p_model":0.105406},{"no":11,"name":"晉步贏","odds":8.2,"p_market":0.099379,"p_model":0.100271},{"no":12,"name":"夢照發","odds":7.4,"p_market":0.110123,"p_model":0.102124},{"no":13,"name":"滿洛城","odds":10.0,"p_market":0.081491,"p_model":0.074029},{"no":14,"name":"智多多寶","odds":18.0,"p_market":0.045273,"p_model":0.039506}]},"6":{"race_id":"2027-01-01_ST_R6","frozen_at":"14:27","timing":"on_time","sha10":"90e27ea46b","runners":[{"no":1,"name":"勁無限","odds":34.0,"p_market":0.023924,"p_model":0.025588},{"no":2,"name":"絲王之王","odds":3.9,"p_market":0.208573,"p_model":0.224011},{"no":3,"name":"量子力奇","odds":5.7,"p_market":0.142708,"p_model":0.159459},{"no":4,"name":"隨緣得勝","odds":14.0,"p_market":0.058102,"p_model":0.06118},{"no":5,"name":"不同世界","odds":13.0,"p_market":0.062572,"p_model":0.061274},{"no":6,"name":"潮州高球","odds":6.4,"p_market":0.127099,"p_model":0.124502},{"no":7,"name":"友贏威馳","odds":49.0,"p_market":0.016601,"p_model":0.017854},{"no":8,"name":"福盈","odds":59.0,"p_market":0.013787,"p_model":0.013218},{"no":9,"name":"開心滿滿","odds":80.0,"p_market":0.010168,"p_model":0.009527},{"no":10,"name":"天罡北斗","odds":68.0,"p_market":0.011962,"p_model":0.011024},{"no":11,"name":"爆出美麗","odds":33.0,"p_market":0.024649,"p_model":0.021968},{"no":12,"name":"金鑽精靈","odds":25.0,"p_market":0.032537,"p_model":0.029034},{"no":13,"name":"你知我寶","odds":3.2,"p_market":0.254198,"p_model":0.229853},{"no":14,"name":"鬥志","odds":62.0,"p_market":0.01312,"p_model":0.011507}]}};
+var TRACK_RECORD={"integrity_ok":true,"model_version":"prior_adj_v2","races":[{"race_id":"2027-01-01_ST_R4","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":4,"frozen_hhmm":"13:19","timing":"on_time","sha10":"2bcbfdff53","picks":[{"no":4,"name":"喜豐年","p":0.2163,"odds":4.1},{"no":3,"name":"澄心知遇","p":0.106,"odds":8.2},{"no":10,"name":"捷足奔馳","p":0.1054,"odds":7.3},{"no":12,"name":"夢照發","p":0.1021,"odds":7.4}],"top4":[{"pos":1,"no":13,"name":"滿洛城","sp":8.1,"m_rank":6},{"pos":2,"no":1,"name":"傲聖","sp":17.0,"m_rank":9},{"pos":3,"no":4,"name":"喜豐年","sp":3.7,"m_rank":1},{"pos":4,"no":14,"name":"智多多寶","sp":8.9,"m_rank":11}],"winner_rank":6,"winner_p":0.074},{"race_id":"2027-01-01_ST_R3","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":3,"frozen_hhmm":"12:46","timing":"on_time","sha10":"270f7eaf79","picks":[{"no":1,"name":"包裝戰仕","p":0.6982,"odds":1.2},{"no":3,"name":"超輕鬆","p":0.0774,"odds":10.0},{"no":7,"name":"千帆駒","p":0.0551,"odds":12.0},{"no":5,"name":"櫻花酒杯","p":0.0504,"odds":14.0}],"top4":[{"pos":1,"no":5,"name":"櫻花酒杯","sp":11.0,"m_rank":4},{"pos":2,"no":7,"name":"千帆駒","sp":5.9,"m_rank":3},{"pos":3,"no":3,"name":"超輕鬆","sp":15.0,"m_rank":2},{"pos":4,"no":1,"name":"包裝戰仕","sp":1.3,"m_rank":1}],"winner_rank":4,"winner_p":0.0504},{"race_id":"2027-01-01_ST_R2","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":2,"frozen_hhmm":"12:46","timing":"on_time","sha10":"bf81ba79e5","picks":[{"no":1,"name":"丙午傳奇","p":0.3468,"odds":2.6},{"no":6,"name":"騰雲絕影","p":0.2477,"odds":3.3},{"no":8,"name":"青春無敵","p":0.0932,"odds":8.1},{"no":10,"name":"跨境駿馬","p":0.0685,"odds":11.0}],"top4":[{"pos":1,"no":6,"name":"騰雲絕影","sp":4.6,"m_rank":2},{"pos":2,"no":1,"name":"丙午傳奇","sp":1.9,"m_rank":1},{"pos":3,"no":10,"name":"跨境駿馬","sp":19.0,"m_rank":4},{"pos":4,"no":13,"name":"美好夢想","sp":18.0,"m_rank":6}],"winner_rank":2,"winner_p":0.2477},{"race_id":"2026-12-29_HV_R9","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":9,"frozen_hhmm":"22:22","timing":"on_time","sha10":"fbe685d57c","picks":[{"no":2,"name":"踏雪尋梅","p":0.1489,"odds":5.8},{"no":8,"name":"傑出雷霆","p":0.1448,"odds":5.4},{"no":1,"name":"加州本事","p":0.1282,"odds":6.9},{"no":5,"name":"耀寶","p":0.106,"odds":7.8}],"top4":[{"pos":1,"no":10,"name":"贏完又贏","sp":6.2,"m_rank":7},{"pos":2,"no":8,"name":"傑出雷霆","sp":3.7,"m_rank":2},{"pos":3,"no":5,"name":"耀寶","sp":7.9,"m_rank":4},{"pos":4,"no":6,"name":"高士威勁","sp":15.0,"m_rank":11}],"winner_rank":7,"winner_p":0.0838},{"race_id":"2026-12-29_HV_R8","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":8,"frozen_hhmm":"21:16","timing":"on_time","sha10":"f23da6082e","picks":[{"no":5,"name":"何方來聲","p":0.3198,"odds":2.6},{"no":1,"name":"俏眼光","p":0.1366,"odds":6.6},{"no":8,"name":"禾道豐","p":0.1204,"odds":6.4},{"no":10,"name":"創寶駒","p":0.093,"odds":8.0}],"top4":[{"pos":1,"no":5,"name":"何方來聲","sp":1.6,"m_rank":1},{"pos":2,"no":1,"name":"俏眼光","sp":8.8,"m_rank":2},{"pos":3,"no":10,"name":"創寶駒","sp":7.4,"m_rank":4},{"pos":4,"no":2,"name":"馬達","sp":50.0,"m_rank":8}],"winner_rank":1,"winner_p":0.3198},{"race_id":"2026-12-29_HV_R7","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":7,"frozen_hhmm":"21:16","timing":"on_time","sha10":"b296c051e9","picks":[{"no":7,"name":"金錢遊戲","p":0.3042,"odds":2.7},{"no":3,"name":"風將","p":0.2007,"odds":4.2},{"no":5,"name":"細水長流","p":0.1053,"odds":7.5},{"no":8,"name":"天時威威","p":0.0911,"odds":8.4}],"top4":[{"pos":1,"no":7,"name":"金錢遊戲","sp":2.8,"m_rank":1},{"pos":2,"no":10,"name":"紫辰之星","sp":11.0,"m_rank":7},{"pos":3,"no":8,"name":"天時威威","sp":16.0,"m_rank":4},{"pos":4,"no":9,"name":"勁進駒","sp":24.0,"m_rank":11}],"winner_rank":1,"winner_p":0.3042},{"race_id":"2026-12-29_HV_R6","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":6,"frozen_hhmm":"20:13","timing":"on_time","sha10":"eb46a6b4fa","picks":[{"no":2,"name":"靖哥哥","p":0.3266,"odds":2.7},{"no":10,"name":"牛精新星","p":0.1136,"odds":6.3},{"no":8,"name":"領袖勁力","p":0.098,"odds":8.1},{"no":1,"name":"蓮冠皇","p":0.0832,"odds":10.0}],"top4":[{"pos":1,"no":7,"name":"駿驃第一","sp":14.0,"m_rank":5},{"pos":2,"no":3,"name":"環球英雄","sp":8.9,"m_rank":6},{"pos":3,"no":12,"name":"勝多多","sp":23.0,"m_rank":10},{"pos":4,"no":6,"name":"鴻圖新星","sp":19.0,"m_rank":7}],"winner_rank":5,"winner_p":0.071},{"race_id":"2026-12-29_HV_R5","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":5,"frozen_hhmm":"20:13","timing":"on_time","sha10":"8d8ac4a37a","picks":[{"no":2,"name":"鄉村威龍","p":0.2604,"odds":3.3},{"no":8,"name":"路路勁","p":0.125,"odds":6.2},{"no":5,"name":"飛來閃耀","p":0.1106,"odds":7.9},{"no":1,"name":"星球勇士","p":0.1,"odds":8.7}],"top4":[{"pos":1,"no":2,"name":"鄉村威龍","sp":4.6,"m_rank":1},{"pos":2,"no":8,"name":"路路勁","sp":6.7,"m_rank":2},{"pos":3,"no":6,"name":"凝聚美麗","sp":8.7,"m_rank":5},{"pos":4,"no":7,"name":"友駿同心","sp":21.0,"m_rank":8}],"winner_rank":1,"winner_p":0.2604},{"race_id":"2026-12-29_HV_R4","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":4,"frozen_hhmm":"19:11","timing":"on_time","sha10":"fed44f52c2","picks":[{"no":4,"name":"勤德天下","p":0.2022,"odds":4.1},{"no":6,"name":"知道穩勝","p":0.1933,"odds":4.6},{"no":8,"name":"金駒永騰","p":0.1391,"odds":5.7},{"no":9,"name":"同心","p":0.1103,"odds":7.0}],"top4":[{"pos":1,"no":6,"name":"知道穩勝","sp":3.2,"m_rank":2},{"pos":2,"no":5,"name":"鵲橋飛昇","sp":28.0,"m_rank":10},{"pos":3,"no":4,"name":"勤德天下","sp":3.2,"m_rank":1},{"pos":4,"no":12,"name":"精彩勇將","sp":40.0,"m_rank":7}],"winner_rank":2,"winner_p":0.1933},{"race_id":"2026-12-29_HV_R3","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":3,"frozen_hhmm":"19:11","timing":"on_time","sha10":"bc9df720f1","picks":[{"no":3,"name":"沙井之友","p":0.1939,"odds":4.5},{"no":9,"name":"昇龍戰駒","p":0.1767,"odds":4.5},{"no":12,"name":"團結戰靈","p":0.1419,"odds":5.1},{"no":8,"name":"領航多福","p":0.1079,"odds":7.2}],"top4":[{"pos":1,"no":3,"name":"沙井之友","sp":8.0,"m_rank":1},{"pos":2,"no":7,"name":"老鼠斑","sp":5.2,"m_rank":5},{"pos":3,"no":9,"name":"昇龍戰駒","sp":8.0,"m_rank":2},{"pos":4,"no":8,"name":"領航多福","sp":2.8,"m_rank":4}],"winner_rank":1,"winner_p":0.1939},{"race_id":"2026-12-29_HV_R2","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":2,"frozen_hhmm":"18:12","timing":"on_time","sha10":"984d14ddb3","picks":[{"no":1,"name":"焦點","p":0.3234,"odds":2.8},{"no":2,"name":"銳高","p":0.1364,"odds":6.2},{"no":3,"name":"有盈勇士","p":0.086,"odds":9.8},{"no":8,"name":"雙子美麗","p":0.0852,"odds":8.8}],"top4":[{"pos":1,"no":8,"name":"雙子美麗","sp":5.0,"m_rank":4},{"pos":2,"no":2,"name":"銳高","sp":4.9,"m_rank":2},{"pos":3,"no":12,"name":"怡昌奇兵","sp":21.0,"m_rank":12},{"pos":4,"no":1,"name":"焦點","sp":4.6,"m_rank":1}],"winner_rank":4,"winner_p":0.0852},{"race_id":"2026-12-29_HV_R1","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":1,"frozen_hhmm":"18:12","timing":"on_time","sha10":"3ac7b2dda0","picks":[{"no":8,"name":"銳一","p":0.2404,"odds":3.3},{"no":1,"name":"開心五月","p":0.1733,"odds":5.2},{"no":7,"name":"獎星","p":0.1118,"odds":7.0},{"no":2,"name":"無極勇將","p":0.1041,"odds":8.1}],"top4":[{"pos":1,"no":8,"name":"銳一","sp":2.7,"m_rank":1},{"pos":2,"no":6,"name":"安定神駒","sp":19.0,"m_rank":7},{"pos":3,"no":2,"name":"無極勇將","sp":10.0,"m_rank":4},{"pos":4,"no":1,"name":"開心五月","sp":5.7,"m_rank":2}],"winner_rank":1,"winner_p":0.2404},{"race_id":"2026-12-26_ST_R11","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":11,"frozen_hhmm":"17:15","timing":"on_time","sha10":"d98c32f630","picks":[{"no":13,"name":"美麗大獎","p":0.3237,"odds":2.4},{"no":6,"name":"競駿皇者","p":0.1436,"odds":5.7},{"no":2,"name":"星月飛雲","p":0.1357,"odds":6.5},{"no":5,"name":"富國兄弟","p":0.0731,"odds":13.0}],"top4":[{"pos":1,"no":2,"name":"星月飛雲","sp":9.3,"m_rank":3},{"pos":2,"no":9,"name":"開心鑽寶","sp":25.0,"m_rank":13},{"pos":3,"no":5,"name":"富國兄弟","sp":9.3,"m_rank":4},{"pos":4,"no":6,"name":"競駿皇者","sp":9.3,"m_rank":2}],"winner_rank":3,"winner_p":0.1357},{"race_id":"2026-12-26_ST_R10","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":10,"frozen_hhmm":"16:41","timing":"on_time","sha10":"5641f33886","picks":[{"no":1,"name":"重新出發","p":0.2483,"odds":3.6},{"no":5,"name":"環保巨星","p":0.1814,"odds":4.4},{"no":13,"name":"輝煌猛將","p":0.1467,"odds":5.2},{"no":4,"name":"開心指數","p":0.1036,"odds":8.1}],"top4":[{"pos":1,"no":4,"name":"開心指數","sp":6.0,"m_rank":4},{"pos":2,"no":14,"name":"客家福星","sp":13.0,"m_rank":10},{"pos":3,"no":7,"name":"睿明途嘉","sp":244.0,"m_rank":14},{"pos":4,"no":2,"name":"遙遙領先","sp":59.0,"m_rank":8}],"winner_rank":4,"winner_p":0.1036},{"race_id":"2026-12-26_ST_R9","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":9,"frozen_hhmm":"16:00","timing":"on_time","sha10":"8b66bbc313","picks":[{"no":5,"name":"牽旺富星","p":0.2643,"odds":3.1},{"no":3,"name":"幸運多彩","p":0.177,"odds":4.9},{"no":1,"name":"八仟好運","p":0.1651,"odds":5.4},{"no":13,"name":"久久為軍","p":0.0818,"odds":9.0}],"top4":[{"pos":1,"no":2,"name":"彪形勇將","sp":16.0,"m_rank":6},{"pos":2,"no":5,"name":"牽旺富星","sp":3.8,"m_rank":1},{"pos":3,"no":14,"name":"準希望","sp":8.8,"m_rank":7},{"pos":4,"no":10,"name":"天風雲","sp":106.0,"m_rank":11}],"winner_rank":6,"winner_p":0.0562},{"race_id":"2026-12-26_ST_R8","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":8,"frozen_hhmm":"15:06","timing":"on_time","sha10":"52771cca3f","picks":[{"no":4,"name":"阿米之光","p":0.2358,"odds":3.5},{"no":1,"name":"好好戀愛","p":0.147,"odds":6.2},{"no":5,"name":"㩒住贏","p":0.1262,"odds":6.5},{"no":2,"name":"好評如潮","p":0.118,"odds":7.2}],"top4":[{"pos":1,"no":3,"name":"領創優勢","sp":6.8,"m_rank":8},{"pos":2,"no":11,"name":"青春飛馳","sp":22.0,"m_rank":11},{"pos":3,"no":4,"name":"阿米之光","sp":4.6,"m_rank":1},{"pos":4,"no":2,"name":"好評如潮","sp":5.7,"m_rank":4}],"winner_rank":8,"winner_p":0.0377},{"race_id":"2026-12-26_ST_R7","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":7,"frozen_hhmm":"15:06","timing":"on_time","sha10":"ba4cf70688","picks":[{"no":7,"name":"安泰","p":0.1644,"odds":4.8},{"no":2,"name":"滿心星","p":0.1193,"odds":7.7},{"no":5,"name":"泰坦","p":0.1037,"odds":7.8},{"no":1,"name":"華麗再勝","p":0.0906,"odds":10.0}],"top4":[{"pos":1,"no":9,"name":"榮利雙收","sp":12.0,"m_rank":11},{"pos":2,"no":10,"name":"暴風之子","sp":6.9,"m_rank":6},{"pos":3,"no":5,"name":"泰坦","sp":5.9,"m_rank":3},{"pos":4,"no":2,"name":"滿心星","sp":8.8,"m_rank":2}],"winner_rank":11,"winner_p":0.038},{"race_id":"2026-12-26_ST_R6","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":6,"frozen_hhmm":"14:00","timing":"on_time","sha10":"b50f666ad1","picks":[{"no":1,"name":"八玲瓏","p":0.3572,"odds":2.5},{"no":6,"name":"非凡節拍","p":0.1183,"odds":6.8},{"no":7,"name":"太康銘耀","p":0.1006,"odds":7.7},{"no":3,"name":"砂漿麒星","p":0.0822,"odds":9.5}],"top4":[{"pos":1,"no":1,"name":"八玲瓏","sp":3.6,"m_rank":1},{"pos":2,"no":7,"name":"太康銘耀","sp":4.4,"m_rank":3},{"pos":3,"no":6,"name":"非凡節拍","sp":6.5,"m_rank":2},{"pos":4,"no":10,"name":"溫暖旋風","sp":8.7,"m_rank":9}],"winner_rank":1,"winner_p":0.3572},{"race_id":"2026-12-26_ST_R5","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":5,"frozen_hhmm":"14:00","timing":"on_time","sha10":"c98950ccf6","picks":[{"no":1,"name":"千杯不醉","p":0.1794,"odds":5.2},{"no":2,"name":"晨曦鳳凰","p":0.1588,"odds":5.3},{"no":4,"name":"錶之萬里","p":0.1256,"odds":6.5},{"no":9,"name":"王者無雙","p":0.1125,"odds":7.3}],"top4":[{"pos":1,"no":14,"name":"神箭","sp":7.4,"m_rank":8},{"pos":2,"no":4,"name":"錶之萬里","sp":4.7,"m_rank":3},{"pos":3,"no":9,"name":"王者無雙","sp":9.9,"m_rank":4},{"pos":4,"no":3,"name":"祥勝將鋒","sp":6.5,"m_rank":7}],"winner_rank":8,"winner_p":0.0707},{"race_id":"2026-12-26_ST_R4","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":4,"frozen_hhmm":"13:00","timing":"on_time","sha10":"64846e7169","picks":[{"no":1,"name":"超加加","p":0.2421,"odds":3.7},{"no":4,"name":"喜豐年","p":0.1303,"odds":6.3},{"no":13,"name":"林寶精神","p":0.1194,"odds":6.1},{"no":3,"name":"光年程祥","p":0.084,"odds":10.0}],"top4":[{"pos":1,"no":7,"name":"喜駿昇星","sp":12.0,"m_rank":9},{"pos":2,"no":1,"name":"超加加","sp":3.8,"m_rank":1},{"pos":3,"no":13,"name":"林寶精神","sp":5.5,"m_rank":3},{"pos":4,"no":10,"name":"加州星馳","sp":15.0,"m_rank":5}],"winner_rank":9,"winner_p":0.0524},{"race_id":"2026-12-26_ST_R3","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":3,"frozen_hhmm":"13:00","timing":"on_time","sha10":"1c82f2f29b","picks":[{"no":2,"name":"紫荊傳令","p":0.5586,"odds":1.5},{"no":3,"name":"勇謀神駒","p":0.1227,"odds":6.3},{"no":1,"name":"安騁","p":0.0862,"odds":10.0},{"no":8,"name":"昭易搵","p":0.0813,"odds":8.9}],"top4":[{"pos":1,"no":3,"name":"勇謀神駒","sp":7.6,"m_rank":2},{"pos":2,"no":2,"name":"紫荊傳令","sp":1.6,"m_rank":1},{"pos":3,"no":8,"name":"昭易搵","sp":4.8,"m_rank":4},{"pos":4,"no":7,"name":"川河靈駒","sp":24.0,"m_rank":7}],"winner_rank":2,"winner_p":0.1227},{"race_id":"2026-12-26_ST_R2","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":2,"frozen_hhmm":"12:01","timing":"on_time","sha10":"51c5e9c439","picks":[{"no":6,"name":"東方魅影","p":0.165,"odds":5.3},{"no":3,"name":"我最好","p":0.1319,"odds":7.1},{"no":11,"name":"知恩圖報","p":0.1232,"odds":6.0},{"no":12,"name":"怪獸叉燒","p":0.101,"odds":7.3}],"top4":[{"pos":1,"no":3,"name":"我最好","sp":12.0,"m_rank":2},{"pos":2,"no":2,"name":"光輝歲月","sp":13.0,"m_rank":5},{"pos":3,"no":12,"name":"怪獸叉燒","sp":8.9,"m_rank":4},{"pos":4,"no":6,"name":"東方魅影","sp":3.2,"m_rank":1}],"winner_rank":2,"winner_p":0.1319},{"race_id":"2026-12-26_ST_R1","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":1,"frozen_hhmm":"12:01","timing":"on_time","sha10":"62b425e8d5","picks":[{"no":2,"name":"萬里雲","p":0.2563,"odds":3.9},{"no":7,"name":"海鑽石","p":0.1156,"odds":8.1},{"no":9,"name":"牛精豪情","p":0.114,"odds":7.8},{"no":1,"name":"疾風財子","p":0.1098,"odds":9.2}],"top4":[{"pos":1,"no":9,"name":"牛精豪情","sp":10.0,"m_rank":3},{"pos":2,"no":14,"name":"紅旺繽紛","sp":29.0,"m_rank":10},{"pos":3,"no":13,"name":"快樂寶寶","sp":21.0,"m_rank":7},{"pos":4,"no":12,"name":"八里旺","sp":10.0,"m_rank":11}],"winner_rank":3,"winner_p":0.114},{"race_id":"2026-12-23_HV_R9","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":9,"frozen_hhmm":"22:21","timing":"on_time","sha10":"d5bd4c1eb0","picks":[{"no":5,"name":"幸運派彩","p":0.2048,"odds":4.0},{"no":12,"name":"盈好威楓","p":0.115,"odds":6.6},{"no":2,"name":"包裝福星","p":0.1125,"odds":7.9},{"no":4,"name":"極光之子","p":0.0999,"odds":8.6}],"top4":[{"pos":1,"no":5,"name":"幸運派彩","sp":2.8,"m_rank":1},{"pos":2,"no":8,"name":"一起美麗","sp":28.0,"m_rank":10},{"pos":3,"no":9,"name":"觀眾之力","sp":11.0,"m_rank":6},{"pos":4,"no":12,"name":"盈好威楓","sp":3.3,"m_rank":2}],"winner_rank":1,"winner_p":0.2048},{"race_id":"2026-12-23_HV_R8","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":8,"frozen_hhmm":"21:16","timing":"on_time","sha10":"2625921bf1","picks":[{"no":2,"name":"粵港資駒","p":0.2458,"odds":3.5},{"no":4,"name":"利高八斗","p":0.204,"odds":3.9},{"no":9,"name":"假面勇士","p":0.1152,"odds":6.8},{"no":1,"name":"驕陽雄心","p":0.0938,"odds":10.0}],"top4":[{"pos":1,"no":1,"name":"驕陽雄心","sp":5.1,"m_rank":4},{"pos":1,"no":9,"name":"假面勇士","sp":9.4,"m_rank":3},{"pos":3,"no":2,"name":"粵港資駒","sp":3.3,"m_rank":1},{"pos":4,"no":4,"name":"利高八斗","sp":3.1,"m_rank":2}],"winner_rank":4,"winner_p":0.0938},{"race_id":"2026-12-23_HV_R7","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":7,"frozen_hhmm":"21:16","timing":"on_time","sha10":"09229c8b73","picks":[{"no":10,"name":"明德輝煌","p":0.2675,"odds":3.1},{"no":7,"name":"烈焰光芒","p":0.1466,"odds":5.3},{"no":8,"name":"喵喵怪","p":0.1215,"odds":6.3},{"no":1,"name":"勇敢巨星","p":0.1104,"odds":8.5}],"top4":[{"pos":1,"no":10,"name":"明德輝煌","sp":3.8,"m_rank":1},{"pos":2,"no":8,"name":"喵喵怪","sp":4.8,"m_rank":3},{"pos":3,"no":7,"name":"烈焰光芒","sp":3.8,"m_rank":2},{"pos":4,"no":5,"name":"快活英雄","sp":61.0,"m_rank":10}],"winner_rank":1,"winner_p":0.2675},{"race_id":"2026-12-23_HV_R6","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":6,"frozen_hhmm":"20:16","timing":"on_time","sha10":"bb7ee8474b","picks":[{"no":3,"name":"莊家班","p":0.2764,"odds":3.1},{"no":9,"name":"奇異歡星","p":0.1339,"odds":5.7},{"no":2,"name":"安康萬里","p":0.1224,"odds":7.1},{"no":6,"name":"飛輪霸","p":0.0805,"odds":9.9}],"top4":[{"pos":1,"no":8,"name":"鋼鐵安防","sp":18.0,"m_rank":5},{"pos":2,"no":1,"name":"非凡時刻","sp":14.0,"m_rank":7},{"pos":3,"no":3,"name":"莊家班","sp":3.9,"m_rank":1},{"pos":4,"no":7,"name":"有你有我","sp":14.0,"m_rank":6}],"winner_rank":5,"winner_p":0.0694},{"race_id":"2026-12-23_HV_R5","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":5,"frozen_hhmm":"20:16","timing":"on_time","sha10":"593ac2fbe4","picks":[{"no":6,"name":"步風雷","p":0.1734,"odds":4.8},{"no":5,"name":"有情有義","p":0.17,"odds":4.7},{"no":1,"name":"部族高手","p":0.147,"odds":5.9},{"no":2,"name":"傲視同群","p":0.0854,"odds":10.0}],"top4":[{"pos":1,"no":6,"name":"步風雷","sp":5.7,"m_rank":1},{"pos":2,"no":5,"name":"有情有義","sp":4.0,"m_rank":2},{"pos":3,"no":10,"name":"巴閉仔","sp":10.0,"m_rank":9},{"pos":4,"no":2,"name":"傲視同群","sp":15.0,"m_rank":4}],"winner_rank":1,"winner_p":0.1734},{"race_id":"2026-12-23_HV_R4","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":4,"frozen_hhmm":"19:14","timing":"on_time","sha10":"1b0359d099","picks":[{"no":9,"name":"天寶威威","p":0.2616,"odds":3.0},{"no":6,"name":"醒先生","p":0.2016,"odds":4.2},{"no":1,"name":"首飾悟空","p":0.1197,"odds":7.6},{"no":11,"name":"朗日雪峰","p":0.0916,"odds":8.3}],"top4":[{"pos":1,"no":9,"name":"天寶威威","sp":2.3,"m_rank":1},{"pos":2,"no":1,"name":"首飾悟空","sp":9.3,"m_rank":3},{"pos":3,"no":6,"name":"醒先生","sp":7.6,"m_rank":2},{"pos":4,"no":4,"name":"紅愛舍","sp":17.0,"m_rank":7}],"winner_rank":1,"winner_p":0.2616},{"race_id":"2026-12-23_HV_R3","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":3,"frozen_hhmm":"19:14","timing":"on_time","sha10":"326d11324b","picks":[{"no":12,"name":"捷威","p":0.2583,"odds":3.0},{"no":2,"name":"好實力","p":0.1651,"odds":5.4},{"no":10,"name":"幸運威龍","p":0.1456,"odds":5.3},{"no":3,"name":"安帝","p":0.1026,"odds":8.8}],"top4":[{"pos":1,"no":2,"name":"好實力","sp":5.4,"m_rank":2},{"pos":2,"no":12,"name":"捷威","sp":2.9,"m_rank":1},{"pos":3,"no":1,"name":"展雄志","sp":23.0,"m_rank":7},{"pos":4,"no":10,"name":"幸運威龍","sp":3.6,"m_rank":3}],"winner_rank":2,"winner_p":0.1651},{"race_id":"2026-12-23_HV_R2","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":2,"frozen_hhmm":"18:12","timing":"on_time","sha10":"b8671044eb","picks":[{"no":1,"name":"北斗福星","p":0.2764,"odds":3.2},{"no":12,"name":"總統輝煌","p":0.1019,"odds":7.2},{"no":7,"name":"頑童","p":0.0969,"odds":7.9},{"no":3,"name":"本領非凡","p":0.0844,"odds":10.0}],"top4":[{"pos":1,"no":12,"name":"總統輝煌","sp":10.0,"m_rank":2},{"pos":2,"no":2,"name":"三寶進財","sp":18.0,"m_rank":9},{"pos":3,"no":1,"name":"北斗福星","sp":3.1,"m_rank":1},{"pos":4,"no":7,"name":"頑童","sp":7.0,"m_rank":3}],"winner_rank":2,"winner_p":0.1019},{"race_id":"2026-12-23_HV_R1","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":1,"frozen_hhmm":"18:12","timing":"on_time","sha10":"0badbd7532","picks":[{"no":1,"name":"富裕君子","p":0.194,"odds":4.8},{"no":9,"name":"銳一","p":0.1918,"odds":4.2},{"no":6,"name":"鑽得勝","p":0.1113,"odds":7.4},{"no":8,"name":"萬事勝利","p":0.1105,"odds":7.1}],"top4":[{"pos":1,"no":11,"name":"精算特殊","sp":12.0,"m_rank":9},{"pos":2,"no":8,"name":"萬事勝利","sp":7.4,"m_rank":4},{"pos":3,"no":1,"name":"富裕君子","sp":6.9,"m_rank":1},{"pos":4,"no":4,"name":"良駒好友","sp":31.0,"m_rank":8}],"winner_rank":9,"winner_p":0.0462}]};
 var LIVE_ODDS_API="https://api.github.com/repos/tsangapikey1-lab/hkjc-live/contents/live_odds.json?ref=live-odds";
 var LIVE_ODDS_RAW="https://raw.githubusercontent.com/tsangapikey1-lab/hkjc-live/live-odds/live_odds.json";
 var LIVE_POLL_MS=45000;
 var LIVE_SYNC={enabled:true,status:"idle",updatedAt:"",etag:"",races:{},currentRace:null,timer:null,busy:false,lastErr:"",source:""};
 var LIVE_OVERRIDES={};
 var MODEL={};
+function getRaceResult(raceNo){
+  var key=String(raceNo);
+  var st=RACE_RESULTS&&RACE_RESULTS[key];
+  var lv=LIVE_SYNC&&LIVE_SYNC.races&&LIVE_SYNC.races[key];
+  var top4=(lv&&lv.top4&&lv.top4.length)?lv.top4:(st&&st.top4&&st.top4.length?st.top4:null);
+  if(!top4)return null;
+  var divs=(lv&&lv.dividends&&lv.dividends.length)?lv.dividends:(st&&st.dividends&&st.dividends.length?st.dividends:[]);
+  return {status:(lv&&lv.status)||(st&&st.status)||"RESULT",top4:top4,dividends:divs};
+}
+function finishPosMap(raceNo){
+  var res=getRaceResult(raceNo),map={};
+  if(!res)return map;
+  res.top4.forEach(function(it){if(it&&it.no!=null&&it.pos!=null)map[+it.no]=+it.pos;});
+  return map;
+}
+function finishPillHtml(pos){
+  if(!pos||pos>4)return "";
+  var lbl=["","冠 · 跑第 1","亞 · 跑第 2","季 · 跑第 3","殿 · 跑第 4"][pos];
+  return '<span class="fin-pill p'+pos+'">'+lbl+'</span>';
+}
 function syncedOddsForRace(raceNo){
   var entry=LIVE_SYNC.races&&LIVE_SYNC.races[String(raceNo)];
   return entry&&entry.odds?entry.odds:null;
 }
 function effectiveRaceFor(race){
+  var res=getRaceResult(race.raceNo);
+  var fr=RACE_FREEZES&&RACE_FREEZES[String(race.raceNo)];
   var synced=syncedOddsForRace(race.raceNo);
   var ov=LIVE_OVERRIDES[race.raceNo];
-  var hasSync=synced&&Object.keys(synced).length>0;
   var hasOv=ov&&Object.keys(ov).length>0;
-  if(!hasSync&&!hasOv)return race;
+  var frOdds={},hasFr=false;
+  if(res&&fr&&fr.runners&&fr.runners.length&&!hasOv){
+    fr.runners.forEach(function(x){if(x.odds>1){frOdds[x.no]=x.odds;hasFr=true;}});
+  }
+  var hasSync=!res&&synced&&Object.keys(synced).length>0;
+  if(!hasFr&&!hasSync&&!hasOv)return race;
   var clone={};for(var k in race)clone[k]=race[k];
   clone.runners=race.runners.map(function(r){
     var nr={};for(var rk in r)nr[rk]=r[rk];
+    if(hasFr&&frOdds[r.no]!=null)nr.odds=frOdds[r.no];
     if(hasSync){
       var sv=synced[String(r.no)];
       if(sv!=null&&sv>1)nr.odds=sv;
@@ -1435,15 +1548,29 @@ function buildRaceModel(race){
     hasOdds:rows.some(function(r){return r.odds!=null;}),
     byModel:rows.slice().sort(function(a,b){return b.pModel-a.pModel;})};
 }
+function autoPickUpcomingRace(){
+  if(state.userPickedRace||!RACES.length)return;
+  var anyDone=false,firstNext=null;
+  RACES.forEach(function(r){
+    if(getRaceResult(r.raceNo))anyDone=true;
+    else if(!firstNext)firstNext=r;
+  });
+  if(anyDone&&firstNext&&getRaceResult(state.raceNo)){
+    state.raceNo=firstNext.raceNo;
+  }
+}
 /* 玩法概率懶計算：開頁只計每場勝率（平），九種玩法嘅排列組合
    （四重彩每場過萬個結果）等用家撳入嗰場「玩法」先計嗰一場，
    計完快取喺 MODEL，之後轉玩法／一鍵／返嚟同一場都唔使重計。 */
 RACES.forEach(buildRaceModel);
+autoPickUpcomingRace();
 function recomputeRaceModel(raceNo){
   var base=RACES.filter(function(x){return x.raceNo===raceNo;})[0];
   if(!base)return;
   buildRaceModel(base);
   renderOverview();
+  renderPicker();
+  renderReviewPanel();
   renderRace();
 }
 function decodeB64Json(b64){
@@ -1454,7 +1581,11 @@ function decodeB64Json(b64){
   return JSON.parse(txt);
 }
 function refreshSyncUi(){
-  if(!state.showOddsEditor){renderOverview();renderRace();return;}
+  if(!state.showOddsEditor){
+    autoPickUpcomingRace();
+    renderOverview();renderPicker();renderReviewPanel();renderRace();
+    return;
+  }
   var st=document.getElementById("loSyncText");
   if(st&&LIVE_SYNC.updatedAt)st.textContent="已自動同步馬會賠率至 "+LIVE_SYNC.updatedAt+"（關閉輸入框後更新畫面）";
 }
@@ -1540,6 +1671,7 @@ function startLiveOddsSync(){
 }
 function liveOddsBoxHtml(raceNo){
   var m=MODEL[raceNo],orig=m.origRace||m.race;
+  var res=getRaceResult(raceNo);
   var synced=syncedOddsForRace(raceNo)||{};
   var ov=LIVE_OVERRIDES[raceNo]||{};
   var manualNos=Object.keys(ov).map(Number).sort(function(a,b){return a-b;});
@@ -1556,7 +1688,7 @@ function liveOddsBoxHtml(raceNo){
       return '<span class="lo-chip '+cls+' mono">#'+no+' '+esc(r.horseZh)+' '
         +(o0!=null?o0.toFixed(1)+'→':'')+o1.toFixed(1)+arr+'</span>';
     }).join("");
-  }else if(isLive){
+  }else if(isLive&&!res){
     var movers=orig.runners.map(function(r){
       var o0=r.odds,o1=synced[String(r.no)];
       if(o0==null||o1==null||Math.abs(o1-o0)<0.05)return null;
@@ -1569,11 +1701,14 @@ function liveOddsBoxHtml(raceNo){
         +mv.o0.toFixed(1)+'→'+mv.o1.toFixed(1)+arr+'</span>';
     }).join("");
   }
-  var boxCls="live-odds-box"+(hasManual?" active":(isLive?" synced":""));
+  var boxCls="live-odds-box"+(hasManual?" active":((isLive||res)?" synced":""));
   var badgeHtml,statusTxt;
   if(hasManual){
     badgeHtml='<span class="lo-badge">人手重算中</span>';
     statusTxt='已手改 '+manualNos.length+' 匹賠率'+(LIVE_SYNC.updatedAt?'（底層已同步馬會 '+LIVE_SYNC.updatedAt+'）':'')+'，勝率與 9 種玩法已即時重算（不影響帳本）';
+  }else if(res){
+    badgeHtml='<span class="lo-badge live">官方賽果已公佈</span>';
+    statusTxt='本場已完賽，下方已列出馬會官方名次、派彩與賽後檢討覆盤'+(LIVE_SYNC.updatedAt?'（同步至 '+LIVE_SYNC.updatedAt+'）':'');
   }else if(LIVE_SYNC.status==="loading"&&!isLive){
     badgeHtml='<span class="lo-badge live"><i class="lo-dot" aria-hidden="true"></i>同步中…</span>';
     statusTxt='正在自動同步馬會最新賠率…';
@@ -1725,7 +1860,342 @@ function comboHorsesHtml(horses,ordered){
   }).join('<span class="sep">'+(ordered?"→":"+")+'</span>');
 }
 
-var TAB_OF={"賠率動向":"focus","機率排名第1至4位圖表比較":"detail","九種玩法概率":"bets",
+function isWinningCombo(betId,horses,res,runnerCount){
+  if(!res||!res.top4||!res.top4.length||!horses||!horses.length)return false;
+  var pos={};res.top4.forEach(function(x){if(x&&x.no!=null&&x.pos!=null)pos[+x.no]=+x.pos;});
+  var nos=horses.map(function(h){return +h.no;});
+  var placeK=runnerCount>=7?3:(runnerCount>=4?2:0);
+  if(betId==="win")return pos[nos[0]]===1;
+  if(betId==="place")return placeK>0&&pos[nos[0]]>=1&&pos[nos[0]]<=placeK;
+  if(betId==="quinella")return nos.length===2&&pos[nos[0]]>=1&&pos[nos[0]]<=2&&pos[nos[1]]>=1&&pos[nos[1]]<=2;
+  if(betId==="quinellaPlace")return runnerCount>=7&&nos.length===2&&pos[nos[0]]>=1&&pos[nos[0]]<=3&&pos[nos[1]]>=1&&pos[nos[1]]<=3;
+  if(betId==="forecast")return nos.length===2&&pos[nos[0]]===1&&(pos[nos[1]]===2||pos[nos[1]]===1);
+  if(betId==="trio")return nos.length===3&&nos.every(function(n){return pos[n]>=1&&pos[n]<=3;})&&pos[nos[0]]<=pos[nos[1]]&&pos[nos[1]]<=pos[nos[2]];
+  if(betId==="singleT")return nos.length===3&&nos.every(function(n){return pos[n]>=1&&pos[n]<=3;});
+  if(betId==="quartet")return nos.length===4&&nos.every(function(n){return pos[n]>=1&&pos[n]<=4;})&&pos[nos[0]]<=pos[nos[1]]&&pos[nos[1]]<=pos[nos[2]]&&pos[nos[2]]<=pos[nos[3]];
+  if(betId==="first4")return nos.length===4&&nos.every(function(n){return pos[n]>=1&&pos[n]<=4;});
+  return false;
+}
+function buildReviewData(raceNo){
+  var res=getRaceResult(raceNo),m=MODEL[raceNo];
+  if(!res||!m)return null;
+  var fr=RACE_FREEZES&&RACE_FREEZES[String(raceNo)];
+  var nameByNo={};
+  (m.origRace||m.race).runners.forEach(function(r){nameByNo[r.no]=r.horseZh;});
+  if(fr&&fr.runners)fr.runners.forEach(function(r){if(r.name)nameByNo[r.no]=r.name;});
+  res.top4.forEach(function(t){if(t.name&&!nameByNo[t.no])nameByNo[t.no]=t.name;});
+
+  var sealed=!!(fr&&fr.runners&&fr.runners.length);
+  var ranked=sealed
+    ?fr.runners.slice().sort(function(a,b){return (b.p_model-a.p_model)||(a.no-b.no);})
+      .map(function(r){return {no:+r.no,name:r.name||nameByNo[r.no]||"",odds:r.odds,pModel:r.p_model,pMarket:r.p_market};})
+    :m.byModel.map(function(r){return {no:+r.no,name:r.horseZh,odds:r.odds,pModel:r.pModel,pMarket:r.pMarket};});
+
+  var rankByNo={},probByNo={},preOddsByNo={};
+  ranked.forEach(function(r,idx){rankByNo[r.no]=idx+1;probByNo[r.no]=r.pModel;preOddsByNo[r.no]=r.odds;});
+  var picks4=ranked.slice(0,4),pick4Set={};
+  picks4.forEach(function(p){pick4Set[p.no]=true;});
+
+  var posMap={};
+  var top4=res.top4.map(function(it){
+    var no=+it.no,p=+it.pos;
+    posMap[no]=p;
+    return {pos:p,no:no,name:it.name||nameByNo[no]||(no+"號"),sp:it.sp!=null?+it.sp:null,
+      dh:!!it.dh,mRank:rankByNo[no]||null,pModel:probByNo[no]!=null?probByNo[no]:null};
+  });
+  var winners=top4.filter(function(x){return x.pos===1;});
+  var w1=winners[0]||top4[0];
+  var wRank=w1?w1.mRank:null;
+  var top1Pick=picks4[0];
+  var top1Pos=top1Pick?(posMap[top1Pick.no]||null):null;
+  var hitsInTop4=picks4.filter(function(p){return posMap[p.no]>=1&&posMap[p.no]<=4;}).length;
+  var hitsInTop3=picks4.filter(function(p){return posMap[p.no]>=1&&posMap[p.no]<=3;}).length;
+  var hasWinnerInTop4=winners.some(function(w){return !!pick4Set[w.no];});
+  var top2Nos=top4.filter(function(x){return x.pos<=2;}).map(function(x){return x.no;});
+  var top3Nos=top4.filter(function(x){return x.pos<=3;}).map(function(x){return x.no;});
+  var quinellaInTop4=top2Nos.length>=2&&top2Nos.slice(0,2).every(function(n){return !!pick4Set[n];});
+  var trioInTop4=top3Nos.length>=3&&top3Nos.slice(0,3).every(function(n){return !!pick4Set[n];});
+  var qpInTop4=m.rows.length>=7&&hitsInTop3>=2;
+
+  var chips=[];
+  if(top1Pos===1)chips.push({c:"hit",t:"✓ 頭選直接勝出"});
+  else if(hasWinnerInTop4)chips.push({c:"hit",t:"✓ 頭 4 位包中頭馬（第 "+wRank+" 位勝出）"});
+  else if(wRank)chips.push({c:"miss",t:"冷門突圍（頭馬排第 "+wRank+" 位）"});
+  chips.push({c:hitsInTop4>=2?"good":"",t:"頭 4 位中 "+hitsInTop4+" 匹入前四"});
+  if(trioInTop4)chips.push({c:"hit",t:"✓ 頭 4 包中單T／三重彩"});
+  else if(quinellaInTop4)chips.push({c:"hit",t:"✓ 頭 4 包中連贏／二重彩"});
+  else if(qpInTop4)chips.push({c:"good",t:"✓ 頭 4 命中位置Q"});
+  else if(top1Pos&&top1Pos<=3)chips.push({c:"good",t:"✓ 頭選保住三甲位置"});
+
+  var baseO=w1?(ODDS_BASELINE[raceNo+"-"+w1.no+"-"+w1.name]||preOddsByNo[w1.no]):null;
+  var s1="";
+  if(w1){
+    s1="頭馬 #"+w1.no+" "+w1.name+(w1.sp!=null?"（最終 "+w1.sp.toFixed(1)+" 倍）":"")
+      +(wRank?"賽前排模型第 "+wRank+" 位"+(w1.pModel!=null?"（估勝率 "+pct(w1.pModel)+"）":""):"");
+    if(baseO!=null&&w1.sp!=null&&w1.sp<=baseO*0.88&&baseO-w1.sp>=0.4){
+      s1+="，由早盤 "+baseO.toFixed(1)+" 倍落飛至 "+w1.sp.toFixed(1)+" 倍獲資金追捧跑出。";
+    }else if(w1.sp!=null&&w1.sp>=10){
+      s1+="，以 "+w1.sp.toFixed(1)+" 倍中冷門姿態突圍勝出。";
+    }else{
+      s1+="，順利贏出今場。";
+    }
+  }
+  var placedPicks=picks4.filter(function(p){return posMap[p.no]>=1&&posMap[p.no]<=4;});
+  var s2="";
+  if(placedPicks.length){
+    s2="重點頭 4 位之中，"+placedPicks.map(function(p){
+      return "#"+p.no+" "+p.name+"跑第 "+posMap[p.no];
+    }).join("、")+"（4 匹有 "+placedPicks.length+" 匹入前四）";
+    if(top1Pick&&!posMap[top1Pick.no]){
+      s2+="；頭選 #"+top1Pick.no+" "+top1Pick.name+"（"+pct(top1Pick.pModel)+"）今場未能入圍。";
+    }else{
+      s2+="。";
+    }
+  }else if(top1Pick){
+    s2="重點頭 4 位（包括頭選 #"+top1Pick.no+" "+top1Pick.name+"）今場俱未能跑入前四。";
+  }
+  var cl=raceClarity(m.rows);
+  var fav=ranked.filter(function(x){return x.odds!=null;}).slice().sort(function(a,b){return a.odds-b.odds;})[0];
+  var s3="賽前形勢標示「"+cl.label+"」，";
+  if(w1&&w1.sp!=null&&w1.sp>=10&&fav&&fav.no!==w1.no){
+    s3+="熱門馬受制下由冷門馬突圍，拉高同場派彩。";
+  }else if(hasWinnerInTop4&&hitsInTop4>=2){
+    s3+="整體名次落喺模型重點頭 4 位範圍之內。";
+  }else if(hasWinnerInTop4){
+    s3+="頭馬落喺重點頭 4 位之內，惟配腳有冷門馬殺入。";
+  }else if(hitsInTop3>=2){
+    s3+="雖然頭馬由外圍馬突圍，但重點頭 4 位仍佔三甲兩席。";
+  }else{
+    s3+="今場走勢偏離賽前數據預期，屬冷門亂局。";
+  }
+
+  return {
+    sealed:sealed,frozenAt:sealed?(fr.frozen_at||""):"",sha10:sealed?(fr.sha10||""):"",
+    top4:top4,dividends:res.dividends||[],picks4:picks4,posMap:posMap,
+    w1:w1,wRank:wRank,hitsInTop4:hitsInTop4,hasWinnerInTop4:hasWinnerInTop4,
+    top1Pos:top1Pos,chips:chips,reviewText:s1+s2+s3
+  };
+}
+function dividendsBlockHtml(divs){
+  if(!divs||!divs.length){
+    return '<div class="div-sec"><div class="div-kicker"><span>馬會官方派彩（每 $10 一注）</span><span>待公佈後自動補上</span></div></div>';
+  }
+  var primaryOrder=["獨贏","位置","連贏","位置Q"];
+  var exoticOrder=["二重彩","三重彩","單T","四連環","四重彩"];
+  var byPool={};
+  divs.forEach(function(d){if(!byPool[d.pool])byPool[d.pool]=[];byPool[d.pool].push(d);});
+  var pTiles=primaryOrder.filter(function(p){return byPool[p];}).map(function(p){
+    return '<div class="div-tile"><div class="div-pool">'+esc(p)+'</div><div class="div-lines">'
+      +byPool[p].map(function(x){
+        return '<div class="div-line"><span class="div-comb mono">#'+esc(x.comb)+'</span><span class="div-pay mono">$'+esc(x.payout)+'</span></div>';
+      }).join("")+'</div></div>';
+  }).join("");
+  var exRows=exoticOrder.filter(function(p){return byPool[p];}).map(function(p){
+    return byPool[p].map(function(x){
+      return '<div class="div-exotic-row"><span><b>'+esc(p)+'</b> <span class="mono" style="color:var(--dim)">#'+esc(x.comb)+'</span></span><span class="div-pay mono">$'+esc(x.payout)+'</span></div>';
+    }).join("");
+  }).join("");
+  return '<div class="div-sec">'
+    +'<div class="div-kicker"><span>馬會官方派彩（每 $10 一注）</span><span>官方公佈</span></div>'
+    +(pTiles?'<div class="div-grid">'+pTiles+'</div>':'')
+    +(exRows?'<details class="div-more"><summary>更多彩池派彩（二重彩・三重彩・單T・四連環・四重彩）</summary><div class="div-exotic-list">'+exRows+'</div></details>':'')
+    +'</div>';
+}
+function resultReviewCardHtml(raceNo){
+  var rv=buildReviewData(raceNo);
+  if(!rv)return "";
+  var posLabels=["","冠","亞","季","殿"];
+  var podium=rv.top4.map(function(it){
+    var p=it.pos>=1&&it.pos<=4?it.pos:4;
+    var mrTxt=it.mRank?("模型第 "+it.mRank+" 位"+(it.mRank<=4?" ✓":"")):"";
+    return '<div class="podium-item p'+p+'">'
+      +'<div class="podium-left"><span class="pos-medal">'+(posLabels[p]||p)+(it.dh?"平":"")+'</span>'
+      +silk(it.no)+'<span class="podium-nm">#'+it.no+' '+esc(it.name)+'</span></div>'
+      +'<div class="podium-right">'
+      +(it.sp!=null?'<span class="podium-sp mono">'+it.sp.toFixed(1)+' 倍</span>':'')
+      +(mrTxt?'<span class="podium-mr'+(it.mRank<=4?' hit':'')+'">'+mrTxt+'</span>':'')
+      +'</div></div>';
+  }).join("");
+  return '<section class="res-card" aria-label="官方賽果與賽後檢討">'
+    +'<div class="res-head"><h3 class="res-title">馬會官方賽果</h3><div class="res-badges">'
+    +(rv.sealed?'<span class="res-pill seal mono">賽前 '+(rv.frozenAt||'封存')+' 凍結對照</span>':'')
+    +'<span class="res-pill">已完場</span></div></div>'
+    +'<div class="podium-grid">'+podium+'</div>'
+    +dividendsBlockHtml(rv.dividends)
+    +'<div class="rv-box"><div class="rv-head"><b>今場賽後檢討覆盤</b>'
+    +'<div class="rv-chips">'+rv.chips.map(function(c){return '<span class="rv-chip '+c.c+'">'+esc(c.t)+'</span>';}).join("")+'</div></div>'
+    +'<p class="rv-text">'+esc(rv.reviewText)+'</p>'
+    +'<div class="rv-foot"><button type="button" class="lo-btn" data-go-review="1">睇全日覆盤及累積往績 →</button></div>'
+    +'</div></section>';
+}
+function mergedTrackRecordRaces(){
+  var base=(TRACK_RECORD&&TRACK_RECORD.races)?TRACK_RECORD.races.slice():[];
+  var seen={};
+  base.forEach(function(r){if(r.race_id)seen[r.race_id]=true;});
+  if(RACE_FREEZES&&MEETING_META&&MEETING_META.date){
+    Object.keys(RACE_FREEZES).sort(function(a,b){return (+b)-(+a);}).forEach(function(rk){
+      var fr=RACE_FREEZES[rk];
+      if(!fr||!fr.race_id||seen[fr.race_id])return;
+      var rv=buildReviewData(+rk);
+      if(!rv||!rv.top4||!rv.top4.length)return;
+      seen[fr.race_id]=true;
+      base.unshift({
+        race_id:fr.race_id,
+        date:MEETING_META.date,
+        venue:MEETING_META.venue||"ST",
+        venue_zh:(MEETING_META.venue==="HV")?"跑馬地":"沙田",
+        race_no:+rk,
+        frozen_hhmm:fr.frozen_at||"",
+        timing:fr.timing||"on_time",
+        sha10:fr.sha10||"",
+        picks:rv.picks4.map(function(p){return {no:p.no,name:p.name,p:p.pModel,odds:p.odds};}),
+        top4:rv.top4.map(function(t){return {pos:t.pos,no:t.no,name:t.name,sp:t.sp,m_rank:t.mRank};}),
+        winner_rank:rv.wRank,
+        winner_p:rv.w1?rv.w1.pModel:null
+      });
+    });
+  }
+  base.sort(function(a,b){
+    if(a.date!==b.date)return a.date<b.date?1:-1;
+    return (b.race_no||0)-(a.race_no||0);
+  });
+  return base;
+}
+function renderReviewPanel(){
+  var panel=document.getElementById("reviewPanel");
+  if(!panel)return;
+  var settled=mergedTrackRecordRaces();
+  var n=settled.length;
+  var top1Win=0,top1Place=0,top4Win=0,top4Q=0,top4Trio=0,sumHits4=0;
+  settled.forEach(function(rec){
+    var pNos=(rec.picks||[]).map(function(p){return +p.no;});
+    var pSet={};pNos.forEach(function(no){pSet[no]=true;});
+    var posMap={};
+    (rec.top4||[]).forEach(function(t){posMap[+t.no]=+t.pos;});
+    var t1=pNos[0];
+    if(t1&&posMap[t1]===1)top1Win++;
+    if(t1&&posMap[t1]>=1&&posMap[t1]<=3)top1Place++;
+    var wHit=(rec.top4||[]).some(function(t){return +t.pos===1&&pSet[+t.no];});
+    if(wHit)top4Win++;
+    var top2=(rec.top4||[]).filter(function(t){return +t.pos<=2;}).map(function(t){return +t.no;});
+    var top3=(rec.top4||[]).filter(function(t){return +t.pos<=3;}).map(function(t){return +t.no;});
+    if(top2.length>=2&&top2.slice(0,2).every(function(no){return !!pSet[no];}))top4Q++;
+    if(top3.length>=3&&top3.slice(0,3).every(function(no){return !!pSet[no];}))top4Trio++;
+    sumHits4+=pNos.filter(function(no){return posMap[no]>=1&&posMap[no]<=4;}).length;
+  });
+  function rateStr(cnt){return n>0?(cnt/n*100).toFixed(1)+"%":"—";}
+
+  var html='<section class="card" style="margin-top:10px" aria-label="累積賽前封存往績">'
+    +'<div class="res-head"><h3 style="margin:0">累積賽前封存真實往績</h3>'
+    +'<span class="res-pill seal mono">'+(TRACK_RECORD&&TRACK_RECORD.integrity_ok!==false?'✓ 哈希鏈防竄改驗證':'賽前封存帳本')+'</span></div>'
+    +'<p class="hint" style="margin-top:6px">只計開跑前已自動封存預測並完成馬會官方賽果結算之場次，事後絕不改數。</p>';
+  if(n>0){
+    html+='<div class="kpi-grid">'
+      +'<div class="kpi-tile hi"><div class="kpi-lbl">第 1 位入三甲（位置）</div><div class="kpi-val mono">'+rateStr(top1Place)+'</div><div class="kpi-sub mono">'+top1Place+' / '+n+' 場命中</div></div>'
+      +'<div class="kpi-tile hi"><div class="kpi-lbl">頭 4 位包中頭馬</div><div class="kpi-val mono">'+rateStr(top4Win)+'</div><div class="kpi-sub mono">'+top4Win+' / '+n+' 場包中</div></div>'
+      +'<div class="kpi-tile"><div class="kpi-lbl">第 1 位直接勝出</div><div class="kpi-val mono">'+rateStr(top1Win)+'</div><div class="kpi-sub mono">'+top1Win+' / '+n+' 場獨贏</div></div>'
+      +'<div class="kpi-tile"><div class="kpi-lbl">頭 4 位包中連贏</div><div class="kpi-val mono">'+rateStr(top4Q)+'</div><div class="kpi-sub mono">'+top4Q+' / '+n+' 場冠亞齊中</div></div>'
+      +'<div class="kpi-tile"><div class="kpi-lbl">頭 4 位包中單 T</div><div class="kpi-val mono">'+rateStr(top4Trio)+'</div><div class="kpi-sub mono">'+top4Trio+' / '+n+' 場三甲全中</div></div>'
+      +'<div class="kpi-tile"><div class="kpi-lbl">場均頭 4 入前四</div><div class="kpi-val mono">'+(sumHits4/n).toFixed(2)+' 匹</div><div class="kpi-sub mono">累積 '+n+' 場封存紀錄</div></div>'
+      +'</div>';
+  }
+  html+='</section>';
+
+  var finishedToday=[];
+  RACES.forEach(function(race){
+    var rv=buildReviewData(race.raceNo);
+    if(rv)finishedToday.push({race:race,rv:rv});
+  });
+  var t4WinsToday=finishedToday.filter(function(x){return x.rv.hasWinnerInTop4;}).length;
+  var t1PlaceToday=finishedToday.filter(function(x){return x.rv.top1Pos&&x.rv.top1Pos<=3;}).length;
+
+  html+='<section class="card" style="margin-top:12px" aria-label="本賽日賽果與檢討">'
+    +'<div class="res-head"><h3 style="margin:0">本賽日完場賽果與檢討</h3>'
+    +'<span class="res-pill">'+(finishedToday.length?('已完 '+finishedToday.length+' / '+RACES.length+' 場'):'待頭場完賽')+'</span></div>';
+  if(!finishedToday.length){
+    html+='<p class="hint" style="margin-top:8px">今日賽事完場並公佈官方名次後，呢度會每 45 秒自動更新冠亞季殿賽果、派彩與逐場白話檢討覆盤。</p>';
+  }else{
+    html+='<p class="hint" style="margin-top:6px">今日已完 <b>'+finishedToday.length+'</b> 場：重點頭 4 位包中頭馬 <b>'+t4WinsToday+'</b> 場，頭選跑入三甲 <b>'+t1PlaceToday+'</b> 場。撳場次可睇完整派彩。</p>'
+      +'<div class="rv-list">'+finishedToday.slice().reverse().map(function(item){
+        var race=item.race,rv=item.rv;
+        var posMap=rv.posMap;
+        var winDiv=(rv.dividends||[]).filter(function(d){return d.pool==="獨贏";})[0];
+        var qDiv=(rv.dividends||[]).filter(function(d){return d.pool==="連贏";})[0];
+        return '<div class="rv-item">'
+          +'<div class="rv-item-top"><span class="rv-item-title">第 '+race.raceNo+' 場 · '+esc([race.cls,race.dist?race.dist+" 米":null].filter(Boolean).join(" "))+'</span>'
+          +'<div class="rv-chips">'+rv.chips.slice(0,2).map(function(c){return '<span class="rv-chip '+c.c+'">'+esc(c.t)+'</span>';}).join("")+'</div></div>'
+          +'<div class="rv-podium-line">'+rv.top4.slice(0,4).map(function(t){
+              var lbl=["","冠","亞","季","殿"][t.pos]||("第"+t.pos);
+              return lbl+' #'+t.no+' '+esc(t.name)+(t.sp!=null?' ('+t.sp.toFixed(1)+'倍)':'');
+            }).join(' · ')
+            +((winDiv||qDiv)?' <span class="mono" style="color:var(--accent-bright)">｜'
+              +[winDiv?'獨贏 $'+winDiv.payout:null,qDiv?'連贏 $'+qDiv.payout:null].filter(Boolean).join(' · ')+'</span>':'')
+          +'</div>'
+          +'<div class="rv-picks-line">賽前頭 4 位：'+rv.picks4.map(function(p,idx){
+              var fp=posMap[p.no];
+              var txt='第'+(idx+1)+'位 #'+p.no+' '+esc(p.name)+(fp?' ('+["","冠","亞","季","殿"][fp]+')':'');
+              return fp?'<b class="hit">'+txt+'</b>':txt;
+            }).join(' · ')+'</div>'
+          +'<p class="rv-text" style="font-size:13px;margin-top:6px">'+esc(rv.reviewText)+'</p>'
+          +'<div class="rv-foot"><button type="button" class="lo-btn" data-jump-race="'+race.raceNo+'">睇第 '+race.raceNo+' 場完整派彩 →</button></div>'
+          +'</div>';
+      }).join("")+'</div>';
+  }
+  html+='</section>';
+
+  if(n>0){
+    var groups=[],gMap={};
+    settled.forEach(function(rec){
+      var gk=rec.date+"_"+rec.venue;
+      if(!gMap[gk]){gMap[gk]={date:rec.date,venue_zh:rec.venue_zh,items:[]};groups.push(gMap[gk]);}
+      gMap[gk].items.push(rec);
+    });
+    html+='<section class="card" style="margin-top:12px" aria-label="歷次賽日封存紀錄"><h3 style="margin:0">歷次賽日封存對照紀錄</h3>'
+      +'<p class="hint" style="margin-top:4px">每場均附開跑前封存時間與防竄改簽名，供公開核對。</p>';
+    groups.forEach(function(g,gi){
+      var gWin=g.items.filter(function(rec){
+        var pSet={};(rec.picks||[]).forEach(function(p){pSet[+p.no]=true;});
+        return (rec.top4||[]).some(function(t){return +t.pos===1&&pSet[+t.no];});
+      }).length;
+      html+='<details class="fold" style="margin-top:10px"'+(gi===0?' open':'')+'>'
+        +'<summary><span>'+esc(g.date)+' '+esc(g.venue_zh)+'<span class="sum-sub">已結算 '+g.items.length+' 場 · 頭 4 包中頭馬 '+gWin+' 場</span></span></summary>'
+        +'<div class="rv-list" style="padding-bottom:12px">'+g.items.map(function(rec){
+          var posMap={};(rec.top4||[]).forEach(function(t){posMap[+t.no]=+t.pos;});
+          var hits=(rec.picks||[]).filter(function(p){return posMap[+p.no]>=1&&posMap[+p.no]<=4;}).length;
+          return '<div class="rv-item">'
+            +'<div class="rv-item-top"><span class="rv-item-title">第 '+rec.race_no+' 場</span>'
+            +'<div class="rv-chips">'
+            +(rec.winner_rank&&rec.winner_rank<=4
+              ?'<span class="rv-chip hit">✓ 第 '+rec.winner_rank+' 位勝出</span>'
+              :'<span class="rv-chip">頭馬排第 '+(rec.winner_rank||"—")+' 位</span>')
+            +'<span class="rv-chip '+(hits>=2?'good':'')+'">頭 4 中 '+hits+' 匹入前四</span>'
+            +'</div></div>'
+            +'<div class="rv-podium-line">賽果：'+(rec.top4||[]).slice(0,4).map(function(t){
+              return (["","冠","亞","季","殿"][t.pos]||t.pos)+' #'+t.no+' '+esc(t.name)+(t.sp!=null?' ('+Number(t.sp).toFixed(1)+'倍)':'');
+            }).join(' · ')+'</div>'
+            +'<div class="rv-picks-line">賽前頭 4：'+(rec.picks||[]).map(function(p){
+              var fp=posMap[+p.no];
+              var s='#'+p.no+' '+esc(p.name)+' '+pct(p.p)+(fp?' ('+["","冠","亞","季","殿"][fp]+')':'');
+              return fp?'<b class="hit">'+s+'</b>':s;
+            }).join(' · ')+'</div>'
+            +'<div class="tr-seal mono">賽前 '+(rec.frozen_hhmm||"")+' 封存'+(rec.sha10?' · 簽名 #'+esc(rec.sha10):'')+'</div>'
+            +'</div>';
+        }).join("")+'</div></details>';
+    });
+    html+='<p class="hint" style="margin-top:10px">註：過往命中統計僅反映歷史封存紀錄，不保證未來賽果，亦不構成任何投注建議。</p></section>';
+  }
+  panel.innerHTML=html;
+  Array.prototype.forEach.call(panel.querySelectorAll("[data-jump-race]"),function(btn){
+    btn.addEventListener("click",function(){
+      state.userPickedRace=true;
+      state.raceNo=+btn.getAttribute("data-jump-race");
+      state.tab="focus";
+      renderTabs();renderPicker();renderRace();scrollToContent();
+    });
+  });
+}
+
+var TAB_OF={"官方賽果與賽後檢討":"focus","賠率動向":"focus","機率排名第1至4位圖表比較":"detail","九種玩法概率":"bets",
   "全場勝率圖":"field","全場馬匹":"field","兩匹馬對比":"field","單場拆解":"detail","進階資料":"detail"};
 function renderTabs(){
   Array.prototype.forEach.call(document.querySelectorAll(".tab-btn"),function(btn){
@@ -1734,16 +2204,22 @@ function renderTabs(){
 }
 function applyTab(){
   var view=document.getElementById("raceView");
+  var rev=document.getElementById("reviewPanel");
+  var isRev=state.tab==="review";
+  if(rev)rev.hidden=!isRev;
+  view.hidden=isRev;
+  if(isRev)return;
   Array.prototype.forEach.call(view.children,function(el){
     if(el.classList.contains("race-head")||el.classList.contains("live-odds-box")){el.hidden=false;return;}
-    if(el.classList.contains("top4")||el.classList.contains("sec-kicker")){el.hidden=state.tab!=="focus";return;}
+    if(el.classList.contains("top4")||el.classList.contains("sec-kicker")||el.classList.contains("res-card")){el.hidden=state.tab!=="focus";return;}
     var t=TAB_OF[el.getAttribute("aria-label")];
     el.hidden=t?state.tab!==t:false;
   });
 }
 function scrollToContent(){
-  var bar=document.getElementById("topbar"),view=document.getElementById("raceView");
-  var y=view.getBoundingClientRect().top+window.scrollY-bar.offsetHeight-6;
+  var bar=document.getElementById("topbar");
+  var target=(state.tab==="review"?document.getElementById("reviewPanel"):document.getElementById("raceView"))||document.getElementById("raceView");
+  var y=target.getBoundingClientRect().top+window.scrollY-bar.offsetHeight-6;
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({top:Math.max(0,y),behavior:reduce?"auto":"smooth"});
 }
@@ -1753,18 +2229,23 @@ function renderOverview(){
     var top=bm[0],rest=bm.slice(1,4);
     var hasOdds=MODEL[race.raceNo].hasOdds;
     var fav=hasOdds?MODEL[race.raceNo].rows.filter(function(r){return r.odds!=null;}).sort(function(a,b){return a.odds-b.odds;})[0]:null;
+    var rv=buildReviewData(race.raceNo);
+    var resLine=rv&&rv.w1
+      ?'<div class="ov-top3" style="color:var(--accent);font-weight:800">已完場 · 冠 #'+rv.w1.no+' '+esc(rv.w1.name)+(rv.w1.sp!=null?' ('+rv.w1.sp.toFixed(1)+'倍)':'')+' · 頭 4 中 '+rv.hitsInTop4+' 匹</div>'
+      :'';
     return '<button type="button" class="ov-card" data-race="'+race.raceNo+'" aria-label="睇第 '+race.raceNo+' 場">'
-      +'<div class="ov-top"><span class="ov-race">'+esc(raceTitleText(race))+'</span><span class="ov-time mono">'+race.postTime+'</span></div>'
+      +'<div class="ov-top"><span class="ov-race">'+esc(raceTitleText(race))+'</span><span class="ov-time mono">'+(rv?'已完場':race.postTime)+'</span></div>'
       +'<div class="ov-meta">'+[race.cls,race.dist?race.dist+' 米':null,surfaceText(race),race.runners.length+' 匹'].filter(Boolean).join(' · ')+'</div>'
       +(function(){var c=raceClarity(MODEL[race.raceNo].rows),pl=paceLabel(race.raceNo);return '<div class="ov-pace">'+(pl?'步速：'+pl+' · ':'')+'形勢：'+c.label+'</div>';})()
       +'<div class="ov-pick">第 1 位 <b>'+top.no+' 號 '+esc(top.horseZh)+'</b> <span class="ov-pct mono">'+pct(top.pModel)+'</span>'
       +(top.odds!=null?' <span class="mono" style="color:var(--dim);font-size:12.5px">('+top.odds.toFixed(1)+'倍)</span>':'')
       +'<div class="ov-top3">'+rest.map(function(r,idx){return '第'+(idx+2)+'位 '+r.no+'號 '+esc(r.horseZh)+' '+pct(r.pModel);}).join(' · ')+'</div>'
-      +(hasOdds&&fav&&fav.no!==top.no?'<div class="ov-top3" style="color:var(--accent-bright);font-weight:700">市場大熱 '+fav.no+' 號 '+esc(fav.horseZh)+' · '+fav.odds.toFixed(1)+' 倍</div>':'')
+      +(resLine||(hasOdds&&fav&&fav.no!==top.no?'<div class="ov-top3" style="color:var(--accent-bright);font-weight:700">市場大熱 '+fav.no+' 號 '+esc(fav.horseZh)+' · '+fav.odds.toFixed(1)+' 倍</div>':''))
       +'</div></button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll(".ov-card"),function(btn){
     btn.addEventListener("click",function(){
+      state.userPickedRace=true;
       state.raceNo=+btn.getAttribute("data-race");state.tab="focus";state.openNo=null;state.showOneClick=false;state.showOddsEditor=false;state.selectedNo=null;state.search="";state.compareA=null;state.compareB=null;
       renderTabs();renderPicker();renderRace();scrollToContent();
     });
@@ -1773,12 +2254,17 @@ function renderOverview(){
 function renderPicker(){
   var picker=document.getElementById("racePicker");
   picker.innerHTML=RACES.map(function(race){
-    return '<button type="button" class="race-btn" data-race="'+race.raceNo+'" aria-pressed="'+(state.raceNo===race.raceNo)+'">'
-      +'<span class="rn">R'+race.raceNo+'</span><span class="rt mono">'+race.postTime+'</span></button>';
+    var res=getRaceResult(race.raceNo);
+    var w1=res&&res.top4&&res.top4[0];
+    return '<button type="button" class="race-btn'+(res?' done':'')+'" data-race="'+race.raceNo+'" aria-pressed="'+(state.raceNo===race.raceNo)+'">'
+      +'<span class="rn">R'+race.raceNo+(res?'<i class="rdone" aria-hidden="true">✓</i>':'')+'</span>'
+      +'<span class="rt mono">'+(w1?('#'+w1.no+' 勝'):race.postTime)+'</span></button>';
   }).join("");
   Array.prototype.forEach.call(picker.querySelectorAll(".race-btn"),function(btn){
     btn.addEventListener("click",function(){
+      state.userPickedRace=true;
       state.raceNo=+btn.getAttribute("data-race");state.openNo=null;state.showOneClick=false;state.showOddsEditor=false;state.selectedNo=null;state.search="";state.compareA=null;state.compareB=null;
+      if(state.tab==="review"){state.tab="focus";renderTabs();}
       renderPicker();renderRace();scrollToContent();
     });
   });
@@ -1794,6 +2280,7 @@ function renderRace(){
   var maxP=Math.max.apply(null,rows.map(function(r){return r.pModel;}).concat([0.01]));
   var medals=["第 1 位","第 2 位","第 3 位","第 4 位"];
   var cl=raceClarity(rows);
+  var raceRes=getRaceResult(race.raceNo),finMap=finishPosMap(race.raceNo);
 
   var html="";
   html+=liveOddsBoxHtml(race.raceNo);
@@ -1801,6 +2288,7 @@ function renderRace(){
     +'<div class="race-head-top">'
     +'<h3>'+esc(raceTitleText(race))+'</h3>'
     +'<div class="race-head-right">'
+    +(raceRes?'<span class="res-pill">已完場</span>':'')
     +(race.postTime?'<span class="time-pill mono">'+esc(race.postTime)+' 開跑</span>':'')
     +'<span class="tagchip '+cl.tone+'">'+esc(cl.label)+'</span>'
     +'</div></div>'
@@ -1810,14 +2298,17 @@ function renderRace(){
     +(PACE_RACES[race.raceNo]?'<p class="pace-line"><span class="tagchip '+PACE_RACES[race.raceNo].chip+'">步速：'+paceLabel(race.raceNo)+'</span>'+PACE_RACES[race.raceNo].line+'</p>':'')
     +'</div>';
 
-  html+='<div class="sec-kicker"><b>重點頭 4 位</b><span>按估計勝率排 · 全場加埋 100%</span></div>';
+  html+=resultReviewCardHtml(race.raceNo);
+
+  html+='<div class="sec-kicker"><b>'+(raceRes?'賽前重點頭 4 位對照':'重點頭 4 位')+'</b><span>按估計勝率排 · 全場加埋 100%</span></div>';
   html+='<div class="top4">'+top4.map(function(r,i){
     var ri=shortReason(r,race.raceNo,rows);
-    var mv=oddsMovePillHtml(race.raceNo,r);
+    var mv=raceRes?"":oddsMovePillHtml(race.raceNo,r);
+    var fpHtml=finishPillHtml(finMap[r.no]);
     var subParts=[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.weight!=null?r.weight+" 磅":null].filter(Boolean).join(" · ");
     return '<article class="pick-card'+(i===0?" first":"")+'">'
       +'<div class="pick-top">'
-      +'<span class="rank-pill r'+(i+1)+'">'+medals[i]+'</span>'
+      +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="rank-pill r'+(i+1)+'">'+medals[i]+'</span>'+fpHtml+'</div>'
       +'<div class="odds-group">'
       +(r.odds!=null?'<span class="odds-pill mono">'+r.odds.toFixed(1)+' 倍</span>':'')
       +mv
@@ -1913,8 +2404,9 @@ function renderRace(){
     +'<p class="bet-explain">'+active.explain+'</p>';
   if(dist){
     html+=(combos.length?'<div class="combo-list">'+combos.map(function(c,i){
-        return '<div class="combo'+(i===0?" top":"")+'"><span class="rank mono">'+(i+1)+'</span>'
-          +'<span class="horses">'+comboHorsesHtml(c.horses,active.ordered)+'</span>'
+        var won=isWinningCombo(active.id,c.horses,raceRes,rows.length);
+        return '<div class="combo'+(i===0?" top":"")+(won?" won":"")+'"><span class="rank mono">'+(i+1)+'</span>'
+          +'<span class="horses">'+comboHorsesHtml(c.horses,active.ordered)+(won?'<span class="win-hit">✓ 命中</span>':'')+'</span>'
           +'<span class="cp"><span class="v mono">'+pct(c.prob)+'</span>'
           +'<span class="bar" aria-hidden="true"><i style="width:'+Math.max(4,(c.prob/maxCombo)*100)+'%"></i></span></span></div>';
       }).join("")+'</div>':'<p class="hint">今場得 '+rows.length+' 匹出賽，馬會唔設呢個玩法。</p>')
@@ -1934,17 +2426,18 @@ function renderRace(){
       return found?found.prob:0;
     }
     var t1=top4[0],t2=top4[1],t3=top4[2];
-    var oc=[{label:"獨贏",horses:[t1],prob:probOf("win",[t1]),ordered:false}];
-    if(dist.place.length)oc.push({label:"位置",horses:[t1],prob:probOf("place",[t1]),ordered:false});
-    if(t2)oc.push({label:"連贏",horses:[t1,t2],prob:probOf("quinella",[t1,t2]),ordered:false});
-    if(t2&&dist.quinellaPlace.length)oc.push({label:"位置Q",horses:[t1,t2],prob:probOf("quinellaPlace",[t1,t2]),ordered:false});
-    if(t2)oc.push({label:"二重彩",horses:[t1,t2],prob:probOf("forecast",[t1,t2]),ordered:true});
-    if(t3)oc.push({label:"三重彩",horses:[t1,t2,t3],prob:probOf("trio",[t1,t2,t3]),ordered:true});
-    if(t3)oc.push({label:"單T",horses:[t1,t2,t3],prob:probOf("singleT",[t1,t2,t3]),ordered:false});
-    if(fourth)oc.push({label:"四重彩",horses:[t1,t2,t3,fourth],prob:probOf("quartet",[t1,t2,t3,fourth]),ordered:true});
-    if(fourth)oc.push({label:"四連環",horses:[t1,t2,t3,fourth],prob:probOf("first4",[t1,t2,t3,fourth]),ordered:false});
+    var oc=[{id:"win",label:"獨贏",horses:[t1],prob:probOf("win",[t1]),ordered:false}];
+    if(dist.place.length)oc.push({id:"place",label:"位置",horses:[t1],prob:probOf("place",[t1]),ordered:false});
+    if(t2)oc.push({id:"quinella",label:"連贏",horses:[t1,t2],prob:probOf("quinella",[t1,t2]),ordered:false});
+    if(t2&&dist.quinellaPlace.length)oc.push({id:"quinellaPlace",label:"位置Q",horses:[t1,t2],prob:probOf("quinellaPlace",[t1,t2]),ordered:false});
+    if(t2)oc.push({id:"forecast",label:"二重彩",horses:[t1,t2],prob:probOf("forecast",[t1,t2]),ordered:true});
+    if(t3)oc.push({id:"trio",label:"三重彩",horses:[t1,t2,t3],prob:probOf("trio",[t1,t2,t3]),ordered:true});
+    if(t3)oc.push({id:"singleT",label:"單T",horses:[t1,t2,t3],prob:probOf("singleT",[t1,t2,t3]),ordered:false});
+    if(fourth)oc.push({id:"quartet",label:"四重彩",horses:[t1,t2,t3,fourth],prob:probOf("quartet",[t1,t2,t3,fourth]),ordered:true});
+    if(fourth)oc.push({id:"first4",label:"四連環",horses:[t1,t2,t3,fourth],prob:probOf("first4",[t1,t2,t3,fourth]),ordered:false});
     html+='<div class="oc-list">'+oc.map(function(o){
-      return '<div class="oc-item"><b class="lbl">'+o.label+'</b><span class="hs">'+comboHorsesHtml(o.horses,o.ordered)+'</span><span class="v mono">'+pct(o.prob)+'</span></div>';
+      var wonOc=isWinningCombo(o.id,o.horses,raceRes,rows.length);
+      return '<div class="oc-item'+(wonOc?' won':'')+'"><b class="lbl">'+o.label+'</b><span class="hs">'+comboHorsesHtml(o.horses,o.ordered)+(wonOc?'<span class="win-hit">✓ 命中</span>':'')+'</span><span class="v mono">'+pct(o.prob)+'</span></div>';
     }).join("")+'</div>'
     +'<p class="hint" style="margin-top:8px">以機率排名頭 4 位計算各玩法組合估計概率，唔係推介。</p>';
   }
@@ -1969,13 +2462,14 @@ function renderRace(){
     +'<div class="field">'+byModel.map(function(r,idx){
         var prof=horseProfile(r,rows,race.raceNo);
         var open=state.openNo===r.no;
-        var mv=oddsMovePillHtml(race.raceNo,r);
+        var mv=raceRes?"":oddsMovePillHtml(race.raceNo,r);
+        var fpRunner=finishPillHtml(finMap[r.no]);
         return '<div class="runner'+(idx<4?" top-tier":"")+(open?" open":"")+'" data-no="'+r.no+'" data-search="'
           +esc((r.no+" "+r.horseZh+" "+(r.horseEn||"")+" "+r.jockey+" "+r.trainer).toLowerCase())+'">'
           +'<button type="button" class="runner-btn" data-no="'+r.no+'" aria-expanded="'+open+'">'
           +'<span class="runner-rk mono">'+(idx+1)+'</span>'
           +silk(r.no)
-          +'<span class="runner-main"><span class="nm">'+esc(r.horseZh)+'</span>'
+          +'<span class="runner-main"><span class="nm">'+esc(r.horseZh)+(fpRunner?' '+fpRunner:'')+'</span>'
           +'<span class="sub" style="display:block">'+[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.rating!=null?r.rating+" 分":null,r.weight!=null?r.weight+" 磅":null].filter(Boolean).join(" · ")+'</span></span>'
           +'<span class="runner-pct"><span class="v mono">'+pct(r.pModel)+'</span>'
           +'<span class="rk mono">'+(r.odds!=null?r.odds.toFixed(1)+' 倍':'—')+mv+'</span></span>'
@@ -2011,6 +2505,11 @@ function renderRace(){
   document.getElementById("raceView").innerHTML=html;
   applyTab();
   bindLiveOddsEvents(race.raceNo);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go-review]"),function(btn){
+    btn.addEventListener("click",function(){
+      state.tab="review";renderTabs();renderReviewPanel();applyTab();scrollToContent();
+    });
+  });
 
   Array.prototype.forEach.call(document.querySelectorAll(".bet-btn"),function(btn){
     btn.addEventListener("click",function(){state.betType=btn.getAttribute("data-bet");renderRace();});
@@ -2068,6 +2567,7 @@ function renderRace(){
 Array.prototype.forEach.call(document.querySelectorAll(".tab-btn"),function(btn){
   btn.addEventListener("click",function(){
     state.tab=btn.getAttribute("data-tab");renderTabs();
+    if(state.tab==="review")renderReviewPanel();
     /* 懶計算觸發點：第一次撳入當前場次嘅「玩法」先計嗰場並砌內容；
        計過（有快取、內容已喺頁面）就只係顯示，唔重計唔重砌。 */
     if(state.tab==="bets"&&(!MODEL[state.raceNo].dist||!document.querySelector(".combo")))renderRace();
@@ -2077,6 +2577,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab-btn"),function(btn)
 });
 renderOverview();
 renderPicker();
+renderReviewPanel();
 renderTabs();
 renderRace();
 startLiveOddsSync();
