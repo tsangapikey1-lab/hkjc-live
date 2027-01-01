@@ -12,20 +12,24 @@
 <style>
   :root{
     color-scheme:light;
-    --bg:#f4f6f5; --bg-deep:#eef2f0; --surface:#ffffff; --surface2:#f7f9f8; --surface3:#e8eeeb;
-    --text:#0f172a; --dim:#52606d; --faint:#8492a6;
-    --border:rgba(15,23,42,.08); --border-soft:rgba(15,23,42,.07); --border-strong:rgba(15,23,42,.14);
-    --accent:#0f6b46; --accent-bright:#0a5437; --accent-soft:#ecf7f1;
-    --amber:#b45309; --rose:#c81e1e; --rose-soft:#fef2f2;
-    --blue:#1d4ed8; --blue-soft:#eff6ff; --emerald:#0f6b46;
-    --radius:16px;
-    --shadow-sm:0 1px 2px rgba(15,23,42,.04);
-    --shadow-card:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.035);
+    --bg:#f1f4f2; --bg-deep:#e7edea; --surface:#ffffff; --surface2:#f6f9f7; --surface3:#e4ebe7;
+    --text:#0c1524; --dim:#4e5d6c; --faint:#7f8ea3;
+    --border:rgba(12,21,36,.08); --border-soft:rgba(12,21,36,.065); --border-strong:rgba(12,21,36,.145);
+    --accent:#0b6b45; --accent-bright:#075335; --accent-soft:#eaf6f0;
+    --gold:#92400e; --gold-soft:#fef3c7; --gold-border:rgba(217,119,6,.36);
+    --amber:#b45309; --amber-soft:#fffbeb; --rose:#c81e1e; --rose-soft:#fef2f2;
+    --blue:#1d4ed8; --blue-soft:#eff6ff; --emerald:#0b6b45;
+    --radius:18px;
+    --bottom-padding:0px;
+    --shadow-sm:0 1px 2px rgba(12,21,36,.04),0 2px 8px rgba(12,21,36,.025);
+    --shadow-card:0 1px 2px rgba(12,21,36,.04),0 10px 26px -6px rgba(12,21,36,.055);
+    --shadow:0 2px 6px rgba(12,21,36,.045),0 14px 32px -8px rgba(12,21,36,.07);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0; color:var(--text); background:var(--bg);
+    margin:0; color:var(--text);
+    background:radial-gradient(1200px 420px at 50% -140px,rgba(11,107,69,.065),transparent 70%),var(--bg);
     font-family:"PingFang HK","Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei",sans-serif;
     -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -33,58 +37,58 @@
   [hidden]{display:none!important}
   .serif{font-family:inherit;letter-spacing:-.02em}
   .mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-  button{font:inherit;cursor:pointer;min-height:2.5rem;transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .1s ease}
+  button{font:inherit;cursor:pointer;min-height:2.5rem;transition:background-color .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .1s ease}
   button:active{transform:scale(.985)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .wrap{max-width:960px;margin:0 auto;padding:0 14px 48px}
-  @media(min-width:720px){.wrap{padding:0 24px 64px}}
+  .wrap{max-width:960px;margin:0 auto;padding:0 14px 52px}
+  @media(min-width:720px){.wrap{padding:0 24px 68px}}
 
-  .hero{padding:14px 2px 10px}
+  .hero{padding:15px 2px 11px}
   .hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .hero-title-row{display:flex;align-items:center;gap:8px}
-  .hero-mark{width:4px;height:20px;border-radius:999px;background:var(--accent);flex:none}
-  .hero h1{margin:0;font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:var(--text)}
-  @media(min-width:720px){.hero h1{font-size:23px}}
-  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0 12px}
-  .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;
-    background:var(--surface);border:1px solid var(--border-strong);color:var(--dim)}
-  .badge.solid{background:var(--accent-soft);border-color:rgba(15,107,70,.25);color:var(--accent-bright)}
+  .hero-title-row{display:flex;align-items:center;gap:9px}
+  .hero-mark{width:4.5px;height:21px;border-radius:999px;background:linear-gradient(180deg,#0f8556,#075335);flex:none}
+  .hero h1{margin:0;font-size:20.5px;line-height:1.18;font-weight:900;letter-spacing:-.028em;color:var(--text)}
+  @media(min-width:720px){.hero h1{font-size:23.5px}}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0 13.5px}
+  .badge{font-size:12px;font-weight:700;padding:3.5px 10px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--border-strong);color:var(--dim);box-shadow:var(--shadow-sm)}
+  .badge.solid{background:var(--accent-soft);border-color:rgba(11,107,69,.25);color:var(--accent-bright)}
 
   .topbar{position:sticky;top:0;z-index:60;
-    background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(255,255,255,.89);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
     margin:0 -14px;padding:8px 14px 10px;border-bottom:1px solid var(--border);
-    box-shadow:0 4px 14px rgba(15,23,42,.045)}
+    box-shadow:0 6px 20px -4px rgba(12,21,36,.055)}
   @media(min-width:720px){.topbar{margin:0 -24px;padding:10px 24px 11px}}
   .race-picker{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0 2px}
   .race-picker::-webkit-scrollbar{display:none}
-  .race-btn{flex:0 0 auto;min-width:58px;min-height:46px;padding:6px 10px;border-radius:12px;
+  .race-btn{flex:0 0 auto;min-width:60px;min-height:46px;padding:6px 10px;border-radius:12px;
     background:var(--surface2);border:1px solid var(--border-soft);text-align:center;color:var(--text);
     scroll-snap-align:center}
   .race-btn:hover{border-color:var(--border-strong);background:#fff}
-  .race-btn .rn{display:block;font-size:14.5px;font-weight:800;line-height:1.15}
+  .race-btn .rn{display:block;font-size:14.5px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
   .race-btn .rt{display:block;font-size:11px;color:var(--dim);margin-top:2px;font-weight:600}
-  .race-btn.done{background:#f2faf5;border-color:rgba(15,107,70,.22)}
+  .race-btn.done{background:#f1faf5;border-color:rgba(11,107,69,.22)}
   .race-btn.done .rt{color:var(--accent-bright);font-weight:700}
   .race-btn .rdone{font-style:normal;color:var(--accent);font-size:11.5px;margin-left:2px}
-  .race-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;
-    box-shadow:0 2px 8px rgba(15,107,70,.26)}
-  .race-btn[aria-pressed="true"] .rt,.race-btn[aria-pressed="true"] .rdone{color:rgba(255,255,255,.9)}
+  .race-btn[aria-pressed="true"]{background:linear-gradient(180deg,#0e7a4f,#085b3a);border-color:#085b3a;color:#fff;
+    box-shadow:0 3px 10px rgba(11,107,69,.28)}
+  .race-btn[aria-pressed="true"] .rt,.race-btn[aria-pressed="true"] .rdone{color:rgba(255,255,255,.92)}
 
   .tab-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:8px;
-    background:#eaf0ed;padding:3px;border-radius:12px}
+    background:#e6ede9;padding:3px;border-radius:12px}
   .tab-btn{background:transparent;border:none;border-radius:9px;padding:6px 2px;
     color:var(--dim);min-height:40px;text-align:center}
   .tab-btn:hover{color:var(--text)}
   .tab-btn .tl{display:block;font-size:13.5px;font-weight:800;line-height:1.15}
   .tab-btn .ts{display:block;font-size:10px;color:var(--faint);margin-top:1px;font-weight:600}
-  .tab-btn[aria-pressed="true"]{background:#fff;color:var(--accent);
-    box-shadow:0 1px 3px rgba(15,23,42,.1)}
+  .tab-btn[aria-pressed="true"]{background:#fff;color:var(--accent-bright);
+    box-shadow:0 1px 4px rgba(12,21,36,.11)}
   .tab-btn[aria-pressed="true"] .ts{color:var(--accent-bright)}
 
   .live-odds-box{margin-top:10px;background:var(--surface);border:1px solid var(--border);
     border-radius:16px;padding:10px 14px;box-shadow:var(--shadow-sm)}
-  .live-odds-box.synced{background:#f2faf5;border-color:rgba(15,107,70,.22)}
+  .live-odds-box.synced{background:linear-gradient(180deg,#f3fbf6 0%,#ffffff 100%);border-color:rgba(11,107,69,.22)}
   .live-odds-box.active{background:#fffbf2;border-color:rgba(180,83,9,.32)}
   .lo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
   .lo-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;font-weight:600;color:var(--text);min-width:0}
@@ -100,7 +104,7 @@
   .lo-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .lo-btn.sync{background:var(--accent);color:#fff;border-color:var(--accent)}
   .lo-btn.sync:disabled{opacity:.6;cursor:wait}
-  .lo-btn.auto-on{background:var(--accent-soft);color:var(--accent-bright);border-color:rgba(15,107,70,.3)}
+  .lo-btn.auto-on{background:var(--accent-soft);color:var(--accent-bright);border-color:rgba(11,107,69,.3)}
   .lo-btn.reset{background:#fff;border-color:rgba(200,30,30,.35);color:var(--rose)}
   .lo-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .lo-chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;
@@ -133,70 +137,113 @@
   .lo-msg{font-size:12.5px;color:var(--rose);font-weight:700;margin:6px 0 0}
 
   .race-head{margin-top:10px;background:var(--surface);border:1px solid var(--border);
-    border-radius:18px;padding:13px 16px;box-shadow:var(--shadow-sm)}
-  .race-head-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
-  .race-head h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
-  @media(min-width:720px){.race-head h3{font-size:21px}}
-  .race-head-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .time-pill{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;
+    border-radius:20px;padding:15px 17px;box-shadow:var(--shadow-card)}
+  .race-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+  .race-kicker-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rno-tag{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+    padding:2.5px 8px;border-radius:6px;background:var(--text);color:#fff}
+  .cls-pill{font-size:11.5px;font-weight:800;padding:2.5px 9px;border-radius:999px;
     background:var(--surface2);border:1px solid var(--border-strong);color:var(--text)}
+  .cls-pill.grp{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold)}
+  .race-head-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+  .race-head h3{margin:0;font-size:19.5px;font-weight:900;letter-spacing:-.022em;color:var(--text);line-height:1.25}
+  @media(min-width:720px){.race-head h3{font-size:22px}}
+  .race-head-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .time-pill{font-size:12px;font-weight:800;padding:3.5px 10px;border-radius:999px;
+    background:var(--surface2);border:1px solid var(--border-strong);color:var(--text)}
+  .race-specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .spec-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;
+    padding:3.5px 10px;border-radius:9px;background:var(--surface2);border:1px solid var(--border-soft);color:var(--dim)}
+  .spec-chip b{color:var(--text);font-weight:800}
+  .spec-chip.going{background:#f1faf5;border-color:rgba(11,107,69,.2);color:var(--accent-bright)}
+  .draw-strip{margin-top:9px;padding:8px 11px;border-radius:11px;
+    background:linear-gradient(90deg,#f2faf5 0%,#f8faf9 100%);border:1px solid rgba(11,107,69,.16);
+    font-size:12.5px;line-height:1.5;color:var(--dim);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+  .draw-strip .ds-tag{font-size:11px;font-weight:800;padding:1.5px 7px;border-radius:6px;
+    background:var(--accent);color:#fff;white-space:nowrap}
+  .draw-strip b{color:var(--text);font-weight:800}
   .race-meta-line{margin:6px 0 0;font-size:13px;color:var(--dim);font-weight:600;line-height:1.5}
   .race-meta-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .meta-chip{font-size:12px;font-weight:700;background:var(--surface2);color:var(--text);
     border:1px solid var(--border);padding:3px 9px;border-radius:999px}
   .pace-forecast{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--text);
-    background:#f2faf5;border:1px solid rgba(15,107,70,.2);border-radius:10px;padding:8px 11px;font-weight:600}
+    background:#f2faf5;border:1px solid rgba(11,107,69,.2);border-radius:10px;padding:8px 11px;font-weight:600}
   .pf-label{display:inline-block;background:var(--accent);color:#fff;font-weight:800;border-radius:999px;
     padding:1px 8px;margin-right:6px;font-size:11.5px}
   .pace-line,.clarity-line{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--dim)}
   .pace-line .tagchip,.clarity-line .tagchip{font-size:12px;padding:2px 9px;margin-right:6px}
 
-  .sec-kicker{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 8px}
-  .sec-kicker b{font-size:13.5px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+  .sec-kicker{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:15px 2px 9px}
+  .sec-kicker b{font-size:14px;font-weight:900;color:var(--accent-bright);letter-spacing:.01em}
   .sec-kicker span{font-size:12px;color:var(--dim);font-weight:600}
-  .top4{display:grid;grid-template-columns:1fr;gap:10px}
-  @media(min-width:680px){.top4{grid-template-columns:1fr 1fr;gap:12px}}
-  .pick-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;
-    padding:14px 16px;box-shadow:var(--shadow-card);transition:border-color .18s ease}
-  .pick-card:hover{border-color:var(--border-strong)}
-  .pick-card.first{border-color:rgba(15,107,70,.3);
-    background:linear-gradient(180deg,#f5fcf8 0%,#ffffff 46%)}
+  .top4{display:grid;grid-template-columns:1fr;gap:11px}
+  @media(min-width:680px){.top4{grid-template-columns:1fr 1fr;gap:13px}}
+  .pick-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;
+    padding:15px 16px;box-shadow:var(--shadow-card);transition:box-shadow .2s ease,border-color .2s ease}
+  .pick-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow)}
+  .pick-card.first{border-color:rgba(11,107,69,.32);
+    background:linear-gradient(180deg,rgba(11,107,69,.05) 0%,#ffffff 44%)}
   .pick-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .rank-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;
-    padding:3px 9px;border-radius:999px}
-  .rank-pill.r1{background:var(--accent);color:#fff}
+    padding:3.5px 10px;border-radius:999px;letter-spacing:.01em}
+  .rank-pill.r1{background:linear-gradient(135deg,#0e7a4f,#075335);color:#fff;box-shadow:0 2px 6px rgba(11,107,69,.22)}
   .rank-pill.r2{background:#1e293b;color:#fff}
   .rank-pill.r3{background:#475569;color:#fff}
   .rank-pill.r4{background:#e2e8f0;color:#334155}
+  .trump-pill{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:2.5px 8px;
+    border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold-border);color:var(--gold);white-space:nowrap}
   .odds-group{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
   .odds-pill{font-size:13px;font-weight:800;padding:3px 9px;border-radius:999px;
     background:var(--surface2);border:1px solid var(--border-strong);color:var(--text)}
+  .pla-pill{font-size:11.5px;font-weight:700;padding:2.5px 8px;border-radius:999px;
+    background:#fff;border:1px solid var(--border);color:var(--dim)}
   .mv-pill{font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:999px}
   .mv-pill.drop{background:var(--rose-soft);color:var(--rose);border:1px solid rgba(200,30,30,.22)}
   .mv-pill.drift{background:var(--blue-soft);color:var(--blue);border:1px solid rgba(29,78,216,.2)}
-  .pick-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}
+  .pick-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
   .pick-id{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
-  .silk{position:relative;flex:none;width:38px;height:38px;border-radius:50%;
-    border:1.5px solid rgba(15,23,42,.15);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+  .silk{position:relative;flex:none;width:40px;height:40px;border-radius:50%;
+    border:1.5px solid rgba(12,21,36,.14);overflow:hidden;
+    box-shadow:0 2px 5px rgba(12,21,36,.1),inset 0 1px 1px rgba(255,255,255,.42)}
   .silk span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-size:15px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.65)}
-  .pick-id .nm{font-size:18.5px;font-weight:800;line-height:1.2;color:var(--text);letter-spacing:-.015em}
-  .pick-id .sub{font-size:12.5px;color:var(--dim);margin-top:2px;line-height:1.35;font-weight:500}
+    font-size:15px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.68)}
+  .pick-id .nm{font-size:19px;font-weight:900;line-height:1.18;color:var(--text);letter-spacing:-.02em}
+  .pick-id .sub{font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.38;font-weight:600}
   .pick-prob{text-align:right;flex:none}
-  .pick-prob .v{font-size:24px;font-weight:900;line-height:1.05;color:var(--accent);letter-spacing:-.02em}
+  .pick-prob .v{font-size:25px;font-weight:900;line-height:1.02;color:var(--accent);letter-spacing:-.025em}
   .pick-card:not(.first) .pick-prob .v{color:var(--text)}
-  .pick-prob .k{font-size:11.5px;color:var(--dim);margin-top:2px;font-weight:600}
+  .pick-prob .k{font-size:11.5px;color:var(--dim);margin-top:3px;font-weight:600}
+  .pick-prob .k.pos{color:var(--accent-bright);font-weight:800}
+  .form-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;
+    margin-top:10px;padding:6px 9px;border-radius:11px;background:var(--surface2);border:1px solid var(--border-soft)}
+  .form-beads{display:inline-flex;align-items:center;gap:3.5px;flex-wrap:wrap}
+  .fb-lbl{font-size:11px;font-weight:700;color:var(--dim);margin-right:2px}
+  .f-bead{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
+    padding:0 4px;border-radius:6px;font-size:11.5px;font-weight:800;
+    background:#fff;border:1px solid var(--border);color:var(--dim)}
+  .f-bead.w1{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold);font-weight:900}
+  .f-bead.p3{background:var(--accent-soft);border-color:rgba(11,107,69,.28);color:var(--accent-bright);font-weight:900}
+  .form-meta-right{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .gear-pill{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;
+    background:#fff;border:1px solid var(--border-strong);color:var(--text)}
+  .gear-pill.chg{background:var(--amber-soft);border-color:rgba(180,83,9,.32);color:var(--amber);font-weight:800}
+  .hw-txt{font-size:11px;font-weight:700;color:var(--dim)}
+  .prob-gauge{position:relative;height:7px;background:var(--surface3);border-radius:999px;margin-top:10px;overflow:visible}
+  .prob-gauge i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0b6b45,#22a06b)}
+  .pick-card:not(.first) .prob-gauge i{background:linear-gradient(90deg,#1e293b,#475569)}
+  .prob-gauge .mkt-tick{position:absolute;top:-2.5px;bottom:-2.5px;width:2px;border-radius:2px;
+    background:rgba(12,21,36,.42);pointer-events:none}
   .bar{height:6px;background:var(--surface3);border-radius:999px;overflow:hidden;margin-top:10px}
-  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0f6b46,#259d6a)}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0b6b45,#22a06b)}
   .pick-card:not(.first) .bar i{background:linear-gradient(90deg,#334155,#64748b)}
-  .pick-reason{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#334155;
-    padding:8px 10px;border-radius:10px;background:var(--surface2)}
+  .pick-reason{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:#27364b;
+    padding:8.5px 11px;border-radius:11px;background:var(--surface2);border:1px solid var(--border-soft)}
   .pick-more{margin-top:8px;border-top:1px solid var(--border-soft)}
   .pick-more>summary{font-size:13px;font-weight:700;color:var(--dim);cursor:pointer;list-style:none;
     display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:36px;padding:6px 2px 0}
   .pick-more>summary:hover{color:var(--accent)}
   .pick-more>summary::-webkit-details-marker{display:none}
-  .pick-more>summary::after{content:"展開 ▾";font-size:12px;color:var(--accent);flex:none}
+  .pick-more>summary::after{content:"展開詳情・賠率走勢 ▾";font-size:12px;color:var(--accent);flex:none}
   .pick-more[open]>summary::after{content:"收起 ▴"}
   .pick-more-body{padding:4px 0 2px}
 
@@ -352,9 +399,11 @@
   .tagchip.pace-sim{color:#fff}
   .tagchip.pace-sim-solo{background:var(--accent);border-color:var(--accent)}
   .tagchip.pace-sim-contest{background:var(--rose);border-color:var(--rose)}
-  .tagchip.factor{background:#f3f0ff;border-color:#d8ccff;color:#4c1d95}
+  .tagchip.factor{background:var(--surface2);border-color:var(--border-strong);color:var(--text)}
+  .tagchip.gold{background:var(--gold-soft);border-color:var(--gold-border);color:var(--gold);font-weight:800}
   .tagchip.late-money{background:var(--rose);border-color:var(--rose);color:#fff}
   .runner-tags,.runner .pace-tags{padding:0 13px 9px;margin-top:-3px}
+  .runner .form-strip{margin:0 13px 8px}
   .spark{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
   .spark svg{flex:none}
   .spark .sl{font-size:12px;color:var(--dim);line-height:1.45}
@@ -556,7 +605,7 @@
 <script>
 "use strict";
 
-var RACES = [{"raceNo":1,"postTime":"12:30","name":"第 1 場","cls":"第五班","dist":1000,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"鄉村樂韻","draw":9,"jockey":"袁幸堯","trainer":"蔡約翰","weight":135,"rating":40,"odds":6.4},{"no":2,"horseZh":"摯友心得","draw":3,"jockey":"奧爾民","trainer":"桂福特","weight":134,"rating":39,"odds":48.0},{"no":3,"horseZh":"龍之尊","draw":8,"jockey":"艾兆禮","trainer":"游達榮","weight":133,"rating":38,"odds":10.0},{"no":4,"horseZh":"幸運二十","draw":6,"jockey":"金誠剛","trainer":"丁冠豪","weight":132,"rating":37,"odds":67.0},{"no":5,"horseZh":"威威神駒","draw":4,"jockey":"梁家俊","trainer":"韋達","weight":131,"rating":36,"odds":109.0},{"no":6,"horseZh":"辣得金","draw":2,"jockey":"蔡明紹","trainer":"巫偉傑","weight":131,"rating":36,"odds":10.0},{"no":7,"horseZh":"領航多財","draw":11,"jockey":"鍾易禮","trainer":"鄭俊偉","weight":130,"rating":35,"odds":132.0},{"no":8,"horseZh":"增旺","draw":10,"jockey":"艾道拿","trainer":"賀賢","weight":128,"rating":33,"odds":3.7},{"no":9,"horseZh":"紅衣財神","draw":5,"jockey":"何澤堯","trainer":"羅富全","weight":127,"rating":32,"odds":44.0},{"no":10,"horseZh":"果然僥倖","draw":13,"jockey":"黎應揚","trainer":"蘇偉賢","weight":123,"rating":28,"odds":7.5},{"no":11,"horseZh":"建測精英","draw":7,"jockey":"紀仁安","trainer":"黎昭昇","weight":122,"rating":27,"odds":9.9},{"no":12,"horseZh":"藍爵爺","draw":14,"jockey":"巫顯東","trainer":"徐雨石","weight":117,"rating":22,"odds":13.0},{"no":13,"horseZh":"不勞而獲","draw":12,"jockey":"楊明綸","trainer":"葉楚航","weight":115,"rating":19,"odds":5.9},{"no":14,"horseZh":"千杯","draw":1,"jockey":"田泰安","trainer":"告東尼","weight":115,"rating":17,"odds":17.0}]},{"raceNo":2,"postTime":"13:00","name":"第 2 場","cls":"第四班","dist":1200,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"丙午傳奇","draw":13,"jockey":"周俊樂","trainer":"沈集成","weight":135,"rating":60,"odds":1.9},{"no":2,"horseZh":"騰龍踏雪","draw":6,"jockey":"鍾易禮","trainer":"黎昭昇","weight":128,"rating":53,"odds":152.0},{"no":3,"horseZh":"共利高","draw":2,"jockey":"奧爾民","trainer":"伍鵬志","weight":127,"rating":52,"odds":13.0},{"no":4,"horseZh":"烈火寶貝","draw":9,"jockey":"巴度","trainer":"桂福特","weight":127,"rating":52,"odds":170.0},{"no":5,"horseZh":"魯班傳承","draw":3,"jockey":"金誠剛","trainer":"丁冠豪","weight":127,"rating":52,"odds":65.0},{"no":6,"horseZh":"騰雲絕影","draw":4,"jockey":"潘頓","trainer":"賀賢","weight":127,"rating":52,"odds":4.6},{"no":7,"horseZh":"智盛人生","draw":5,"jockey":"黎應揚","trainer":"方嘉柏","weight":127,"rating":52,"odds":62.0},{"no":8,"horseZh":"青春無敵","draw":14,"jockey":"梁家俊","trainer":"羅富全","weight":127,"rating":52,"odds":6.8},{"no":9,"horseZh":"錶之星晨","draw":12,"jockey":"何澤堯","trainer":"文家良","weight":127,"rating":52,"odds":33.0},{"no":10,"horseZh":"跨境駿馬","draw":7,"jockey":"艾兆禮","trainer":"蔡約翰","weight":126,"rating":51,"odds":19.0},{"no":11,"horseZh":"時尚歡欣","draw":1,"jockey":"楊明綸","trainer":"鄭俊偉","weight":122,"rating":47,"odds":58.0},{"no":12,"horseZh":"千杯敬典","draw":10,"jockey":"袁幸堯","trainer":"姚本輝","weight":122,"rating":47,"odds":26.0},{"no":13,"horseZh":"美好夢想","draw":11,"jockey":"艾道拿","trainer":"大衛希斯","weight":121,"rating":46,"odds":18.0},{"no":14,"horseZh":"加州勇勝","draw":8,"jockey":"田泰安","trainer":"告東尼","weight":120,"rating":45,"odds":57.0}]},{"raceNo":3,"postTime":"13:30","name":"第 3 場","cls":"第二班","dist":1600,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"包裝戰仕","draw":2,"jockey":"潘頓","trainer":"沈集成","weight":135,"rating":98,"odds":1.3},{"no":2,"horseZh":"太陽勇士","draw":3,"jockey":"袁幸堯","trainer":"大衛希斯","weight":134,"rating":97,"odds":37.0},{"no":3,"horseZh":"超輕鬆","draw":5,"jockey":"周俊樂","trainer":"姚本輝","weight":131,"rating":94,"odds":15.0},{"no":4,"horseZh":"風再起時","draw":1,"jockey":"梁家俊","trainer":"巫偉傑","weight":128,"rating":91,"odds":13.0},{"no":5,"horseZh":"櫻花酒杯","draw":7,"jockey":"何澤堯","trainer":"呂健威","weight":124,"rating":87,"odds":11.0},{"no":6,"horseZh":"一起美麗","draw":4,"jockey":"艾兆禮","trainer":"蔡約翰","weight":119,"rating":82,"odds":25.0},{"no":7,"horseZh":"千帆駒","draw":6,"jockey":"巴度","trainer":"蘇偉賢","weight":117,"rating":80,"odds":5.9}]},{"raceNo":4,"postTime":"14:00","name":"第 4 場","cls":"第四班","dist":2000,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"傲聖","draw":3,"jockey":"奧爾民","trainer":"賀賢","weight":135,"rating":60,"odds":17.0},{"no":2,"horseZh":"雙贏","draw":13,"jockey":"黎應揚","trainer":"文家良","weight":132,"rating":57,"odds":34.0},{"no":3,"horseZh":"澄心知遇","draw":8,"jockey":"艾兆禮","trainer":"蔡約翰","weight":131,"rating":56,"odds":12.0},{"no":4,"horseZh":"喜豐年","draw":12,"jockey":"潘頓","trainer":"甘敏斯","weight":127,"rating":52,"odds":3.7},{"no":5,"horseZh":"本領多好","draw":9,"jockey":"梁家俊","trainer":"桂福特","weight":126,"rating":51,"odds":73.0},{"no":6,"horseZh":"奪寶奇兵","draw":10,"jockey":"黃智弘","trainer":"方嘉柏","weight":125,"rating":50,"odds":158.0},{"no":7,"horseZh":"風起雲湧","draw":7,"jockey":"紀仁安","trainer":"蘇偉賢","weight":123,"rating":48,"odds":14.0},{"no":8,"horseZh":"日出沙頭","draw":11,"jockey":"金誠剛","trainer":"葉楚航","weight":122,"rating":47,"odds":166.0},{"no":9,"horseZh":"浪漫老撾","draw":2,"jockey":"周俊樂","trainer":"鄭俊偉","weight":122,"rating":47,"odds":7.7},{"no":10,"horseZh":"捷足奔馳","draw":14,"jockey":"田泰安","trainer":"姚本輝","weight":122,"rating":47,"odds":7.6},{"no":11,"horseZh":"晉步贏","draw":6,"jockey":"袁幸堯","trainer":"伍鵬志","weight":120,"rating":45,"odds":13.0},{"no":12,"horseZh":"夢照發","draw":4,"jockey":"巴度","trainer":"黎昭昇","weight":120,"rating":45,"odds":8.8},{"no":13,"horseZh":"滿洛城","draw":1,"jockey":"楊明綸","trainer":"大衛希斯","weight":119,"rating":44,"odds":8.1},{"no":14,"horseZh":"智多多寶","draw":5,"jockey":"蔡明紹","trainer":"廖康銘","weight":116,"rating":41,"odds":8.9}]},{"raceNo":5,"postTime":"14:35","name":"第 5 場","cls":"第四班","dist":1000,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"金聖","draw":6,"jockey":"周俊樂","trainer":"文家良","weight":135,"rating":59,"odds":20.0},{"no":2,"horseZh":"極速神影","draw":13,"jockey":"袁幸堯","trainer":"姚本輝","weight":134,"rating":58,"odds":6.6},{"no":3,"horseZh":"一舖掂晒","draw":3,"jockey":"鍾易禮","trainer":"巫偉傑","weight":133,"rating":57,"odds":65.0},{"no":4,"horseZh":"萬勝君子","draw":2,"jockey":"巴度","trainer":"告東尼","weight":128,"rating":52,"odds":69.0},{"no":5,"horseZh":"威武星耀","draw":10,"jockey":"艾道拿","trainer":"甘敏斯","weight":128,"rating":52,"odds":3.1},{"no":6,"horseZh":"嫡愛心動","draw":12,"jockey":"艾兆禮","trainer":"蔡約翰","weight":128,"rating":52,"odds":7.0},{"no":7,"horseZh":"賽馬狂熱","draw":9,"jockey":"黃智弘","trainer":"沈集成","weight":128,"rating":52,"odds":8.5},{"no":8,"horseZh":"日出東方","draw":8,"jockey":"梁家俊","trainer":"羅富全","weight":125,"rating":49,"odds":18.0},{"no":9,"horseZh":"精益飛駒","draw":5,"jockey":"奧爾民","trainer":"葉楚航","weight":123,"rating":47,"odds":53.0},{"no":10,"horseZh":"盛世英雄","draw":14,"jockey":"金誠剛","trainer":"徐雨石","weight":122,"rating":46,"odds":139.0},{"no":11,"horseZh":"經典多寶","draw":1,"jockey":"蔡明紹","trainer":"蘇偉賢","weight":120,"rating":44,"odds":22.0},{"no":12,"horseZh":"金創福威","draw":7,"jockey":"楊明綸","trainer":"黎昭昇","weight":118,"rating":42,"odds":12.0},{"no":13,"horseZh":"幸運大夫","draw":11,"jockey":"田泰安","trainer":"伍鵬志","weight":118,"rating":42,"odds":10.0},{"no":14,"horseZh":"佳佳友","draw":4,"jockey":"紀仁安","trainer":"韋達","weight":117,"rating":41,"odds":9.6}]},{"raceNo":6,"postTime":"15:05","name":"第 6 場","cls":"第四班","dist":1600,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"勁無限","draw":2,"jockey":"黎應揚","trainer":"沈集成","weight":135,"rating":60,"odds":39.0},{"no":2,"horseZh":"絲王之王","draw":1,"jockey":"艾兆禮","trainer":"蔡約翰","weight":135,"rating":60,"odds":5.6},{"no":3,"horseZh":"量子力奇","draw":13,"jockey":"潘頓","trainer":"廖康銘","weight":134,"rating":59,"odds":5.6},{"no":4,"horseZh":"隨緣得勝","draw":3,"jockey":"周俊樂","trainer":"游達榮","weight":131,"rating":56,"odds":7.6},{"no":5,"horseZh":"不同世界","draw":6,"jockey":"何澤堯","trainer":"葉楚航","weight":129,"rating":54,"odds":11.0},{"no":6,"horseZh":"潮州高球","draw":11,"jockey":"班德禮","trainer":"羅富全","weight":129,"rating":54,"odds":7.0},{"no":7,"horseZh":"友贏威馳","draw":8,"jockey":"袁幸堯","trainer":"甘敏斯","weight":129,"rating":54,"odds":50.0},{"no":8,"horseZh":"福盈","draw":4,"jockey":"鍾易禮","trainer":"桂福特","weight":127,"rating":52,"odds":102.0},{"no":9,"horseZh":"開心滿滿","draw":9,"jockey":"蔡明紹","trainer":"文家良","weight":125,"rating":50,"odds":187.0},{"no":10,"horseZh":"天罡北斗","draw":7,"jockey":"巫顯東","trainer":"徐雨石","weight":122,"rating":47,"odds":169.0},{"no":11,"horseZh":"爆出美麗","draw":5,"jockey":"田泰安","trainer":"告東尼","weight":121,"rating":46,"odds":18.0},{"no":12,"horseZh":"金鑽精靈","draw":14,"jockey":"梁家俊","trainer":"韋達","weight":121,"rating":46,"odds":9.1},{"no":13,"horseZh":"你知我寶","draw":10,"jockey":"紀仁安","trainer":"姚本輝","weight":121,"rating":46,"odds":3.9},{"no":14,"horseZh":"鬥志","draw":12,"jockey":"楊明綸","trainer":"蘇偉賢","weight":120,"rating":45,"odds":95.0}]},{"raceNo":7,"postTime":"15:40","name":"第 7 場","cls":"第四班","dist":1400,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"愛馬心","draw":8,"jockey":"周俊樂","trainer":"鄭俊偉","weight":134,"rating":58,"odds":32.0},{"no":2,"horseZh":"超拍檔","draw":6,"jockey":"楊明綸","trainer":"呂健威","weight":132,"rating":56,"odds":24.0},{"no":3,"horseZh":"熱氣球","draw":4,"jockey":"奧爾民","trainer":"韋達","weight":132,"rating":56,"odds":4.8},{"no":4,"horseZh":"天然數字","draw":11,"jockey":"蔡明紹","trainer":"徐雨石","weight":132,"rating":56,"odds":27.0},{"no":5,"horseZh":"太子","draw":12,"jockey":"梁家俊","trainer":"伍鵬志","weight":132,"rating":56,"odds":17.0},{"no":6,"horseZh":"同心同夢","draw":13,"jockey":"艾道拿","trainer":"甘敏斯","weight":131,"rating":55,"odds":9.1},{"no":7,"horseZh":"貴族精英","draw":9,"jockey":"巴度","trainer":"羅富全","weight":128,"rating":52,"odds":11.0},{"no":8,"horseZh":"赤雲武士","draw":3,"jockey":"艾兆禮","trainer":"廖康銘","weight":127,"rating":51,"odds":5.8},{"no":9,"horseZh":"彩虹七色","draw":10,"jockey":"班德禮","trainer":"蘇偉賢","weight":127,"rating":51,"odds":72.0},{"no":10,"horseZh":"開心瑰寶","draw":2,"jockey":"鍾易禮","trainer":"告東尼","weight":127,"rating":51,"odds":148.0},{"no":11,"horseZh":"潮流勇駒","draw":1,"jockey":"黎應揚","trainer":"黎昭昇","weight":124,"rating":48,"odds":14.0},{"no":12,"horseZh":"好運年","draw":14,"jockey":"潘頓","trainer":"葉楚航","weight":122,"rating":46,"odds":3.5},{"no":13,"horseZh":"開心孖寶","draw":5,"jockey":"何澤堯","trainer":"桂福特","weight":121,"rating":45,"odds":73.0},{"no":14,"horseZh":"傳承精神","draw":7,"jockey":"田泰安","trainer":"姚本輝","weight":120,"rating":44,"odds":11.0}]},{"raceNo":8,"postTime":"16:10","name":"第 8 場","cls":"盃","dist":1400,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"翠紅","draw":7,"jockey":"艾兆禮","trainer":"廖康銘","weight":135,"rating":110,"odds":16.0},{"no":2,"horseZh":"手機錶霸","draw":3,"jockey":"黎應揚","trainer":"呂健威","weight":134,"rating":109,"odds":18.0},{"no":3,"horseZh":"首飾天空","draw":2,"jockey":"奧爾民","trainer":"蔡約翰","weight":128,"rating":103,"odds":3.5},{"no":4,"horseZh":"好友心得","draw":6,"jockey":"田泰安","trainer":"大衛希斯","weight":123,"rating":98,"odds":24.0},{"no":5,"horseZh":"美麗星晨","draw":5,"jockey":"班德禮","trainer":"告東尼","weight":117,"rating":92,"odds":7.3},{"no":6,"horseZh":"玩笑","draw":4,"jockey":"紀仁安","trainer":"伍鵬志","weight":116,"rating":91,"odds":12.0},{"no":7,"horseZh":"實力股","draw":1,"jockey":"巴度","trainer":"羅富全","weight":115,"rating":87,"odds":2.3},{"no":8,"horseZh":"友瑩亮","draw":8,"jockey":"蔡明紹","trainer":"伍鵬志","weight":115,"rating":81,"odds":8.2}]},{"raceNo":9,"postTime":"16:40","name":"第 9 場","cls":"第三班","dist":1200,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"伯樂之星","draw":14,"jockey":"奧爾民","trainer":"甘敏斯","weight":134,"rating":78,"odds":3.4},{"no":2,"horseZh":"超和平","draw":10,"jockey":"梁家俊","trainer":"巫偉傑","weight":132,"rating":76,"odds":6.5},{"no":3,"horseZh":"綫路滿貫","draw":12,"jockey":"周俊樂","trainer":"文家良","weight":132,"rating":76,"odds":12.0},{"no":4,"horseZh":"智搏","draw":13,"jockey":"艾道拿","trainer":"賀賢","weight":131,"rating":75,"odds":18.0},{"no":5,"horseZh":"手機錶勁","draw":1,"jockey":"紀仁安","trainer":"蘇偉賢","weight":127,"rating":71,"odds":11.0},{"no":6,"horseZh":"綫路新星","draw":2,"jockey":"何澤堯","trainer":"呂健威","weight":126,"rating":70,"odds":7.5},{"no":7,"horseZh":"會長之寶","draw":9,"jockey":"袁幸堯","trainer":"韋達","weight":126,"rating":70,"odds":76.0},{"no":8,"horseZh":"多利勝駒","draw":11,"jockey":"黎應揚","trainer":"黎昭昇","weight":126,"rating":70,"odds":147.0},{"no":9,"horseZh":"幸運星球","draw":4,"jockey":"巫顯東","trainer":"丁冠豪","weight":124,"rating":68,"odds":59.0},{"no":10,"horseZh":"官金騏","draw":8,"jockey":"蔡明紹","trainer":"廖康銘","weight":122,"rating":66,"odds":35.0},{"no":11,"horseZh":"綫路遠征","draw":3,"jockey":"潘頓","trainer":"羅富全","weight":121,"rating":65,"odds":3.9},{"no":12,"horseZh":"皇家雅士","draw":6,"jockey":"楊明綸","trainer":"大衛希斯","weight":121,"rating":65,"odds":32.0},{"no":13,"horseZh":"威力心得","draw":7,"jockey":"田泰安","trainer":"桂福特","weight":121,"rating":65,"odds":122.0},{"no":14,"horseZh":"嘉應領將","draw":5,"jockey":"巴度","trainer":"方嘉柏","weight":120,"rating":64,"odds":19.0}]},{"raceNo":10,"postTime":"17:15","name":"第 10 場","cls":"第三班","dist":1600,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"綠至尊","draw":5,"jockey":"潘頓","trainer":"蔡約翰","weight":135,"rating":80,"odds":4.5},{"no":2,"horseZh":"泰力","draw":4,"jockey":"奧爾民","trainer":"賀賢","weight":133,"rating":78,"odds":3.3},{"no":3,"horseZh":"日光明照","draw":12,"jockey":"梁家俊","trainer":"甘敏斯","weight":126,"rating":71,"odds":99.0},{"no":4,"horseZh":"至尊高速","draw":2,"jockey":"楊明綸","trainer":"大衛希斯","weight":125,"rating":70,"odds":36.0},{"no":5,"horseZh":"膨才","draw":9,"jockey":"黎應揚","trainer":"蘇偉賢","weight":125,"rating":70,"odds":21.0},{"no":6,"horseZh":"共享富裕","draw":10,"jockey":"巴度","trainer":"方嘉柏","weight":124,"rating":69,"odds":32.0},{"no":7,"horseZh":"步風影","draw":6,"jockey":"袁幸堯","trainer":"伍鵬志","weight":124,"rating":69,"odds":4.9},{"no":8,"horseZh":"浪漫鬥士","draw":13,"jockey":"艾道拿","trainer":"沈集成","weight":123,"rating":68,"odds":57.0},{"no":9,"horseZh":"自然動力","draw":11,"jockey":"紀仁安","trainer":"姚本輝","weight":121,"rating":66,"odds":14.0},{"no":10,"horseZh":"建測羣英","draw":1,"jockey":"班德禮","trainer":"黎昭昇","weight":120,"rating":65,"odds":23.0},{"no":11,"horseZh":"炎龍","draw":3,"jockey":"鍾易禮","trainer":"告東尼","weight":119,"rating":64,"odds":171.0},{"no":12,"horseZh":"健康波","draw":8,"jockey":"蔡明紹","trainer":"巫偉傑","weight":119,"rating":64,"odds":5.5},{"no":13,"horseZh":"錶之勁勝","draw":14,"jockey":"何澤堯","trainer":"呂健威","weight":119,"rating":64,"odds":44.0},{"no":14,"horseZh":"手到快來","draw":7,"jockey":"田泰安","trainer":"桂福特","weight":115,"rating":60,"odds":24.0}]},{"raceNo":11,"postTime":"17:50","name":"第 11 場","cls":"第三班","dist":1400,"surface":"草地","rail":"B+2","runners":[{"no":1,"horseZh":"綠野飛馳","draw":10,"jockey":"奧爾民","trainer":"蔡約翰","weight":133,"rating":78,"odds":5.3},{"no":2,"horseZh":"君子愛才","draw":4,"jockey":"何澤堯","trainer":"葉楚航","weight":128,"rating":73,"odds":25.0},{"no":3,"horseZh":"包裝明將","draw":6,"jockey":"紀仁安","trainer":"姚本輝","weight":127,"rating":72,"odds":6.6},{"no":4,"horseZh":"超勁赤兔","draw":3,"jockey":"黎應揚","trainer":"羅富全","weight":127,"rating":72,"odds":14.0},{"no":5,"horseZh":"做好自己","draw":12,"jockey":"周俊樂","trainer":"呂健威","weight":126,"rating":71,"odds":16.0},{"no":6,"horseZh":"大眾福星","draw":11,"jockey":"艾道拿","trainer":"羅富全","weight":124,"rating":69,"odds":19.0},{"no":7,"horseZh":"運來煌星","draw":13,"jockey":"鍾易禮","trainer":"巫偉傑","weight":120,"rating":65,"odds":103.0},{"no":8,"horseZh":"仁仁有餘","draw":1,"jockey":"黃智弘","trainer":"方嘉柏","weight":120,"rating":65,"odds":16.0},{"no":9,"horseZh":"金滙千帥","draw":7,"jockey":"蔡明紹","trainer":"賀賢","weight":120,"rating":65,"odds":20.0},{"no":10,"horseZh":"美麗力量","draw":5,"jockey":"巴度","trainer":"告東尼","weight":119,"rating":64,"odds":31.0},{"no":11,"horseZh":"動力王","draw":8,"jockey":"田泰安","trainer":"桂福特","weight":119,"rating":64,"odds":86.0},{"no":12,"horseZh":"包裝醒目","draw":9,"jockey":"班德禮","trainer":"大衛希斯","weight":118,"rating":63,"odds":6.0},{"no":13,"horseZh":"長勝猛將","draw":14,"jockey":"袁幸堯","trainer":"伍鵬志","weight":117,"rating":62,"odds":182.0},{"no":14,"horseZh":"閃電奇駿","draw":2,"jockey":"巫顯東","trainer":"甘敏斯","weight":115,"rating":60,"odds":3.1}]}];
+var RACES = [{"raceNo":1,"postTime":"12:30","name":"白樺讓賽","cls":"第五班","dist":1000,"surface":"草地","rail":"B+2","drawKey":"ST_1000_B+2","runners":[{"no":1,"horseZh":"鄉村樂韻","draw":9,"jockey":"袁幸堯","trainer":"蔡約翰","weight":135,"rating":40,"odds":6.4,"horseEn":"COUNTRY DANCER","placeOdds":2.7,"horseWeight":1155,"claim":-7,"gear":"E","last6":"2/3/1/8/5/10"},{"no":2,"horseZh":"摯友心得","draw":3,"jockey":"奧爾民","trainer":"桂福特","weight":134,"rating":39,"odds":48.0,"horseEn":"SHINYU KOKOROE","placeOdds":12.0,"horseWeight":1167,"gear":"CP","last6":"10/1/11/8/7/5"},{"no":3,"horseZh":"龍之尊","draw":8,"jockey":"艾兆禮","trainer":"游達榮","weight":133,"rating":38,"odds":10.0,"horseEn":"CALL ME SUCCESS","placeOdds":3.2,"horseWeight":1105,"gear":"B","last6":"12/5/6/13/10/10"},{"no":4,"horseZh":"幸運二十","draw":6,"jockey":"金誠剛","trainer":"丁冠豪","weight":132,"rating":37,"odds":67.0,"horseEn":"LUCKY TWENTY","placeOdds":18.0,"horseWeight":1088,"gear":"B-/PC1","last6":"14/12/10/11/12/6"},{"no":5,"horseZh":"威威神駒","draw":4,"jockey":"梁家俊","trainer":"韋達","weight":131,"rating":36,"odds":109.0,"horseEn":"SMILING CHAMPION","placeOdds":27.0,"horseWeight":1064,"gear":"SR-/B2/TT","last6":"12/11/8/8/13/9","trumpCard":true},{"no":6,"horseZh":"辣得金","draw":2,"jockey":"蔡明紹","trainer":"巫偉傑","weight":131,"rating":36,"odds":10.0,"horseEn":"SPICY SPANGLE","placeOdds":3.6,"horseWeight":1134,"gear":"H/CP1/TT","last6":"4/8/9/5/1/6"},{"no":7,"horseZh":"領航多財","draw":11,"jockey":"鍾易禮","trainer":"鄭俊偉","weight":130,"rating":35,"odds":132.0,"horseEn":"CASA BUDDY","placeOdds":30.0,"horseWeight":1153,"claim":-2,"gear":"B-/TT","last6":"12/13/12/11/12/13","trumpCard":true},{"no":8,"horseZh":"增旺","draw":10,"jockey":"艾道拿","trainer":"賀賢","weight":128,"rating":33,"odds":3.7,"horseEn":"PERIDOT","placeOdds":1.5,"horseWeight":1115,"gear":"TT","last6":"3/9/4/6/11/5","trumpCard":true},{"no":9,"horseZh":"紅衣財神","draw":5,"jockey":"何澤堯","trainer":"羅富全","weight":127,"rating":32,"odds":44.0,"horseEn":"MONEY TYCOON","placeOdds":10.0,"horseWeight":1176,"last6":"9/11/11/8/14/11"},{"no":10,"horseZh":"果然僥倖","draw":13,"jockey":"黎應揚","trainer":"蘇偉賢","weight":123,"rating":28,"odds":7.5,"horseEn":"ALWAYS FLUKE","placeOdds":2.4,"horseWeight":1085,"gear":"B/H/TT","last6":"10/2/7/3/3/12"},{"no":11,"horseZh":"建測精英","draw":7,"jockey":"紀仁安","trainer":"黎昭昇","weight":122,"rating":27,"odds":9.9,"horseEn":"VON BAER","placeOdds":2.5,"horseWeight":1178,"gear":"TT","last6":"6/2/11/2/7/10","trumpCard":true},{"no":12,"horseZh":"藍爵爺","draw":14,"jockey":"巫顯東","trainer":"徐雨石","weight":117,"rating":22,"odds":13.0,"horseEn":"BLUE BARON","placeOdds":3.9,"horseWeight":1270,"claim":-2,"gear":"TT2","last6":"10/14/7/8/7/5"},{"no":13,"horseZh":"不勞而獲","draw":12,"jockey":"楊明綸","trainer":"葉楚航","weight":115,"rating":19,"odds":5.9,"horseEn":"QUICK MONEY","placeOdds":2.2,"horseWeight":1108,"gear":"TT","last6":"5/13/9/8/11/6","trumpCard":true},{"no":14,"horseZh":"千杯","draw":1,"jockey":"田泰安","trainer":"告東尼","weight":115,"rating":17,"odds":17.0,"horseEn":"THOUSAND CUPS","placeOdds":4.3,"horseWeight":1101,"gear":"TT","last6":"7/10/5/9/5/6","trumpCard":true}],"going":"好地","winPoolHkd":21125684,"placePoolHkd":19472438},{"raceNo":2,"postTime":"13:00","name":"開源讓賽","cls":"第四班","dist":1200,"surface":"草地","rail":"B+2","drawKey":"ST_1200_B+2","runners":[{"no":1,"horseZh":"丙午傳奇","draw":13,"jockey":"周俊樂","trainer":"沈集成","weight":135,"rating":60,"odds":1.9,"horseEn":"HAPPY PEGASUS","placeOdds":1.2,"horseWeight":1186,"claim":-2,"gear":"TT","last6":"2/1","trumpCard":true},{"no":2,"horseZh":"騰龍踏雪","draw":6,"jockey":"鍾易禮","trainer":"黎昭昇","weight":128,"rating":53,"odds":152.0,"horseEn":"DRAGON ON SNOW","placeOdds":25.0,"horseWeight":1068,"claim":-2,"gear":"B-/XB-","last6":"10/12/9/14/10/8"},{"no":3,"horseZh":"共利高","draw":2,"jockey":"奧爾民","trainer":"伍鵬志","weight":127,"rating":52,"odds":13.0,"horseEn":"DASHING SPARKLE","placeOdds":2.9,"horseWeight":1189,"gear":"TT1"},{"no":4,"horseZh":"烈火寶貝","draw":9,"jockey":"巴度","trainer":"桂福特","weight":127,"rating":52,"odds":170.0,"horseEn":"FIRE BABY","placeOdds":31.0,"horseWeight":1123,"last6":"11"},{"no":5,"horseZh":"魯班傳承","draw":3,"jockey":"金誠剛","trainer":"丁冠豪","weight":127,"rating":52,"odds":65.0,"horseEn":"LO PAN LEGACY","placeOdds":13.0,"horseWeight":1152,"gear":"CP1","trumpCard":true},{"no":6,"horseZh":"騰雲絕影","draw":4,"jockey":"潘頓","trainer":"賀賢","weight":127,"rating":52,"odds":4.6,"horseEn":"RAGING WARRIOR","placeOdds":1.5,"horseWeight":1128,"last6":"4/2/3"},{"no":7,"horseZh":"智盛人生","draw":5,"jockey":"黎應揚","trainer":"方嘉柏","weight":127,"rating":52,"odds":62.0,"horseEn":"SAPIENT LIFE","placeOdds":11.0,"horseWeight":1119,"gear":"TT1"},{"no":8,"horseZh":"青春無敵","draw":14,"jockey":"梁家俊","trainer":"羅富全","weight":127,"rating":52,"odds":6.8,"horseEn":"SUPER ENERGETIC","placeOdds":1.9,"horseWeight":1128,"gear":"TT1"},{"no":9,"horseZh":"錶之星晨","draw":12,"jockey":"何澤堯","trainer":"文家良","weight":127,"rating":52,"odds":33.0,"horseEn":"TREASURE PATCH","placeOdds":6.6,"horseWeight":1150},{"no":10,"horseZh":"跨境駿馬","draw":7,"jockey":"艾兆禮","trainer":"蔡約翰","weight":126,"rating":51,"odds":19.0,"horseEn":"CROSSBORDERDUDE","placeOdds":4.3,"horseWeight":1194,"gear":"B","last6":"9/7/7/8/5/3"},{"no":11,"horseZh":"時尚歡欣","draw":1,"jockey":"楊明綸","trainer":"鄭俊偉","weight":122,"rating":47,"odds":58.0,"horseEn":"FUN TOGETHER","placeOdds":12.0,"horseWeight":1172,"gear":"CP/TT","last6":"13/13/10/10/11/4"},{"no":12,"horseZh":"千杯敬典","draw":10,"jockey":"袁幸堯","trainer":"姚本輝","weight":122,"rating":47,"odds":26.0,"horseEn":"HAYDAY","placeOdds":4.5,"horseWeight":1136,"claim":-7,"last6":"10/6/6/11/2/9","trumpCard":true},{"no":13,"horseZh":"美好夢想","draw":11,"jockey":"艾道拿","trainer":"大衛希斯","weight":121,"rating":46,"odds":18.0,"horseEn":"GOLDEN DREAM","placeOdds":4.1,"horseWeight":1244,"gear":"B-/CP2","last6":"5/8/7"},{"no":14,"horseZh":"加州勇勝","draw":8,"jockey":"田泰安","trainer":"告東尼","weight":120,"rating":45,"odds":57.0,"horseEn":"CALIFORNIA BAY","placeOdds":8.9,"horseWeight":1081,"gear":"V/TT","last6":"8/6/4/3/10/12"}],"going":"好地","winPoolHkd":24065103,"placePoolHkd":18975261},{"raceNo":3,"postTime":"13:30","name":"水泉澳讓賽","cls":"第二班","dist":1600,"surface":"草地","rail":"B+2","drawKey":"ST_1600_B+2","runners":[{"no":1,"horseZh":"包裝戰仕","draw":2,"jockey":"潘頓","trainer":"沈集成","weight":135,"rating":98,"odds":1.3,"horseEn":"PACKING FIGHTER","horseWeight":1229,"gear":"XB/TT","last6":"1/1/1/1/2/5"},{"no":2,"horseZh":"太陽勇士","draw":3,"jockey":"袁幸堯","trainer":"大衛希斯","weight":134,"rating":97,"odds":37.0,"horseEn":"SOLEIL FIGHTER","placeOdds":7.3,"horseWeight":1131,"claim":-7,"gear":"H-/TT","last6":"12/7/7/5/7/4"},{"no":3,"horseZh":"超輕鬆","draw":5,"jockey":"周俊樂","trainer":"姚本輝","weight":131,"rating":94,"odds":15.0,"horseEn":"CHILL EASY","placeOdds":1.9,"horseWeight":1110,"claim":-2,"gear":"CP","last6":"9/1/6/1/1/2"},{"no":4,"horseZh":"風再起時","draw":1,"jockey":"梁家俊","trainer":"巫偉傑","weight":128,"rating":91,"odds":13.0,"horseEn":"AERIS NOVA","placeOdds":2.0,"horseWeight":1235,"gear":"B/XB/TT","last6":"8/2/9/4/9/6"},{"no":5,"horseZh":"櫻花酒杯","draw":7,"jockey":"何澤堯","trainer":"呂健威","weight":124,"rating":87,"odds":11.0,"horseEn":"BABY SAKURA","placeOdds":1.9,"horseWeight":1163,"gear":"TT","last6":"11/1/1/1/4/1"},{"no":6,"horseZh":"一起美麗","draw":4,"jockey":"艾兆禮","trainer":"蔡約翰","weight":119,"rating":82,"odds":25.0,"horseEn":"BEAUTY ALLIANCE","placeOdds":3.9,"horseWeight":1238,"last6":"2/10/8/11/12/2"},{"no":7,"horseZh":"千帆駒","draw":6,"jockey":"巴度","trainer":"蘇偉賢","weight":117,"rating":80,"odds":5.9,"horseEn":"MIGHTY MASTS","placeOdds":1.5,"horseWeight":1172,"gear":"CP/XB/TT","last6":"4/3/5/6/8/3"}],"going":"好地","winPoolHkd":14190862,"placePoolHkd":12418950},{"raceNo":4,"postTime":"14:00","name":"種植讓賽","cls":"第四班","dist":2000,"surface":"草地","rail":"B+2","drawKey":"ST_2000_B+2","runners":[{"no":1,"horseZh":"傲聖","draw":3,"jockey":"奧爾民","trainer":"賀賢","weight":135,"rating":60,"odds":17.0,"horseEn":"PASS LINE","placeOdds":4.8,"horseWeight":1113,"gear":"B","last6":"10/5/9/11/9/10"},{"no":2,"horseZh":"雙贏","draw":13,"jockey":"黎應揚","trainer":"文家良","weight":132,"rating":57,"odds":34.0,"horseEn":"DOUBLE WIN","placeOdds":10.0,"horseWeight":1157,"gear":"TT","last6":"10/11/8/1/2/5"},{"no":3,"horseZh":"澄心知遇","draw":8,"jockey":"艾兆禮","trainer":"蔡約翰","weight":131,"rating":56,"odds":12.0,"horseEn":"KINGMAN REEF","placeOdds":4.3,"horseWeight":1045,"last6":"10/1/5/2/7/13"},{"no":4,"horseZh":"喜豐年","draw":12,"jockey":"潘頓","trainer":"甘敏斯","weight":127,"rating":52,"odds":3.7,"horseEn":"HAPPY TERCENTENARY","placeOdds":1.7,"horseWeight":1150,"gear":"TT","last6":"5/6/4/6/6/8"},{"no":5,"horseZh":"本領多好","draw":9,"jockey":"梁家俊","trainer":"桂福特","weight":126,"rating":51,"odds":73.0,"horseEn":"GLORIOUS DYNASTY","placeOdds":20.0,"horseWeight":1112,"gear":"V-/B2","last6":"9/13/9/10/6/12","trumpCard":true},{"no":6,"horseZh":"奪寶奇兵","draw":10,"jockey":"黃智弘","trainer":"方嘉柏","weight":125,"rating":50,"odds":158.0,"horseEn":"TROPHY RAIDER","placeOdds":42.0,"horseWeight":1195,"claim":-3,"gear":"B1/TT1","last6":"14/10"},{"no":7,"horseZh":"風起雲湧","draw":7,"jockey":"紀仁安","trainer":"蘇偉賢","weight":123,"rating":48,"odds":14.0,"horseEn":"FIREFOOT","placeOdds":4.3,"horseWeight":1198,"gear":"B/TT","last6":"5/11/2/2/5/2"},{"no":8,"horseZh":"日出沙頭","draw":11,"jockey":"金誠剛","trainer":"葉楚航","weight":122,"rating":47,"odds":166.0,"horseEn":"RISING FROM EAST","placeOdds":41.0,"horseWeight":1197,"gear":"B","last6":"10/14/14"},{"no":9,"horseZh":"浪漫老撾","draw":2,"jockey":"周俊樂","trainer":"鄭俊偉","weight":122,"rating":47,"odds":7.7,"horseEn":"ROMANTIC LAOS","placeOdds":2.2,"horseWeight":1162,"claim":-2,"gear":"CP/TT","last6":"9/2/8/4/4/5"},{"no":10,"horseZh":"捷足奔馳","draw":14,"jockey":"田泰安","trainer":"姚本輝","weight":122,"rating":47,"odds":7.6,"horseEn":"ROSEWOOD FLEETFOOT","placeOdds":2.7,"horseWeight":1127,"gear":"V/TT","last6":"10/2/1/1/2/7"},{"no":11,"horseZh":"晉步贏","draw":6,"jockey":"袁幸堯","trainer":"伍鵬志","weight":120,"rating":45,"odds":13.0,"horseEn":"JUMBO STEPS","placeOdds":3.9,"horseWeight":1118,"claim":-7,"gear":"CP","last6":"3/4/6/7/8/6"},{"no":12,"horseZh":"夢照發","draw":4,"jockey":"巴度","trainer":"黎昭昇","weight":120,"rating":45,"odds":8.8,"horseEn":"ROMANTIC FANTASY","placeOdds":2.5,"horseWeight":1179,"last6":"2/12/9/11/12/9"},{"no":13,"horseZh":"滿洛城","draw":1,"jockey":"楊明綸","trainer":"大衛希斯","weight":119,"rating":44,"odds":8.1,"horseEn":"DASHING MAURISON","placeOdds":2.6,"horseWeight":1074,"gear":"B-","last6":"6/4/7/10/6/2"},{"no":14,"horseZh":"智多多寶","draw":5,"jockey":"蔡明紹","trainer":"廖康銘","weight":116,"rating":41,"odds":8.9,"horseEn":"SUPREME MASTERMIND","placeOdds":2.8,"horseWeight":1115,"gear":"XB","last6":"11/9/10/3/5/9"}],"going":"好地","winPoolHkd":21209511,"placePoolHkd":23170675},{"raceNo":5,"postTime":"14:35","name":"花圃讓賽","cls":"第四班","dist":1000,"surface":"草地","rail":"B+2","drawKey":"ST_1000_B+2","runners":[{"no":1,"horseZh":"金聖","draw":6,"jockey":"周俊樂","trainer":"文家良","weight":135,"rating":59,"odds":20.0,"horseEn":"JIN SHENG","placeOdds":5.1,"horseWeight":1178,"claim":-2,"gear":"CP/TT","last6":"9/5/5/11"},{"no":2,"horseZh":"極速神影","draw":13,"jockey":"袁幸堯","trainer":"姚本輝","weight":134,"rating":58,"odds":6.6,"horseEn":"RAPID PHANTOM","placeOdds":2.2,"horseWeight":1083,"claim":-7,"gear":"XB1/TT-","last6":"4/4/1/4/3"},{"no":3,"horseZh":"一舖掂晒","draw":3,"jockey":"鍾易禮","trainer":"巫偉傑","weight":133,"rating":57,"odds":65.0,"horseEn":"ONESHOT","placeOdds":20.0,"horseWeight":1183,"claim":-2,"gear":"CP-/B1/TT","last6":"11/8/10/1/14/5"},{"no":4,"horseZh":"萬勝君子","draw":2,"jockey":"巴度","trainer":"告東尼","weight":128,"rating":52,"odds":69.0,"horseEn":"FULL MONTY","placeOdds":13.0,"horseWeight":1132,"gear":"TT","last6":"10"},{"no":5,"horseZh":"威武星耀","draw":10,"jockey":"艾道拿","trainer":"甘敏斯","weight":128,"rating":52,"odds":3.1,"horseEn":"GALLANT STELLAR","placeOdds":1.4,"horseWeight":1162,"trumpCard":true},{"no":6,"horseZh":"嫡愛心動","draw":12,"jockey":"艾兆禮","trainer":"蔡約翰","weight":128,"rating":52,"odds":7.0,"horseEn":"LEARNTOLOVEAGAIN","placeOdds":2.5,"horseWeight":1178,"gear":"B1"},{"no":7,"horseZh":"賽馬狂熱","draw":9,"jockey":"黃智弘","trainer":"沈集成","weight":128,"rating":52,"odds":8.5,"horseEn":"RACING PASSION","placeOdds":3.0,"horseWeight":1071,"claim":-3,"gear":"TT1"},{"no":8,"horseZh":"日出東方","draw":8,"jockey":"梁家俊","trainer":"羅富全","weight":125,"rating":49,"odds":18.0,"horseEn":"RUN RUN SUNRISE","placeOdds":4.8,"horseWeight":1198,"gear":"E/TT","last6":"9/9/12/7/11/9"},{"no":9,"horseZh":"精益飛駒","draw":5,"jockey":"奧爾民","trainer":"葉楚航","weight":123,"rating":47,"odds":53.0,"horseEn":"LEAN FLYER","placeOdds":11.0,"horseWeight":1056,"gear":"B-/H1/TT-","last6":"12/10/10"},{"no":10,"horseZh":"盛世英雄","draw":14,"jockey":"金誠剛","trainer":"徐雨石","weight":122,"rating":46,"odds":139.0,"horseEn":"GLORIOUS HERO","placeOdds":34.0,"horseWeight":858,"gear":"B1/TT1","last6":"12/9/5","trumpCard":true},{"no":11,"horseZh":"經典多寶","draw":1,"jockey":"蔡明紹","trainer":"蘇偉賢","weight":120,"rating":44,"odds":22.0,"horseEn":"CLASSIC TRIPLE","placeOdds":5.9,"horseWeight":1068,"gear":"TT","last6":"1/8/7/4/7/10"},{"no":12,"horseZh":"金創福威","draw":7,"jockey":"楊明綸","trainer":"黎昭昇","weight":118,"rating":42,"odds":12.0,"horseEn":"GOLDENTRONICMIGHTY","placeOdds":2.9,"horseWeight":1304,"gear":"B/TT","last6":"2/5/12/13/5/7"},{"no":13,"horseZh":"幸運大夫","draw":11,"jockey":"田泰安","trainer":"伍鵬志","weight":118,"rating":42,"odds":10.0,"horseEn":"LUCKY DOCTOR","placeOdds":3.1,"horseWeight":1220,"gear":"H-/P-/XB/PC1","last6":"10/9/6/11/7/8"},{"no":14,"horseZh":"佳佳友","draw":4,"jockey":"紀仁安","trainer":"韋達","weight":117,"rating":41,"odds":9.6,"horseEn":"GET FRIENDLY","placeOdds":3.2,"horseWeight":1152,"last6":"2/2/9/11/6/8","trumpCard":true}],"going":"好地","winPoolHkd":22301360,"placePoolHkd":23055210},{"raceNo":6,"postTime":"15:05","name":"花園讓賽","cls":"第四班","dist":1600,"surface":"草地","rail":"B+2","drawKey":"ST_1600_B+2","runners":[{"no":1,"horseZh":"勁無限","draw":2,"jockey":"黎應揚","trainer":"沈集成","weight":135,"rating":60,"odds":39.0,"horseEn":"KING EQUINE","placeOdds":8.5,"horseWeight":1104,"gear":"B/TT-","last6":"11/11/9/7/3/11"},{"no":2,"horseZh":"絲王之王","draw":1,"jockey":"艾兆禮","trainer":"蔡約翰","weight":135,"rating":60,"odds":5.6,"horseEn":"SILK MASTER","placeOdds":2.0,"horseWeight":1121,"last6":"4/9/7/4","trumpCard":true},{"no":3,"horseZh":"量子力奇","draw":13,"jockey":"潘頓","trainer":"廖康銘","weight":134,"rating":59,"odds":5.6,"horseEn":"QUANTUM LEGEND","placeOdds":2.1,"horseWeight":1279,"gear":"CP","last6":"2/6/6/8/6/9","trumpCard":true},{"no":4,"horseZh":"隨緣得勝","draw":3,"jockey":"周俊樂","trainer":"游達榮","weight":131,"rating":56,"odds":7.6,"horseEn":"VIVACIOUS WIN","placeOdds":2.6,"horseWeight":1080,"claim":-2,"gear":"B-/CP2/TT-","last6":"10/6/3/1/5/2","trumpCard":true},{"no":5,"horseZh":"不同世界","draw":6,"jockey":"何澤堯","trainer":"葉楚航","weight":129,"rating":54,"odds":11.0,"horseEn":"ANOTHER WORLD","placeOdds":3.0,"horseWeight":1090,"gear":"CP-","last6":"-/10/6/6/10/9"},{"no":6,"horseZh":"潮州高球","draw":11,"jockey":"班德禮","trainer":"羅富全","weight":129,"rating":54,"odds":7.0,"horseEn":"CHIU CHOW GOLF","placeOdds":2.2,"horseWeight":1159,"gear":"TT","last6":"4/6/1/11/12","trumpCard":true},{"no":7,"horseZh":"友贏威馳","draw":8,"jockey":"袁幸堯","trainer":"甘敏斯","weight":129,"rating":54,"odds":50.0,"horseEn":"SO YOU WILL","placeOdds":11.0,"horseWeight":1088,"claim":-7,"gear":"B2/TT","last6":"13/14/9/7/9/5"},{"no":8,"horseZh":"福盈","draw":4,"jockey":"鍾易禮","trainer":"桂福特","weight":127,"rating":52,"odds":102.0,"horseEn":"WRITTEN MIRACLE","placeOdds":24.0,"horseWeight":1233,"claim":-2,"gear":"B1"},{"no":9,"horseZh":"開心滿滿","draw":9,"jockey":"蔡明紹","trainer":"文家良","weight":125,"rating":50,"odds":187.0,"horseEn":"FULL OF FORTUNE","placeOdds":38.0,"horseWeight":1104,"last6":"14/14"},{"no":10,"horseZh":"天罡北斗","draw":7,"jockey":"巫顯東","trainer":"徐雨石","weight":122,"rating":47,"odds":169.0,"horseEn":"THE COSMIC POWER","placeOdds":37.0,"horseWeight":1056,"claim":-2,"gear":"TT","last6":"10/11/13"},{"no":11,"horseZh":"爆出美麗","draw":5,"jockey":"田泰安","trainer":"告東尼","weight":121,"rating":46,"odds":18.0,"horseEn":"BEAUTY VIVA","placeOdds":4.5,"horseWeight":1181,"gear":"B/TT","last6":"12/14/11/12/7/8"},{"no":12,"horseZh":"金鑽精靈","draw":14,"jockey":"梁家俊","trainer":"韋達","weight":121,"rating":46,"odds":9.1,"horseEn":"BLING BLING GENIUS","placeOdds":2.9,"horseWeight":1196,"last6":"8/7/4/6/1/1"},{"no":13,"horseZh":"你知我寶","draw":10,"jockey":"紀仁安","trainer":"姚本輝","weight":121,"rating":46,"odds":3.9,"horseEn":"MIGHTY FIGHTER","placeOdds":1.6,"horseWeight":1142,"gear":"TT","last6":"3/2/3/6/8/3","trumpCard":true},{"no":14,"horseZh":"鬥志","draw":12,"jockey":"楊明綸","trainer":"蘇偉賢","weight":120,"rating":45,"odds":95.0,"horseEn":"STEADFAST FORT","placeOdds":19.0,"horseWeight":1114,"gear":"B1","last6":"11/11/8/11","trumpCard":true}],"going":"好地","winPoolHkd":26776739,"placePoolHkd":25298225},{"raceNo":7,"postTime":"15:40","name":"彩園讓賽","cls":"第四班","dist":1400,"surface":"草地","rail":"B+2","drawKey":"ST_1400_B+2","runners":[{"no":1,"horseZh":"愛馬心","draw":8,"jockey":"周俊樂","trainer":"鄭俊偉","weight":134,"rating":58,"odds":32.0,"horseEn":"LADY'S LOVE","placeOdds":8.2,"horseWeight":1039,"claim":-2,"last6":"4/12/1/3/9/10"},{"no":2,"horseZh":"超拍檔","draw":6,"jockey":"楊明綸","trainer":"呂健威","weight":132,"rating":56,"odds":24.0,"horseEn":"CHILL PARTNERS","placeOdds":6.5,"horseWeight":1247,"gear":"V","last6":"13/2/3/13/12/12"},{"no":3,"horseZh":"熱氣球","draw":4,"jockey":"奧爾民","trainer":"韋達","weight":132,"rating":56,"odds":4.8,"horseEn":"HOT AIR BALLON","placeOdds":1.7,"horseWeight":1173,"gear":"XB","last6":"3/1/2/5/4/10"},{"no":4,"horseZh":"天然數字","draw":11,"jockey":"蔡明紹","trainer":"徐雨石","weight":132,"rating":56,"odds":27.0,"horseEn":"NATURAL NUMBERS","placeOdds":6.2,"horseWeight":1128,"gear":"B","last6":"6/9/10/5/6/13"},{"no":5,"horseZh":"太子","draw":12,"jockey":"梁家俊","trainer":"伍鵬志","weight":132,"rating":56,"odds":17.0,"horseEn":"REFUSETOBEENGLISH","placeOdds":4.8,"horseWeight":1082,"gear":"B","last6":"2/9/5/7/12/4","trumpCard":true},{"no":6,"horseZh":"同心同夢","draw":13,"jockey":"艾道拿","trainer":"甘敏斯","weight":131,"rating":55,"odds":9.1,"horseEn":"DREAMING TOGETHER","placeOdds":3.1,"horseWeight":1219,"gear":"B","last6":"13/5/3/10/11/6"},{"no":7,"horseZh":"貴族精英","draw":9,"jockey":"巴度","trainer":"羅富全","weight":128,"rating":52,"odds":11.0,"horseEn":"NOBLE HIGHNESS","placeOdds":3.6,"horseWeight":1235,"last6":"7"},{"no":8,"horseZh":"赤雲武士","draw":3,"jockey":"艾兆禮","trainer":"廖康銘","weight":127,"rating":51,"odds":5.8,"horseEn":"CAMELOT KNIGHT","placeOdds":2.0,"horseWeight":1159,"gear":"H-","last6":"7/3"},{"no":9,"horseZh":"彩虹七色","draw":10,"jockey":"班德禮","trainer":"蘇偉賢","weight":127,"rating":51,"odds":72.0,"horseEn":"RAINBOW SEVEN","placeOdds":19.0,"horseWeight":1073,"gear":"B/TT","last6":"10/10/8/-/4/2"},{"no":10,"horseZh":"開心瑰寶","draw":2,"jockey":"鍾易禮","trainer":"告東尼","weight":127,"rating":51,"odds":148.0,"horseEn":"VECU","placeOdds":35.0,"horseWeight":1075,"claim":-2,"gear":"CP1/TT","last6":"12/11/13/10/11/11"},{"no":11,"horseZh":"潮流勇駒","draw":1,"jockey":"黎應揚","trainer":"黎昭昇","weight":124,"rating":48,"odds":14.0,"horseEn":"TRENDY RUSH","placeOdds":3.9,"horseWeight":1155,"gear":"B/XB","last6":"11/2/7/6/2/8"},{"no":12,"horseZh":"好運年","draw":14,"jockey":"潘頓","trainer":"葉楚航","weight":122,"rating":46,"odds":3.5,"horseEn":"LUCKY YEAR","placeOdds":1.5,"horseWeight":1095,"last6":"4/2/9/6/2/4","trumpCard":true},{"no":13,"horseZh":"開心孖寶","draw":5,"jockey":"何澤堯","trainer":"桂福特","weight":121,"rating":45,"odds":73.0,"horseEn":"A TIME FOR US","placeOdds":16.0,"horseWeight":1121,"gear":"XB/B2","last6":"9/10/8/10/3/8"},{"no":14,"horseZh":"傳承精神","draw":7,"jockey":"田泰安","trainer":"姚本輝","weight":120,"rating":44,"odds":11.0,"horseEn":"SHANDONG SPIRIT","placeOdds":3.7,"horseWeight":1140,"gear":"B/XB","last6":"6/5/8/11/8"}],"going":"好地","winPoolHkd":27637709,"placePoolHkd":27199414},{"raceNo":8,"postTime":"16:10","name":"華商會挑戰盃（讓賽）","cls":"三級賽","dist":1400,"surface":"草地","rail":"B+2","drawKey":"ST_1400_B+2","runners":[{"no":1,"horseZh":"翠紅","draw":7,"jockey":"艾兆禮","trainer":"廖康銘","weight":135,"rating":110,"odds":16.0,"horseEn":"CRIMSON FLASH","placeOdds":4.0,"horseWeight":1087,"gear":"B","last6":"3/3/3/5/1/6"},{"no":2,"horseZh":"手機錶霸","draw":3,"jockey":"黎應揚","trainer":"呂健威","weight":134,"rating":109,"odds":18.0,"horseEn":"PATCH OF THETA","placeOdds":3.8,"horseWeight":1225,"gear":"XB","last6":"7/2/7/10/10/5"},{"no":3,"horseZh":"首飾天空","draw":2,"jockey":"奧爾民","trainer":"蔡約翰","weight":128,"rating":103,"odds":3.5,"horseEn":"SKY JEWELLERY","placeOdds":1.3,"horseWeight":1153,"last6":"11/4/1/4/1/1"},{"no":4,"horseZh":"好友心得","draw":6,"jockey":"田泰安","trainer":"大衛希斯","weight":123,"rating":98,"odds":24.0,"horseEn":"TOMODACHI KOKOROE","placeOdds":5.7,"horseWeight":1218,"gear":"H/TT","last6":"2/11/8/7/4/7"},{"no":5,"horseZh":"美麗星晨","draw":5,"jockey":"班德禮","trainer":"告東尼","weight":117,"rating":92,"odds":7.3,"horseEn":"BEAUTY BOLT","placeOdds":2.1,"horseWeight":1163,"gear":"TT","last6":"4/1/5/9/2/9"},{"no":6,"horseZh":"玩笑","draw":4,"jockey":"紀仁安","trainer":"伍鵬志","weight":116,"rating":91,"odds":12.0,"horseEn":"JOHANNES BRAHMS","placeOdds":2.6,"horseWeight":1201,"gear":"TT","last6":"3/3/1/8/6/10"},{"no":7,"horseZh":"實力股","draw":1,"jockey":"巴度","trainer":"羅富全","weight":115,"rating":87,"odds":2.3,"horseEn":"SOLID STATE","placeOdds":1.1,"horseWeight":1204,"gear":"TT","last6":"1/3/2/2/1"},{"no":8,"horseZh":"友瑩亮","draw":8,"jockey":"蔡明紹","trainer":"伍鵬志","weight":115,"rating":81,"odds":8.2,"horseEn":"AEROVOLANIC","placeOdds":2.2,"horseWeight":1149,"gear":"CP","last6":"5/2/2/1/2/10"}],"going":"好地","winPoolHkd":29425380,"placePoolHkd":25822363},{"raceNo":9,"postTime":"16:40","name":"翠榕讓賽","cls":"第三班","dist":1200,"surface":"草地","rail":"B+2","drawKey":"ST_1200_B+2","runners":[{"no":1,"horseZh":"伯樂之星","draw":14,"jockey":"奧爾民","trainer":"甘敏斯","weight":134,"rating":78,"odds":3.4,"horseEn":"BURMA STAR","placeOdds":1.5,"horseWeight":1036,"last6":"2","trumpCard":true},{"no":2,"horseZh":"超和平","draw":10,"jockey":"梁家俊","trainer":"巫偉傑","weight":132,"rating":76,"odds":6.5,"horseEn":"ABSOLUTE HEART","placeOdds":2.1,"horseWeight":1096,"gear":"TT","last6":"4/2/1/1/8/1","trumpCard":true},{"no":3,"horseZh":"綫路滿貫","draw":12,"jockey":"周俊樂","trainer":"文家良","weight":132,"rating":76,"odds":12.0,"horseEn":"CIRCUIT GRAND SLAM","placeOdds":3.2,"horseWeight":1190,"claim":-2,"gear":"TT","last6":"8/5/9/12/7/10","trumpCard":true},{"no":4,"horseZh":"智搏","draw":13,"jockey":"艾道拿","trainer":"賀賢","weight":131,"rating":75,"odds":18.0,"horseEn":"WISE INLAW","placeOdds":4.7,"horseWeight":1167,"gear":"SR-","trumpCard":true},{"no":5,"horseZh":"手機錶勁","draw":1,"jockey":"紀仁安","trainer":"蘇偉賢","weight":127,"rating":71,"odds":11.0,"horseEn":"GOLD PATCH","placeOdds":2.8,"horseWeight":1125,"gear":"B2","last6":"5/10/9/7/3/1","trumpCard":true},{"no":6,"horseZh":"綫路新星","draw":2,"jockey":"何澤堯","trainer":"呂健威","weight":126,"rating":70,"odds":7.5,"horseEn":"CIRCUIT RISINGSTAR","placeOdds":2.4,"horseWeight":1178},{"no":7,"horseZh":"會長之寶","draw":9,"jockey":"袁幸堯","trainer":"韋達","weight":126,"rating":70,"odds":76.0,"horseEn":"FAST RESPONDER","placeOdds":19.0,"horseWeight":1067,"claim":-7,"gear":"CP","last6":"11/5/6/10/3/9"},{"no":8,"horseZh":"多利勝駒","draw":11,"jockey":"黎應揚","trainer":"黎昭昇","weight":126,"rating":70,"odds":147.0,"horseEn":"OUR BOLD CHOICE","placeOdds":32.0,"horseWeight":1070,"gear":"TT2","last6":"11"},{"no":9,"horseZh":"幸運星球","draw":4,"jockey":"巫顯東","trainer":"丁冠豪","weight":124,"rating":68,"odds":59.0,"horseEn":"LUCKY PLANET","placeOdds":17.0,"horseWeight":1103,"claim":-2,"gear":"B/TT","last6":"12/12/8/12/7/12","trumpCard":true},{"no":10,"horseZh":"官金騏","draw":8,"jockey":"蔡明紹","trainer":"廖康銘","weight":122,"rating":66,"odds":35.0,"horseEn":"ROBOT LUCKY STAR","placeOdds":7.9,"horseWeight":1147,"gear":"XB","last6":"9/11/1/7/5/4","trumpCard":true},{"no":11,"horseZh":"綫路遠征","draw":3,"jockey":"潘頓","trainer":"羅富全","weight":121,"rating":65,"odds":3.9,"horseEn":"CIRCUIT CRUSADE","placeOdds":1.7,"horseWeight":1169,"last6":"7","trumpCard":true},{"no":12,"horseZh":"皇家雅士","draw":6,"jockey":"楊明綸","trainer":"大衛希斯","weight":121,"rating":65,"odds":32.0,"horseEn":"DE ASCOT","placeOdds":7.9,"horseWeight":1088,"gear":"TT-"},{"no":13,"horseZh":"威力心得","draw":7,"jockey":"田泰安","trainer":"桂福特","weight":121,"rating":65,"odds":122.0,"horseEn":"FLYING KOKOROE","placeOdds":32.0,"horseWeight":1173,"gear":"TT","last6":"13"},{"no":14,"horseZh":"嘉應領將","draw":5,"jockey":"巴度","trainer":"方嘉柏","weight":120,"rating":64,"odds":19.0,"horseEn":"KA YING LEADER","placeOdds":4.7,"horseWeight":1147,"gear":"BK-/TT","trumpCard":true}],"going":"好地","winPoolHkd":28866323,"placePoolHkd":27891285},{"raceNo":10,"postTime":"17:15","name":"櫻桃讓賽","cls":"第三班","dist":1600,"surface":"草地","rail":"B+2","drawKey":"ST_1600_B+2","runners":[{"no":1,"horseZh":"綠至尊","draw":5,"jockey":"潘頓","trainer":"蔡約翰","weight":135,"rating":80,"odds":4.5,"horseEn":"MONOPOLISTIC","placeOdds":1.9,"horseWeight":1143,"gear":"B","last6":"9","trumpCard":true},{"no":2,"horseZh":"泰力","draw":4,"jockey":"奧爾民","trainer":"賀賢","weight":133,"rating":78,"odds":3.3,"horseEn":"POWER OF VITAM","placeOdds":1.4,"horseWeight":1102,"gear":"B","last6":"1/2/5/7/4/2"},{"no":3,"horseZh":"日光明照","draw":12,"jockey":"梁家俊","trainer":"甘敏斯","weight":126,"rating":71,"odds":99.0,"horseEn":"SACRED COLOR","placeOdds":29.0,"horseWeight":1004,"last6":"11"},{"no":4,"horseZh":"至尊高速","draw":2,"jockey":"楊明綸","trainer":"大衛希斯","weight":125,"rating":70,"odds":36.0,"horseEn":"JUNEAU SPEED","placeOdds":8.5,"horseWeight":1144,"gear":"CP-"},{"no":5,"horseZh":"膨才","draw":9,"jockey":"黎應揚","trainer":"蘇偉賢","weight":125,"rating":70,"odds":21.0,"horseEn":"THE BOOM BOX","placeOdds":4.8,"horseWeight":1125,"gear":"CP","last6":"8/9/1/5/14/8"},{"no":6,"horseZh":"共享富裕","draw":10,"jockey":"巴度","trainer":"方嘉柏","weight":124,"rating":69,"odds":32.0,"horseEn":"FAMILY JEWEL","placeOdds":7.8,"horseWeight":1042,"gear":"B-/TT","last6":"9/8/8/9/1/8"},{"no":7,"horseZh":"步風影","draw":6,"jockey":"袁幸堯","trainer":"伍鵬志","weight":124,"rating":69,"odds":4.9,"horseEn":"STORM MIRROR","placeOdds":1.9,"horseWeight":1199,"claim":-7,"gear":"PC1","last6":"12/7/1/1/11/2"},{"no":8,"horseZh":"浪漫鬥士","draw":13,"jockey":"艾道拿","trainer":"沈集成","weight":123,"rating":68,"odds":57.0,"horseEn":"ROMANTIC GLADIATOR","placeOdds":12.0,"horseWeight":1014,"gear":"TT","last6":"8/9/11/9/2/1"},{"no":9,"horseZh":"自然動力","draw":11,"jockey":"紀仁安","trainer":"姚本輝","weight":121,"rating":66,"odds":14.0,"horseEn":"PANACEA","placeOdds":3.6,"horseWeight":1179,"gear":"B/TT","last6":"7/1/14/7/14/12"},{"no":10,"horseZh":"建測羣英","draw":1,"jockey":"班德禮","trainer":"黎昭昇","weight":120,"rating":65,"odds":23.0,"horseEn":"SAMARKAND","placeOdds":5.2,"horseWeight":1218,"gear":"B/TT","last6":"9/1/9/7/5/12"},{"no":11,"horseZh":"炎龍","draw":3,"jockey":"鍾易禮","trainer":"告東尼","weight":119,"rating":64,"odds":171.0,"horseEn":"FIRE DRAGON","placeOdds":39.0,"horseWeight":1130,"claim":-2,"gear":"B/TT","last6":"11/14"},{"no":12,"horseZh":"健康波","draw":8,"jockey":"蔡明紹","trainer":"巫偉傑","weight":119,"rating":64,"odds":5.5,"horseEn":"NEGENTROPY","placeOdds":1.8,"horseWeight":1158,"gear":"TT","last6":"3/7/12"},{"no":13,"horseZh":"錶之勁勝","draw":14,"jockey":"何澤堯","trainer":"呂健威","weight":119,"rating":64,"odds":44.0,"horseEn":"SILVER PATCH","placeOdds":11.0,"horseWeight":1180,"trumpCard":true},{"no":14,"horseZh":"手到快來","draw":7,"jockey":"田泰安","trainer":"桂福特","weight":115,"rating":60,"odds":24.0,"horseEn":"TITANCK","placeOdds":5.6,"horseWeight":1167,"gear":"TT","last6":"10/6/11","trumpCard":true}],"going":"好地","winPoolHkd":33240263,"placePoolHkd":29873497},{"raceNo":11,"postTime":"17:50","name":"山林讓賽","cls":"第三班","dist":1400,"surface":"草地","rail":"B+2","drawKey":"ST_1400_B+2","runners":[{"no":1,"horseZh":"綠野飛馳","draw":10,"jockey":"奧爾民","trainer":"蔡約翰","weight":133,"rating":78,"odds":5.3,"horseEn":"SUPER EXPRESS","placeOdds":2.1,"horseWeight":1133,"gear":"P/TT","last6":"5/2/6/2/2/2"},{"no":2,"horseZh":"君子愛才","draw":4,"jockey":"何澤堯","trainer":"葉楚航","weight":128,"rating":73,"odds":25.0,"horseEn":"EMPEROR'S TALENT","placeOdds":6.0,"horseWeight":1097,"gear":"B-/TT1","last6":"9"},{"no":3,"horseZh":"包裝明將","draw":6,"jockey":"紀仁安","trainer":"姚本輝","weight":127,"rating":72,"odds":6.6,"horseEn":"PACKING GLORY","placeOdds":2.1,"horseWeight":1119,"gear":"B","last6":"5/8/1/5/1/2"},{"no":4,"horseZh":"超勁赤兔","draw":3,"jockey":"黎應揚","trainer":"羅富全","weight":127,"rating":72,"odds":14.0,"horseEn":"THE RED HARE","placeOdds":3.4,"horseWeight":1157,"gear":"H/TT","last6":"4/10/7/6/7/3"},{"no":5,"horseZh":"做好自己","draw":12,"jockey":"周俊樂","trainer":"呂健威","weight":126,"rating":71,"odds":16.0,"horseEn":"DO YOUR PART","placeOdds":4.7,"horseWeight":1057,"claim":-2,"gear":"XB/TT","last6":"6/1/7/6/4/3","trumpCard":true},{"no":6,"horseZh":"大眾福星","draw":11,"jockey":"艾道拿","trainer":"羅富全","weight":124,"rating":69,"odds":19.0,"horseEn":"EVERYONE'S STAR","placeOdds":4.6,"horseWeight":1119,"last6":"4/4/13/8/2/7"},{"no":7,"horseZh":"運來煌星","draw":13,"jockey":"鍾易禮","trainer":"巫偉傑","weight":120,"rating":65,"odds":103.0,"horseEn":"HIRO LEGEND","placeOdds":19.0,"horseWeight":1090,"claim":-2,"gear":"TT","last6":"7"},{"no":8,"horseZh":"仁仁有餘","draw":1,"jockey":"黃智弘","trainer":"方嘉柏","weight":120,"rating":65,"odds":16.0,"horseEn":"MONARCH COUNTY","placeOdds":4.1,"horseWeight":1117,"claim":-3,"gear":"TT","last6":"2/2/12/4/5/1"},{"no":9,"horseZh":"金滙千帥","draw":7,"jockey":"蔡明紹","trainer":"賀賢","weight":120,"rating":65,"odds":20.0,"horseEn":"RISING PHOENIX","placeOdds":4.9,"horseWeight":1087,"gear":"V","last6":"8/8/2/13/1/7"},{"no":10,"horseZh":"美麗力量","draw":5,"jockey":"巴度","trainer":"告東尼","weight":119,"rating":64,"odds":31.0,"horseEn":"BEAUTY OF POWER","placeOdds":7.8,"horseWeight":1106,"gear":"TT","last6":"14/6"},{"no":11,"horseZh":"動力王","draw":8,"jockey":"田泰安","trainer":"桂福特","weight":119,"rating":64,"odds":86.0,"horseEn":"DYNAMIC BEAST","placeOdds":21.0,"horseWeight":1134,"gear":"TT","last6":"12"},{"no":12,"horseZh":"包裝醒目","draw":9,"jockey":"班德禮","trainer":"大衛希斯","weight":118,"rating":63,"odds":6.0,"horseEn":"PACKING SMART","placeOdds":2.3,"horseWeight":1275,"gear":"H-/XB/P1","last6":"10/1/2","trumpCard":true},{"no":13,"horseZh":"長勝猛將","draw":14,"jockey":"袁幸堯","trainer":"伍鵬志","weight":117,"rating":62,"odds":182.0,"horseEn":"HUNTER CHAMPION","placeOdds":42.0,"horseWeight":1092,"claim":-7,"gear":"TT","last6":"11/12"},{"no":14,"horseZh":"閃電奇駿","draw":2,"jockey":"巫顯東","trainer":"甘敏斯","weight":115,"rating":60,"odds":3.1,"horseEn":"SPEEDY POWER","placeOdds":1.4,"horseWeight":1068,"claim":-2,"gear":"TT","last6":"2/1/4/1/3/7"}],"going":"好地","winPoolHkd":36096353,"placePoolHkd":34773816}];
 var JOCKEY_STATS = {"潘頓":[229,56],"艾兆禮":[251,24],"周俊樂":[192,24],"袁幸堯":[191,23],"何澤堯":[214,21],"巴度":[192,21],"梁家俊":[212,15],"田泰安":[226,14],"奧爾民":[187,14],"黃智弘":[116,13],"艾道拿":[164,11],"麥文堅":[92,11],"潘明輝":[196,9],"霍宏聲":[153,9],"杜苑欣":[70,9],"蔡明紹":[154,8],"楊明綸":[180,8],"班德禮":[155,7],"巫顯東":[90,5],"鍾易禮":[107,4],"黎應揚":[55,4],"希威森":[134,3],"紀仁安":[45,3],"麥道朗":[20,3],"金誠剛":[148,2],"黃寶妮":[115,1],"莫雷拉":[15,1],"巴米高":[11,1],"布文":[7,1],"奧璇璧":[62,0],"布宜學":[5,0],"李慕華":[4,0],"宋文赫":[1,0],"莫艾誠":[3,0],"武豊":[1,0],"岩田望來":[1,0],"范奕倫":[1,0],"杜俊誠":[1,0],"岩田康誠":[2,0],"易健寧":[2,0],"金美琪":[4,0],"韋紀力":[5,0],"莫雅":[9,0]};
 var TRAINER_STATS = {"沈集成":[213,24],"方嘉柏":[215,23],"伍鵬志":[183,22],"大衛希斯":[221,21],"蔡約翰":[187,19],"游達榮":[185,18],"姚本輝":[190,17],"賀賢":[149,17],"羅富全":[194,17],"巫偉傑":[196,16],"呂健威":[183,15],"徐雨石":[193,15],"告東尼":[227,14],"廖康銘":[192,13],"文家良":[156,13],"甘敏斯":[85,11],"鄭俊偉":[125,11],"蘇偉賢":[170,11],"韋達":[173,9],"黎昭昇":[176,8],"桂福特":[148,6],"葉楚航":[149,3]};
 var SILKS = [["#c9a86a","#14532d"],["#b91c1c","#f8fafc"],["#1d4ed8","#facc15"],["#7c3aed","#f8fafc"],["#0f766e","#facc15"],["#db2777","#111827"],["#ea580c","#1e3a8a"],["#f8fafc","#b91c1c"],["#166534","#f8fafc"],["#111827","#c9a86a"],["#0369a1","#f8fafc"],["#a16207","#7f1d1d"],["#065f46","#fbbf24"],["#9d174d","#fde68a"]];
@@ -782,15 +831,184 @@ function horseProfile(r,rows,raceNo){
 }
 
 
-var ODDS_HISTORY={};
+var ODDS_HISTORY={"1-1":[{"t":"17:39","odds":3.9},{"t":"18:38","odds":3.9},{"t":"20:34","odds":3.7},{"t":"22:40","odds":3.8},{"t":"09:56","odds":3.5},{"t":"12:46","odds":6.4}],"1-2":[{"t":"17:39","odds":26.0},{"t":"18:38","odds":25.0},{"t":"20:34","odds":22.0},{"t":"21:48","odds":23.0},{"t":"09:56","odds":26.0},{"t":"12:46","odds":48.0}],"1-3":[{"t":"17:39","odds":15.0},{"t":"18:38","odds":15.0},{"t":"20:34","odds":16.0},{"t":"09:56","odds":15.0},{"t":"12:46","odds":10.0}],"1-4":[{"t":"17:39","odds":24.0},{"t":"18:38","odds":21.0},{"t":"20:34","odds":22.0},{"t":"00:30","odds":22.0},{"t":"09:56","odds":27.0},{"t":"12:46","odds":67.0}],"1-5":[{"t":"17:39","odds":49.0},{"t":"19:34","odds":43.0},{"t":"20:34","odds":46.0},{"t":"23:36","odds":49.0},{"t":"00:30","odds":50.0},{"t":"12:46","odds":109.0}],"1-6":[{"t":"17:39","odds":13.0},{"t":"18:38","odds":13.0},{"t":"20:34","odds":12.0},{"t":"23:36","odds":13.0},{"t":"12:46","odds":10.0}],"1-7":[{"t":"17:39","odds":61.0},{"t":"19:34","odds":60.0},{"t":"21:48","odds":62.0},{"t":"23:36","odds":60.0},{"t":"00:30","odds":59.0},{"t":"12:46","odds":132.0}],"1-8":[{"t":"17:39","odds":6.0},{"t":"19:34","odds":6.1},{"t":"20:34","odds":6.3},{"t":"22:40","odds":5.9},{"t":"23:36","odds":5.7},{"t":"12:46","odds":3.7}],"1-9":[{"t":"17:39","odds":37.0},{"t":"19:34","odds":36.0},{"t":"20:34","odds":38.0},{"t":"23:36","odds":40.0},{"t":"00:30","odds":41.0},{"t":"12:46","odds":44.0}],"1-10":[{"t":"17:39","odds":11.0},{"t":"18:38","odds":12.0},{"t":"20:34","odds":13.0},{"t":"12:46","odds":7.5}],"1-11":[{"t":"17:39","odds":8.1},{"t":"18:38","odds":7.8},{"t":"21:48","odds":8.0},{"t":"23:36","odds":8.1},{"t":"09:56","odds":7.7},{"t":"12:46","odds":9.9}],"1-12":[{"t":"17:39","odds":14.0},{"t":"18:38","odds":14.0},{"t":"20:34","odds":15.0},{"t":"21:48","odds":13.0},{"t":"23:36","odds":14.0},{"t":"12:46","odds":13.0}],"1-13":[{"t":"17:39","odds":6.6},{"t":"18:38","odds":6.8},{"t":"21:48","odds":6.7},{"t":"22:40","odds":6.9},{"t":"09:56","odds":7.0},{"t":"12:46","odds":5.9}],"1-14":[{"t":"17:39","odds":12.0},{"t":"18:38","odds":13.0},{"t":"22:40","odds":14.0},{"t":"09:56","odds":16.0},{"t":"12:46","odds":17.0}],"2-1":[{"t":"17:39","odds":3.4},{"t":"19:34","odds":3.4},{"t":"20:34","odds":3.5},{"t":"22:40","odds":3.5},{"t":"09:56","odds":3.1},{"t":"13:19","odds":1.9}],"2-2":[{"t":"17:39","odds":53.0},{"t":"18:38","odds":55.0},{"t":"20:34","odds":60.0},{"t":"22:40","odds":62.0},{"t":"12:46","odds":80.0},{"t":"13:19","odds":152.0}],"2-3":[{"t":"17:39","odds":18.0},{"t":"19:34","odds":16.0},{"t":"20:34","odds":17.0},{"t":"23:36","odds":15.0},{"t":"09:56","odds":13.0},{"t":"13:19","odds":13.0}],"2-4":[{"t":"17:39","odds":73.0},{"t":"19:34","odds":78.0},{"t":"21:48","odds":82.0},{"t":"23:36","odds":84.0},{"t":"09:56","odds":93.0},{"t":"13:19","odds":170.0}],"2-5":[{"t":"17:39","odds":19.0},{"t":"18:38","odds":19.0},{"t":"22:40","odds":20.0},{"t":"09:56","odds":25.0},{"t":"12:46","odds":31.0},{"t":"13:19","odds":65.0}],"2-6":[{"t":"17:39","odds":3.1},{"t":"19:34","odds":3.1},{"t":"20:34","odds":3.3},{"t":"22:40","odds":3.3},{"t":"09:56","odds":3.5},{"t":"13:19","odds":4.6}],"2-7":[{"t":"17:39","odds":32.0},{"t":"20:34","odds":35.0},{"t":"21:48","odds":34.0},{"t":"23:36","odds":36.0},{"t":"09:56","odds":33.0},{"t":"13:19","odds":62.0}],"2-8":[{"t":"17:39","odds":8.2},{"t":"19:34","odds":7.3},{"t":"21:48","odds":5.8},{"t":"22:40","odds":5.9},{"t":"09:56","odds":6.3},{"t":"13:19","odds":6.8}],"2-9":[{"t":"17:39","odds":23.0},{"t":"20:34","odds":23.0},{"t":"22:40","odds":22.0},{"t":"00:30","odds":24.0},{"t":"09:56","odds":21.0},{"t":"13:19","odds":33.0}],"2-10":[{"t":"17:39","odds":10.0},{"t":"18:38","odds":10.0},{"t":"09:56","odds":11.0},{"t":"13:19","odds":19.0}],"2-11":[{"t":"17:39","odds":34.0},{"t":"20:34","odds":41.0},{"t":"21:48","odds":40.0},{"t":"00:30","odds":34.0},{"t":"09:56","odds":32.0},{"t":"13:19","odds":58.0}],"2-12":[{"t":"17:39","odds":20.0},{"t":"18:38","odds":21.0},{"t":"19:34","odds":22.0},{"t":"09:56","odds":23.0},{"t":"12:46","odds":24.0},{"t":"13:19","odds":26.0}],"2-13":[{"t":"17:39","odds":23.0},{"t":"18:38","odds":23.0},{"t":"20:34","odds":23.0},{"t":"22:40","odds":22.0},{"t":"12:46","odds":20.0},{"t":"13:19","odds":18.0}],"2-14":[{"t":"17:39","odds":23.0},{"t":"18:38","odds":23.0},{"t":"21:48","odds":23.0},{"t":"22:40","odds":24.0},{"t":"12:46","odds":32.0},{"t":"13:19","odds":57.0}],"3-1":[{"t":"17:39","odds":1.3},{"t":"18:38","odds":1.3},{"t":"21:48","odds":1.4},{"t":"12:46","odds":1.2},{"t":"13:19","odds":1.1},{"t":"14:27","odds":1.3}],"3-2":[{"t":"17:39","odds":7.4},{"t":"19:34","odds":9.1},{"t":"21:48","odds":9.8},{"t":"00:30","odds":11.0},{"t":"12:46","odds":25.0},{"t":"14:27","odds":37.0}],"3-3":[{"t":"17:39","odds":12.0},{"t":"19:34","odds":11.0},{"t":"22:40","odds":8.0},{"t":"23:36","odds":7.9},{"t":"12:46","odds":10.0},{"t":"14:27","odds":15.0}],"3-4":[{"t":"17:39","odds":17.0},{"t":"18:38","odds":18.0},{"t":"20:34","odds":17.0},{"t":"23:36","odds":15.0},{"t":"13:19","odds":20.0},{"t":"14:27","odds":13.0}],"3-5":[{"t":"17:39","odds":15.0},{"t":"18:38","odds":15.0},{"t":"19:34","odds":13.0},{"t":"12:46","odds":14.0},{"t":"13:19","odds":15.0},{"t":"14:27","odds":11.0}],"3-6":[{"t":"17:39","odds":15.0},{"t":"18:38","odds":16.0},{"t":"09:56","odds":19.0},{"t":"12:46","odds":18.0},{"t":"13:19","odds":20.0},{"t":"14:27","odds":25.0}],"3-7":[{"t":"17:39","odds":13.0},{"t":"18:38","odds":13.0},{"t":"21:48","odds":11.0},{"t":"00:30","odds":10.0},{"t":"09:56","odds":12.0},{"t":"14:27","odds":5.9}],"4-1":[{"t":"17:39","odds":28.0},{"t":"18:38","odds":30.0},{"t":"23:36","odds":25.0},{"t":"00:30","odds":24.0},{"t":"12:46","odds":18.0},{"t":"14:27","odds":17.0}],"4-2":[{"t":"17:39","odds":23.0},{"t":"18:38","odds":22.0},{"t":"20:34","odds":20.0},{"t":"22:40","odds":21.0},{"t":"12:46","odds":20.0},{"t":"14:27","odds":34.0}],"4-3":[{"t":"17:39","odds":8.7},{"t":"19:34","odds":8.5},{"t":"21:48","odds":8.5},{"t":"00:30","odds":7.0},{"t":"12:46","odds":8.1},{"t":"14:27","odds":12.0}],"4-4":[{"t":"17:39","odds":3.7},{"t":"18:38","odds":3.8},{"t":"21:48","odds":4.0},{"t":"22:40","odds":4.1},{"t":"12:46","odds":4.1},{"t":"14:27","odds":3.7}],"4-5":[{"t":"17:39","odds":39.0},{"t":"19:34","odds":38.0},{"t":"21:48","odds":35.0},{"t":"23:36","odds":37.0},{"t":"09:56","odds":42.0},{"t":"14:27","odds":73.0}],"4-6":[{"t":"17:39","odds":61.0},{"t":"19:34","odds":61.0},{"t":"21:48","odds":64.0},{"t":"00:30","odds":69.0},{"t":"12:46","odds":82.0},{"t":"14:27","odds":158.0}],"4-7":[{"t":"17:39","odds":13.0},{"t":"18:38","odds":12.0},{"t":"22:40","odds":13.0},{"t":"09:56","odds":12.0},{"t":"12:46","odds":13.0},{"t":"14:27","odds":14.0}],"4-8":[{"t":"17:39","odds":55.0},{"t":"19:34","odds":60.0},{"t":"21:48","odds":62.0},{"t":"00:30","odds":62.0},{"t":"12:46","odds":83.0},{"t":"14:27","odds":166.0}],"4-9":[{"t":"17:39","odds":9.1},{"t":"18:38","odds":10.0},{"t":"23:36","odds":11.0},{"t":"09:56","odds":12.0},{"t":"14:27","odds":7.7}],"4-10":[{"t":"17:39","odds":7.2},{"t":"20:34","odds":6.8},{"t":"22:40","odds":7.2},{"t":"23:36","odds":6.7},{"t":"09:56","odds":6.6},{"t":"14:27","odds":7.6}],"4-11":[{"t":"17:39","odds":9.1},{"t":"18:38","odds":9.7},{"t":"19:34","odds":10.0},{"t":"12:46","odds":8.3},{"t":"13:19","odds":8.2},{"t":"14:27","odds":13.0}],"4-12":[{"t":"17:39","odds":9.1},{"t":"19:34","odds":8.7},{"t":"21:48","odds":7.3},{"t":"23:36","odds":7.8},{"t":"12:46","odds":7.2},{"t":"14:27","odds":8.8}],"4-13":[{"t":"17:39","odds":12.0},{"t":"18:38","odds":11.0},{"t":"09:56","odds":10.0},{"t":"14:27","odds":8.1}],"4-14":[{"t":"17:39","odds":15.0},{"t":"19:34","odds":13.0},{"t":"20:34","odds":14.0},{"t":"09:56","odds":16.0},{"t":"12:46","odds":19.0},{"t":"14:27","odds":8.9}],"5-1":[{"t":"17:39","odds":7.9},{"t":"19:34","odds":8.7},{"t":"21:48","odds":9.8},{"t":"09:56","odds":10.0},{"t":"13:19","odds":12.0},{"t":"15:49","odds":20.0}],"5-2":[{"t":"17:39","odds":6.0},{"t":"19:34","odds":5.7},{"t":"21:48","odds":5.9},{"t":"00:30","odds":5.8},{"t":"12:46","odds":5.1},{"t":"15:49","odds":6.6}],"5-3":[{"t":"17:39","odds":33.0},{"t":"19:34","odds":31.0},{"t":"22:40","odds":31.0},{"t":"00:30","odds":30.0},{"t":"12:46","odds":33.0},{"t":"15:49","odds":65.0}],"5-4":[{"t":"17:39","odds":50.0},{"t":"19:34","odds":53.0},{"t":"22:40","odds":48.0},{"t":"09:56","odds":45.0},{"t":"13:19","odds":40.0},{"t":"15:49","odds":69.0}],"5-5":[{"t":"17:39","odds":7.5},{"t":"20:34","odds":6.8},{"t":"22:40","odds":5.5},{"t":"09:56","odds":5.0},{"t":"13:19","odds":5.1},{"t":"15:49","odds":3.1}],"5-6":[{"t":"17:39","odds":6.9},{"t":"20:34","odds":6.7},{"t":"22:40","odds":6.8},{"t":"00:30","odds":6.7},{"t":"12:46","odds":6.2},{"t":"15:49","odds":7.0}],"5-7":[{"t":"17:39","odds":8.5},{"t":"18:38","odds":9.2},{"t":"20:34","odds":10.0},{"t":"21:48","odds":11.0},{"t":"12:46","odds":11.0},{"t":"15:49","odds":8.5}],"5-8":[{"t":"17:39","odds":15.0},{"t":"19:34","odds":15.0},{"t":"22:40","odds":15.0},{"t":"23:36","odds":14.0},{"t":"12:46","odds":16.0},{"t":"15:49","odds":18.0}],"5-9":[{"t":"17:39","odds":39.0},{"t":"19:34","odds":30.0},{"t":"21:48","odds":25.0},{"t":"09:56","odds":29.0},{"t":"13:19","odds":35.0},{"t":"15:49","odds":53.0}],"5-10":[{"t":"17:39","odds":63.0},{"t":"19:34","odds":62.0},{"t":"22:40","odds":56.0},{"t":"00:30","odds":59.0},{"t":"13:19","odds":76.0},{"t":"15:49","odds":139.0}],"5-11":[{"t":"17:39","odds":35.0},{"t":"19:34","odds":29.0},{"t":"20:34","odds":25.0},{"t":"09:56","odds":25.0},{"t":"12:46","odds":24.0},{"t":"15:49","odds":22.0}],"5-12":[{"t":"17:39","odds":10.0},{"t":"18:38","odds":10.0},{"t":"09:56","odds":10.0},{"t":"12:46","odds":9.4},{"t":"14:27","odds":9.0},{"t":"15:49","odds":12.0}],"5-13":[{"t":"17:39","odds":29.0},{"t":"21:48","odds":28.0},{"t":"23:36","odds":27.0},{"t":"09:56","odds":22.0},{"t":"13:19","odds":24.0},{"t":"15:49","odds":10.0}],"5-14":[{"t":"17:39","odds":4.8},{"t":"20:34","odds":5.1},{"t":"22:40","odds":5.4},{"t":"09:56","odds":6.3},{"t":"13:19","odds":6.6},{"t":"15:49","odds":9.6}],"6-1":[{"t":"17:39","odds":21.0},{"t":"19:34","odds":26.0},{"t":"23:36","odds":26.0},{"t":"09:56","odds":28.0},{"t":"13:19","odds":33.0},{"t":"15:49","odds":39.0}],"6-2":[{"t":"17:39","odds":4.1},{"t":"19:34","odds":4.0},{"t":"22:40","odds":3.9},{"t":"09:56","odds":4.2},{"t":"12:46","odds":4.1},{"t":"15:49","odds":5.6}],"6-3":[{"t":"17:39","odds":7.0},{"t":"18:38","odds":7.5},{"t":"22:40","odds":8.1},{"t":"23:36","odds":7.8},{"t":"14:27","odds":5.7},{"t":"15:49","odds":5.6}],"6-4":[{"t":"17:39","odds":14.0},{"t":"18:38","odds":16.0},{"t":"19:34","odds":17.0},{"t":"09:56","odds":13.0},{"t":"14:27","odds":14.0},{"t":"15:49","odds":7.6}],"6-5":[{"t":"17:39","odds":13.0},{"t":"19:34","odds":9.7},{"t":"21:48","odds":8.7},{"t":"00:30","odds":9.2},{"t":"12:46","odds":12.0},{"t":"15:49","odds":11.0}],"6-6":[{"t":"17:39","odds":8.3},{"t":"19:34","odds":8.6},{"t":"20:34","odds":8.4},{"t":"09:56","odds":7.3},{"t":"12:46","odds":6.3},{"t":"15:49","odds":7.0}],"6-7":[{"t":"17:39","odds":24.0},{"t":"19:34","odds":31.0},{"t":"21:48","odds":28.0},{"t":"09:56","odds":33.0},{"t":"13:19","odds":45.0},{"t":"15:49","odds":50.0}],"6-8":[{"t":"17:39","odds":46.0},{"t":"19:34","odds":45.0},{"t":"22:40","odds":41.0},{"t":"09:56","odds":44.0},{"t":"13:19","odds":53.0},{"t":"15:49","odds":102.0}],"6-9":[{"t":"17:39","odds":48.0},{"t":"19:34","odds":57.0},{"t":"22:40","odds":56.0},{"t":"23:36","odds":58.0},{"t":"12:46","odds":71.0},{"t":"15:49","odds":187.0}],"6-10":[{"t":"17:39","odds":39.0},{"t":"19:34","odds":41.0},{"t":"22:40","odds":44.0},{"t":"00:30","odds":47.0},{"t":"13:19","odds":58.0},{"t":"15:49","odds":169.0}],"6-11":[{"t":"17:39","odds":22.0},{"t":"19:34","odds":24.0},{"t":"23:36","odds":26.0},{"t":"09:56","odds":26.0},{"t":"13:19","odds":30.0},{"t":"15:49","odds":18.0}],"6-12":[{"t":"17:39","odds":14.0},{"t":"19:34","odds":17.0},{"t":"22:40","odds":17.0},{"t":"09:56","odds":20.0},{"t":"13:19","odds":23.0},{"t":"15:49","odds":9.1}],"6-13":[{"t":"17:39","odds":3.6},{"t":"19:34","odds":3.2},{"t":"20:34","odds":3.3},{"t":"09:56","odds":3.2},{"t":"12:46","odds":3.1},{"t":"15:49","odds":3.9}],"6-14":[{"t":"17:39","odds":59.0},{"t":"19:34","odds":58.0},{"t":"21:48","odds":55.0},{"t":"09:56","odds":53.0},{"t":"13:19","odds":54.0},{"t":"15:49","odds":95.0}],"7-1":[{"t":"17:39","odds":14.0},{"t":"18:38","odds":15.0},{"t":"23:36","odds":17.0},{"t":"09:56","odds":16.0},{"t":"14:27","odds":18.0},{"t":"15:49","odds":32.0}],"7-2":[{"t":"17:39","odds":15.0},{"t":"18:38","odds":16.0},{"t":"21:48","odds":17.0},{"t":"23:36","odds":15.0},{"t":"00:30","odds":16.0},{"t":"15:49","odds":24.0}],"7-3":[{"t":"17:39","odds":3.9},{"t":"19:34","odds":3.6},{"t":"21:48","odds":3.9},{"t":"00:30","odds":4.2},{"t":"13:19","odds":4.3},{"t":"15:49","odds":4.8}],"7-4":[{"t":"17:39","odds":16.0},{"t":"18:38","odds":16.0},{"t":"20:34","odds":15.0},{"t":"12:46","odds":12.0},{"t":"14:27","odds":14.0},{"t":"15:49","odds":27.0}],"7-5":[{"t":"17:39","odds":7.4},{"t":"19:34","odds":7.2},{"t":"22:40","odds":6.8},{"t":"00:30","odds":7.2},{"t":"13:19","odds":7.8},{"t":"15:49","odds":17.0}],"7-6":[{"t":"17:39","odds":24.0},{"t":"19:34","odds":24.0},{"t":"20:34","odds":25.0},{"t":"12:46","odds":30.0},{"t":"13:19","odds":32.0},{"t":"15:49","odds":9.1}],"7-7":[{"t":"17:39","odds":17.0},{"t":"22:40","odds":14.0},{"t":"00:30","odds":13.0},{"t":"09:56","odds":15.0},{"t":"13:19","odds":20.0},{"t":"15:49","odds":11.0}],"7-8":[{"t":"17:39","odds":16.0},{"t":"19:34","odds":19.0},{"t":"21:48","odds":18.0},{"t":"09:56","odds":13.0},{"t":"12:46","odds":10.0},{"t":"15:49","odds":5.8}],"7-9":[{"t":"17:39","odds":50.0},{"t":"19:34","odds":41.0},{"t":"22:40","odds":43.0},{"t":"00:30","odds":45.0},{"t":"13:19","odds":59.0},{"t":"15:49","odds":72.0}],"7-10":[{"t":"17:39","odds":44.0},{"t":"20:34","odds":49.0},{"t":"22:40","odds":50.0},{"t":"09:56","odds":56.0},{"t":"13:19","odds":69.0},{"t":"15:49","odds":148.0}],"7-11":[{"t":"17:39","odds":10.0},{"t":"20:34","odds":9.3},{"t":"22:40","odds":9.1},{"t":"09:56","odds":9.6},{"t":"13:19","odds":9.5},{"t":"15:49","odds":14.0}],"7-12":[{"t":"17:39","odds":4.4},{"t":"18:38","odds":4.5},{"t":"20:34","odds":4.8},{"t":"23:36","odds":4.7},{"t":"14:27","odds":4.2},{"t":"15:49","odds":3.5}],"7-13":[{"t":"17:39","odds":34.0},{"t":"19:34","odds":40.0},{"t":"22:40","odds":39.0},{"t":"09:56","odds":47.0},{"t":"13:19","odds":55.0},{"t":"15:49","odds":73.0}],"7-14":[{"t":"17:39","odds":12.0},{"t":"18:38","odds":12.0},{"t":"22:40","odds":11.0},{"t":"12:46","odds":10.0},{"t":"14:27","odds":11.0},{"t":"15:49","odds":11.0}],"8-1":[{"t":"17:39","odds":4.8},{"t":"19:34","odds":5.6},{"t":"21:48","odds":6.0},{"t":"09:56","odds":6.9},{"t":"14:27","odds":7.4},{"t":"16:52","odds":16.0}],"8-2":[{"t":"17:39","odds":10.0},{"t":"19:34","odds":11.0},{"t":"22:40","odds":10.0},{"t":"13:19","odds":12.0},{"t":"14:27","odds":11.0},{"t":"16:52","odds":18.0}],"8-3":[{"t":"17:39","odds":3.5},{"t":"19:34","odds":3.5},{"t":"00:30","odds":3.7},{"t":"09:56","odds":3.6},{"t":"14:27","odds":3.1},{"t":"16:52","odds":3.5}],"8-4":[{"t":"17:39","odds":11.0},{"t":"20:34","odds":10.0},{"t":"09:56","odds":8.9},{"t":"13:19","odds":11.0},{"t":"14:27","odds":12.0},{"t":"16:52","odds":24.0}],"8-5":[{"t":"17:39","odds":8.1},{"t":"20:34","odds":7.4},{"t":"22:40","odds":7.4},{"t":"09:56","odds":8.6},{"t":"13:19","odds":8.4},{"t":"16:52","odds":7.3}],"8-6":[{"t":"17:39","odds":12.0},{"t":"20:34","odds":12.0},{"t":"21:48","odds":11.0},{"t":"12:46","odds":9.9},{"t":"14:27","odds":10.0},{"t":"16:52","odds":12.0}],"8-7":[{"t":"17:39","odds":3.9},{"t":"19:34","odds":3.3},{"t":"21:48","odds":3.4},{"t":"13:19","odds":3.5},{"t":"14:27","odds":3.3},{"t":"16:52","odds":2.3}],"8-8":[{"t":"17:39","odds":13.0},{"t":"18:38","odds":13.0},{"t":"09:56","odds":12.0},{"t":"14:27","odds":13.0},{"t":"15:49","odds":14.0},{"t":"16:52","odds":8.2}],"9-1":[{"t":"17:39","odds":3.5},{"t":"19:34","odds":3.5},{"t":"21:48","odds":3.5},{"t":"09:56","odds":3.9},{"t":"14:27","odds":3.6},{"t":"16:52","odds":3.4}],"9-2":[{"t":"17:39","odds":6.3},{"t":"20:34","odds":6.3},{"t":"23:36","odds":6.6},{"t":"12:46","odds":5.6},{"t":"14:27","odds":5.6},{"t":"16:52","odds":6.5}],"9-3":[{"t":"17:39","odds":7.8},{"t":"19:34","odds":8.3},{"t":"21:48","odds":8.5},{"t":"00:30","odds":7.7},{"t":"12:46","odds":10.0},{"t":"16:52","odds":12.0}],"9-4":[{"t":"17:39","odds":30.0},{"t":"20:34","odds":33.0},{"t":"00:30","odds":34.0},{"t":"12:46","odds":38.0},{"t":"14:27","odds":35.0},{"t":"16:52","odds":18.0}],"9-5":[{"t":"17:39","odds":10.0},{"t":"23:36","odds":9.9},{"t":"00:30","odds":9.6},{"t":"12:46","odds":9.1},{"t":"14:27","odds":8.8},{"t":"16:52","odds":11.0}],"9-6":[{"t":"17:39","odds":11.0},{"t":"21:48","odds":9.6},{"t":"00:30","odds":9.6},{"t":"12:46","odds":8.8},{"t":"14:27","odds":8.8},{"t":"16:52","odds":7.5}],"9-7":[{"t":"17:39","odds":33.0},{"t":"19:34","odds":31.0},{"t":"23:36","odds":33.0},{"t":"00:30","odds":34.0},{"t":"12:46","odds":36.0},{"t":"16:52","odds":76.0}],"9-8":[{"t":"17:39","odds":65.0},{"t":"20:34","odds":61.0},{"t":"22:40","odds":57.0},{"t":"09:56","odds":64.0},{"t":"13:19","odds":70.0},{"t":"16:52","odds":147.0}],"9-9":[{"t":"17:39","odds":18.0},{"t":"20:34","odds":18.0},{"t":"23:36","odds":18.0},{"t":"00:30","odds":19.0},{"t":"14:27","odds":24.0},{"t":"16:52","odds":59.0}],"9-10":[{"t":"17:39","odds":24.0},{"t":"19:34","odds":26.0},{"t":"09:56","odds":30.0},{"t":"12:46","odds":33.0},{"t":"14:27","odds":37.0},{"t":"16:52","odds":35.0}],"9-11":[{"t":"17:39","odds":13.0},{"t":"23:36","odds":11.0},{"t":"09:56","odds":9.6},{"t":"13:19","odds":7.4},{"t":"14:27","odds":7.2},{"t":"16:52","odds":3.9}],"9-12":[{"t":"17:39","odds":9.9},{"t":"20:34","odds":9.9},{"t":"09:56","odds":11.0},{"t":"12:46","odds":12.0},{"t":"14:27","odds":14.0},{"t":"16:52","odds":32.0}],"9-13":[{"t":"17:39","odds":45.0},{"t":"20:34","odds":46.0},{"t":"22:40","odds":46.0},{"t":"09:56","odds":50.0},{"t":"13:19","odds":49.0},{"t":"16:52","odds":122.0}],"9-14":[{"t":"17:39","odds":10.0},{"t":"20:34","odds":12.0},{"t":"23:36","odds":12.0},{"t":"09:56","odds":9.3},{"t":"14:27","odds":12.0},{"t":"16:52","odds":19.0}],"10-1":[{"t":"17:39","odds":3.7},{"t":"19:34","odds":3.9},{"t":"23:36","odds":4.1},{"t":"09:56","odds":4.5},{"t":"14:27","odds":4.6},{"t":"17:50","odds":4.5}],"10-2":[{"t":"17:39","odds":5.6},{"t":"19:34","odds":5.3},{"t":"21:48","odds":5.6},{"t":"09:56","odds":5.6},{"t":"14:27","odds":4.4},{"t":"17:50","odds":3.3}],"10-3":[{"t":"17:39","odds":37.0},{"t":"20:34","odds":38.0},{"t":"23:36","odds":38.0},{"t":"13:19","odds":49.0},{"t":"15:49","odds":53.0},{"t":"17:50","odds":99.0}],"10-4":[{"t":"17:39","odds":20.0},{"t":"19:34","odds":18.0},{"t":"22:40","odds":18.0},{"t":"13:19","odds":21.0},{"t":"15:49","odds":13.0},{"t":"17:50","odds":36.0}],"10-5":[{"t":"17:39","odds":27.0},{"t":"19:34","odds":24.0},{"t":"21:48","odds":23.0},{"t":"09:56","odds":23.0},{"t":"15:49","odds":24.0},{"t":"17:50","odds":21.0}],"10-6":[{"t":"17:39","odds":13.0},{"t":"19:34","odds":13.0},{"t":"12:46","odds":14.0},{"t":"14:27","odds":15.0},{"t":"15:49","odds":16.0},{"t":"17:50","odds":32.0}],"10-7":[{"t":"17:39","odds":8.8},{"t":"19:34","odds":8.8},{"t":"22:40","odds":8.1},{"t":"12:46","odds":6.6},{"t":"15:49","odds":7.1},{"t":"17:50","odds":4.9}],"10-8":[{"t":"17:39","odds":34.0},{"t":"21:48","odds":34.0},{"t":"23:36","odds":31.0},{"t":"12:46","odds":38.0},{"t":"14:27","odds":42.0},{"t":"17:50","odds":57.0}],"10-9":[{"t":"17:39","odds":14.0},{"t":"18:38","odds":15.0},{"t":"23:36","odds":14.0},{"t":"12:46","odds":13.0},{"t":"13:19","odds":14.0},{"t":"17:50","odds":14.0}],"10-10":[{"t":"17:39","odds":22.0},{"t":"19:34","odds":20.0},{"t":"20:34","odds":21.0},{"t":"13:19","odds":25.0},{"t":"14:27","odds":27.0},{"t":"17:50","odds":23.0}],"10-11":[{"t":"17:39","odds":40.0},{"t":"19:34","odds":41.0},{"t":"22:40","odds":40.0},{"t":"13:19","odds":47.0},{"t":"15:49","odds":61.0},{"t":"17:50","odds":171.0}],"10-12":[{"t":"17:39","odds":4.7},{"t":"19:34","odds":4.8},{"t":"21:48","odds":4.9},{"t":"14:27","odds":4.3},{"t":"15:49","odds":4.8},{"t":"17:50","odds":5.5}],"10-13":[{"t":"17:39","odds":21.0},{"t":"19:34","odds":21.0},{"t":"21:48","odds":21.0},{"t":"12:46","odds":25.0},{"t":"15:49","odds":28.0},{"t":"17:50","odds":44.0}],"10-14":[{"t":"17:39","odds":24.0},{"t":"19:34","odds":23.0},{"t":"22:40","odds":25.0},{"t":"12:46","odds":32.0},{"t":"15:49","odds":35.0},{"t":"17:50","odds":24.0}],"11-1":[{"t":"17:39","odds":5.2},{"t":"19:34","odds":4.0},{"t":"23:36","odds":4.4},{"t":"13:19","odds":5.0},{"t":"15:49","odds":4.7},{"t":"18:49","odds":5.3}],"11-2":[{"t":"17:39","odds":13.0},{"t":"19:34","odds":11.0},{"t":"20:34","odds":12.0},{"t":"12:46","odds":21.0},{"t":"14:27","odds":23.0},{"t":"18:49","odds":25.0}],"11-3":[{"t":"17:39","odds":7.1},{"t":"19:34","odds":7.9},{"t":"23:36","odds":7.1},{"t":"09:56","odds":5.8},{"t":"16:52","odds":5.1},{"t":"18:49","odds":6.6}],"11-4":[{"t":"17:39","odds":15.0},{"t":"18:38","odds":15.0},{"t":"20:34","odds":14.0},{"t":"09:56","odds":13.0},{"t":"17:50","odds":10.0},{"t":"18:49","odds":14.0}],"11-5":[{"t":"17:39","odds":19.0},{"t":"18:38","odds":16.0},{"t":"09:56","odds":19.0},{"t":"12:46","odds":21.0},{"t":"17:50","odds":16.0},{"t":"18:49","odds":16.0}],"11-6":[{"t":"17:39","odds":8.0},{"t":"19:34","odds":9.1},{"t":"22:40","odds":9.4},{"t":"09:56","odds":10.0},{"t":"14:27","odds":12.0},{"t":"18:49","odds":19.0}],"11-7":[{"t":"17:39","odds":49.0},{"t":"21:48","odds":45.0},{"t":"00:30","odds":39.0},{"t":"13:19","odds":45.0},{"t":"15:49","odds":52.0},{"t":"18:49","odds":103.0}],"11-8":[{"t":"17:39","odds":11.0},{"t":"20:34","odds":12.0},{"t":"09:56","odds":9.5},{"t":"14:27","odds":7.7},{"t":"16:52","odds":8.7},{"t":"18:49","odds":16.0}],"11-9":[{"t":"17:39","odds":19.0},{"t":"20:34","odds":18.0},{"t":"21:48","odds":17.0},{"t":"12:46","odds":19.0},{"t":"15:49","odds":20.0},{"t":"18:49","odds":20.0}],"11-10":[{"t":"17:39","odds":29.0},{"t":"19:34","odds":31.0},{"t":"21:48","odds":29.0},{"t":"12:46","odds":32.0},{"t":"16:52","odds":34.0},{"t":"18:49","odds":31.0}],"11-11":[{"t":"17:39","odds":36.0},{"t":"19:34","odds":34.0},{"t":"22:40","odds":34.0},{"t":"14:27","odds":38.0},{"t":"16:52","odds":35.0},{"t":"18:49","odds":86.0}],"11-12":[{"t":"17:39","odds":16.0},{"t":"19:34","odds":15.0},{"t":"09:56","odds":13.0},{"t":"12:46","odds":11.0},{"t":"16:52","odds":9.9},{"t":"18:49","odds":6.0}],"11-13":[{"t":"17:39","odds":47.0},{"t":"20:34","odds":57.0},{"t":"00:30","odds":51.0},{"t":"12:46","odds":60.0},{"t":"15:49","odds":67.0},{"t":"18:49","odds":182.0}],"11-14":[{"t":"17:39","odds":3.8},{"t":"19:34","odds":4.4},{"t":"23:36","odds":4.5},{"t":"09:56","odds":5.0},{"t":"16:52","odds":4.6},{"t":"18:49","odds":3.1}]};
 /* 賠率快照：12 月 29 日 08:57 一次。 */
 /* 臨場熱度基準：12 月 28 日 19:19–19:20 快照賠率（108 匹；第 4 場 6 號基準 4.5），
    之後更新賠率時，現賠率比基準跌 20% 或以上就顯示「開跑前好多人買」。
    只顯示，唔入概率公式。按場次＋馬號＋馬名對應，排位有變就唔會貼錯馬。 */
 var ODDS_BASELINE={"1-1-鄉村樂韻":3.9,"1-2-摯友心得":26.0,"1-3-龍之尊":15.0,"1-4-幸運二十":24.0,"1-5-威威神駒":49.0,"1-6-辣得金":13.0,"1-7-領航多財":61.0,"1-8-增旺":6.0,"1-9-紅衣財神":37.0,"1-10-果然僥倖":11.0,"1-11-建測精英":8.1,"1-12-藍爵爺":14.0,"1-13-不勞而獲":6.6,"1-14-千杯":12.0,"2-1-丙午傳奇":3.4,"2-2-騰龍踏雪":53.0,"2-3-共利高":18.0,"2-4-烈火寶貝":73.0,"2-5-魯班傳承":19.0,"2-6-騰雲絕影":3.1,"2-7-智盛人生":32.0,"2-8-青春無敵":8.2,"2-9-錶之星晨":23.0,"2-10-跨境駿馬":10.0,"2-11-時尚歡欣":34.0,"2-12-千杯敬典":20.0,"2-13-美好夢想":23.0,"2-14-加州勇勝":23.0,"3-1-包裝戰仕":1.3,"3-2-太陽勇士":7.4,"3-3-超輕鬆":12.0,"3-4-風再起時":17.0,"3-5-櫻花酒杯":15.0,"3-6-一起美麗":15.0,"3-7-千帆駒":13.0,"4-1-傲聖":28.0,"4-2-雙贏":23.0,"4-3-澄心知遇":8.7,"4-4-喜豐年":3.7,"4-5-本領多好":39.0,"4-6-奪寶奇兵":61.0,"4-7-風起雲湧":13.0,"4-8-日出沙頭":55.0,"4-9-浪漫老撾":9.1,"4-10-捷足奔馳":7.2,"4-11-晉步贏":9.1,"4-12-夢照發":9.1,"4-13-滿洛城":12.0,"4-14-智多多寶":15.0,"5-1-金聖":7.9,"5-2-極速神影":6.0,"5-3-一舖掂晒":33.0,"5-4-萬勝君子":50.0,"5-5-威武星耀":7.5,"5-6-嫡愛心動":6.9,"5-7-賽馬狂熱":8.5,"5-8-日出東方":15.0,"5-9-精益飛駒":39.0,"5-10-盛世英雄":63.0,"5-11-經典多寶":35.0,"5-12-金創福威":10.0,"5-13-幸運大夫":29.0,"5-14-佳佳友":4.8,"6-1-勁無限":21.0,"6-2-絲王之王":4.1,"6-3-量子力奇":7.0,"6-4-隨緣得勝":14.0,"6-5-不同世界":13.0,"6-6-潮州高球":8.3,"6-7-友贏威馳":24.0,"6-8-福盈":46.0,"6-9-開心滿滿":48.0,"6-10-天罡北斗":39.0,"6-11-爆出美麗":22.0,"6-12-金鑽精靈":14.0,"6-13-你知我寶":3.6,"6-14-鬥志":59.0,"7-1-愛馬心":14.0,"7-2-超拍檔":15.0,"7-3-熱氣球":3.9,"7-4-天然數字":16.0,"7-5-太子":7.4,"7-6-同心同夢":24.0,"7-7-貴族精英":17.0,"7-8-赤雲武士":16.0,"7-9-彩虹七色":50.0,"7-10-開心瑰寶":44.0,"7-11-潮流勇駒":10.0,"7-12-好運年":4.4,"7-13-開心孖寶":34.0,"7-14-傳承精神":12.0,"8-1-翠紅":4.8,"8-2-手機錶霸":10.0,"8-3-首飾天空":3.5,"8-4-好友心得":11.0,"8-5-美麗星晨":8.1,"8-6-玩笑":12.0,"8-7-實力股":3.9,"8-8-友瑩亮":13.0,"9-1-伯樂之星":3.5,"9-2-超和平":6.3,"9-3-綫路滿貫":7.8,"9-4-智搏":30.0,"9-5-手機錶勁":10.0,"9-6-綫路新星":11.0,"9-7-會長之寶":33.0,"9-8-多利勝駒":65.0,"9-9-幸運星球":18.0,"9-10-官金騏":24.0,"9-11-綫路遠征":13.0,"9-12-皇家雅士":9.9,"9-13-威力心得":45.0,"9-14-嘉應領將":10.0,"10-1-綠至尊":3.7,"10-2-泰力":5.6,"10-3-日光明照":37.0,"10-4-至尊高速":20.0,"10-5-膨才":27.0,"10-6-共享富裕":13.0,"10-7-步風影":8.8,"10-8-浪漫鬥士":34.0,"10-9-自然動力":14.0,"10-10-建測羣英":22.0,"10-11-炎龍":40.0,"10-12-健康波":4.7,"10-13-錶之勁勝":21.0,"10-14-手到快來":24.0,"11-1-綠野飛馳":5.2,"11-2-君子愛才":13.0,"11-3-包裝明將":7.1,"11-4-超勁赤兔":15.0,"11-5-做好自己":19.0,"11-6-大眾福星":8.0,"11-7-運來煌星":49.0,"11-8-仁仁有餘":11.0,"11-9-金滙千帥":19.0,"11-10-美麗力量":29.0,"11-11-動力王":36.0,"11-12-包裝醒目":16.0,"11-13-長勝猛將":47.0,"11-14-閃電奇駿":3.8};
+var GEAR_NAMES={"BO":"單邊羊毛","XB":"交叉鼻箍","SR":"鼻箍","SB":"羊毛額箍","CP":"羊毛面箍","PC":"半掩防沙","TT":"綁脷帶","CC":"喉托","B":"眼罩","V":"單邊眼罩","P":"防沙眼罩","H":"頭罩","E":"耳塞"};
+function translateGear(raw){
+  var g=String(raw||"").trim();
+  if(!g||g==="-"||g==="—")return null;
+  var parts=g.split("/").map(function(tok){
+    tok=tok.trim();if(!tok)return null;
+    var m=tok.match(/^([A-Z]+)(1|2|-)?$/);
+    if(!m)return tok;
+    var nm=GEAR_NAMES[m[1]]||m[1],suf=m[2];
+    if(suf==="1")return "初戴"+nm;
+    if(suf==="2")return "重戴"+nm;
+    if(suf==="-")return "除"+nm;
+    return nm;
+  }).filter(Boolean);
+  if(!parts.length)return null;
+  return {code:g,zh:parts.join("・"),full:g+"（"+parts.join("・")+"）",changed:/[12-]/.test(g)};
+}
+function raceObjByNo(raceNo){
+  if(typeof MODEL!=="undefined"&&MODEL[raceNo]&&MODEL[raceNo].race)return MODEL[raceNo].race;
+  return RACES.filter(function(x){return x.raceNo===raceNo;})[0]||null;
+}
+function drawEntryList(raw){
+  if(!raw)return [];
+  if(Array.isArray(raw))return raw;
+  var bd=raw.by_draw||raw;
+  return Object.keys(bd).filter(function(k){return /^\d+$/.test(k)&&bd[k]&&typeof bd[k]==="object";})
+    .map(function(k){var o=bd[k];return {draw:+k,runs:+(o.runs||0),wins:+(o.wins||0),win_pct:o.win_pct!=null?+o.win_pct:0,place_pct:o.place_pct!=null?+o.place_pct:null};})
+    .sort(function(a,b){return a.draw-b.draw;});
+}
+function runnerDrawStat(race,r){
+  if(!race||!race.drawKey||r.draw==null||typeof DRAW_STATS==="undefined"||!DRAW_STATS)return null;
+  var arr=drawEntryList(DRAW_STATS[race.drawKey]);
+  var hit=arr.filter(function(d){return +d.draw===+r.draw;})[0];
+  if(!hit||!hit.runs||hit.runs<10)return null;
+  var hasPp=hit.place_pct!=null;
+  var ppVal=hasPp?hit.place_pct:0;
+  return {
+    draw:+hit.draw,runs:+hit.runs,wins:+(hit.wins||0),
+    win_pct:+hit.win_pct,place_pct:hasPp?ppVal:null,
+    hot:(+hit.runs>=18&&(+hit.win_pct>=13.0||(hasPp&&ppVal>=35.0))),
+    cold:(+hit.runs>=20&&+hit.win_pct<=4.0&&hasPp&&ppVal<=16.5),
+    summary:"同程 "+hit.runs+" 戰 "+hit.wins+" 冠（勝率 "+Number(hit.win_pct).toFixed(0)+"%"+(hasPp?"・上名 "+Number(ppVal).toFixed(0)+"%":"")+"）"
+  };
+}
+function drawInsightHtml(race){
+  if(!race||!race.drawKey||typeof DRAW_STATS==="undefined"||!DRAW_STATS)return "";
+  var raw=DRAW_STATS[race.drawKey];
+  if(!raw)return "";
+  var arr=drawEntryList(raw).filter(function(d){return d&&d.runs>=8&&d.draw>=1&&d.draw<=14;});
+  var inP=(!Array.isArray(raw)&&raw.inside_place_pct!=null)?+raw.inside_place_pct:null;
+  var outP=(!Array.isArray(raw)&&raw.outside_place_pct!=null)?+raw.outside_place_pct:null;
+  var outFrom=(!Array.isArray(raw)&&raw.outside_from!=null)?+raw.outside_from:10;
+  var nRaces=(!Array.isArray(raw)&&raw.races!=null)?+raw.races:null;
+  function zoneRate(lo,hi){
+    var sub=arr.filter(function(d){return d.draw>=lo&&d.draw<=hi&&d.place_pct!=null;});
+    var runs=sub.reduce(function(s,d){return s+d.runs;},0);
+    if(runs<20)return null;
+    return sub.reduce(function(s,d){return s+(d.place_pct*d.runs);},0)/runs;
+  }
+  if(inP==null)inP=zoneRate(1,4);
+  var midP=zoneRate(5,outFrom-1);
+  if(outP==null)outP=zoneRate(outFrom,14);
+  var topDraws=arr.filter(function(d){return d.runs>=18&&d.win_pct>0;}).slice()
+    .sort(function(a,b){return (b.win_pct-a.win_pct)||((b.place_pct||0)-(a.place_pct||0));}).slice(0,2);
+  var parts=[];
+  if(inP!=null&&outP!=null){
+    var diff=inP-outP;
+    var biasTxt=diff>=6?"內檔明顯佔優":diff<=-6?"外檔反而佔優":"內外檔差距溫和";
+    parts.push(biasTxt+"：1–4 檔上名率 <b>"+inP.toFixed(0)+"%</b>"+(midP!=null?"・5–"+(outFrom-1)+" 檔 <b>"+midP.toFixed(0)+"%</b>":"")+"・"+outFrom+" 檔或以外 <b>"+outP.toFixed(0)+"%</b>");
+  }
+  if(topDraws.length){
+    parts.push("高勝率檔位："+topDraws.map(function(d){return "<b>"+d.draw+" 檔</b>（勝率 "+Number(d.win_pct).toFixed(0)+"%）";}).join("、"));
+  }
+  if(!parts.length)return "";
+  var tagLbl="同程檔位"+(nRaces?" ("+nRaces+"場)":"數據");
+  return '<div class="draw-strip" role="note"><span class="ds-tag">'+tagLbl+'</span><span>'+parts.join(" · ")+'</span></div>';
+}
+function effectiveClaim(raceNo,r){
+  if(r&&r.claim!=null&&r.claim!==0)return -Math.abs(+r.claim);
+  var f=factorFor(raceNo,r.no);
+  if(f&&f[9]!=null&&f[9]!==0)return -Math.abs(+f[9]);
+  return 0;
+}
+function weightLabel(raceNo,r){
+  if(!r||r.weight==null)return null;
+  var cl=effectiveClaim(raceNo,r);
+  if(cl<0)return "實負 "+(r.weight+cl)+" 磅 (減"+Math.abs(cl)+")";
+  return r.weight+" 磅";
+}
+function isTrumpFor(raceNo,r){
+  if(r&&r.trumpCard)return true;
+  var f=factorFor(raceNo,r.no);
+  return !!(f&&f[8]==="王牌");
+}
+function effectivePlaceOdds(raceNo,r){
+  if(!r)return null;
+  var res=typeof getRaceResult==="function"?getRaceResult(raceNo):null;
+  var ov=(typeof LIVE_OVERRIDES!=="undefined"&&LIVE_OVERRIDES[raceNo])||null;
+  var hasOv=ov&&Object.keys(ov).length>0;
+  if(!res&&!hasOv&&typeof LIVE_SYNC!=="undefined"&&LIVE_SYNC.races){
+    var lv=LIVE_SYNC.races[String(raceNo)];
+    var pv=lv&&lv.place_odds&&lv.place_odds[String(r.no)];
+    if(pv!=null&&+pv>=1.0)return +pv;
+  }
+  return (r.placeOdds!=null&&+r.placeOdds>=1.0)?+r.placeOdds:null;
+}
+function placeSupportFor(raceNo,r,nRunners){
+  if(!r||r.odds==null||r.odds<4.5||(nRunners||0)<4)return null;
+  var pla=effectivePlaceOdds(raceNo,r);
+  if(pla==null||pla<1.05)return null;
+  var k=(nRunners>=7)?3:2;
+  var pWinEst=0.825/r.odds,pPlaEst=0.825/pla;
+  var expectedPla=Math.min(0.72,pWinEst*(k*0.92)+0.085);
+  if(pPlaEst>=expectedPla&&(r.odds/pla)>=(k===3?3.4:2.5)){
+    return {pla:pla,win:r.odds};
+  }
+  return null;
+}
+function formAndGearStripHtml(raceNo,r){
+  var f=factorFor(raceNo,r.no);
+  var rawForm=(r.last6&&r.last6!=="-")?r.last6:((f&&f[1]&&f[1]!=="-")?f[1]:"");
+  var gInfo=translateGear(r.gear||(f&&f[0]));
+  var hw=r.horseWeight;
+  if(!rawForm&&!gInfo&&!hw)return "";
+  var beadsHtml="";
+  if(rawForm){
+    var toks=String(rawForm).split("/").filter(Boolean).slice(0,6);
+    if(toks.length){
+      beadsHtml='<span class="form-beads" aria-label="近仗名次 '+esc(rawForm)+'"><span class="fb-lbl">近績</span>'
+        +toks.map(function(tk){
+          var n=parseInt(tk,10);
+          var cls=(n===1)?" w1":(n>=2&&n<=3)?" p3":"";
+          return '<span class="f-bead mono'+cls+'">'+esc(tk)+'</span>';
+        }).join("")+'</span>';
+    }
+  }else{
+    beadsHtml='<span class="form-beads"><span class="fb-lbl">初出／未有近績</span></span>';
+  }
+  var rightParts=[];
+  if(gInfo){
+    rightParts.push('<span class="gear-pill'+(gInfo.changed?' chg':'')+'" title="'+esc(gInfo.full)+'">'+esc(gInfo.code+' '+gInfo.zh)+'</span>');
+  }
+  if(hw!=null&&hw>500){
+    rightParts.push('<span class="hw-txt mono">體重 '+hw+' 磅</span>');
+  }
+  return '<div class="form-strip">'+beadsHtml
+    +(rightParts.length?'<span class="form-meta-right">'+rightParts.join("")+'</span>':'')
+    +'</div>';
+}
+function probGaugeHtml(r,maxP){
+  var w=Math.max(4,Math.min(100,(r.pModel/Math.max(maxP,0.01))*100));
+  var tick="";
+  if(r.pMarket!=null&&r.pMarket>0){
+    var mw=Math.max(2,Math.min(99,(r.pMarket/Math.max(maxP,0.01))*100));
+    tick='<span class="mkt-tick" style="left:'+mw.toFixed(1)+'%" title="市場賠率推算勝率 '+pct(r.pMarket)+'"></span>';
+  }
+  return '<div class="prob-gauge" aria-hidden="true"><i style="width:'+w.toFixed(1)+'%"></i>'+tick+'</div>';
+}
+function poolTotalLabel(race){
+  if(!race)return null;
+  var tot=(+(race.winPoolHkd||0))+(+(race.placePoolHkd||0));
+  if(!(tot>=100000))return null;
+  return "獨贏+位置 $"+Math.round(tot/10000).toLocaleString()+" 萬";
+}
+function isGroupClass(cls){
+  return /[一二三]級賽|四歲|表列賽|公開賽|錦標|銀瓶/.test(String(cls||""));
+}
 function lateMoney(raceNo,r){
-  var base=ODDS_BASELINE[raceNo+"-"+r.no+"-"+r.horseZh];
-  if(base==null||r.odds==null||base<=0)return null;
+  if(!r||r.odds==null)return null;
+  var base=ODDS_BASELINE[raceNo+"-"+r.no+"-"+(r.horseZh||"")];
+  if(base==null)base=ODDS_BASELINE[raceNo+"-"+r.no];
+  if(base==null||base<=0)return null;
   var drop=(base-r.odds)/base;
   return drop>=0.2?{base:base,drop:drop}:null;
 }
@@ -799,32 +1017,34 @@ function lateMoneyText(raceNo,r){
   return lm?"開跑前好多人買：賠率由 "+lm.base.toFixed(1)+" 跌到 "+r.odds.toFixed(1)
     +"（跌 "+Math.round(lm.drop*100)+"%）":null;
 }
-/* 今場變化資料：體重比上仗（磅）／上仗騎師／配備變化講法。
-   只填有真數據嘅馬，冇數據就唔填、唔顯示，唔估。 */
+/* 今場變化資料：體重比上仗（磅）／上仗騎師／配備變化講法。 */
 var HORSE_EXTRA={};
-function extraFor(raceNo,r){return HORSE_EXTRA[raceNo+"-"+r.no+"-"+r.horseZh]||null;}
+function extraFor(raceNo,r){
+  return HORSE_EXTRA[raceNo+"-"+r.no+"-"+(r.horseZh||"")]||HORSE_EXTRA[raceNo+"-"+r.no]||null;
+}
 function bodyWeightText(raceNo,r){
   var e=extraFor(raceNo,r);
-  if(!e||e.bodyWeightChangeLb==null)return null;
-  var v=e.bodyWeightChangeLb;
+  var v=e?(e.bodyWeightChangeLb!=null?e.bodyWeightChangeLb:e.bw):null;
+  if(v==null)return null;
   return v===0?"體重同上仗一樣":v<0?"體重比上仗輕 "+Math.abs(v)+" 磅":"體重比上仗重 "+v+" 磅";
 }
 function jockeyChangeText(raceNo,r){
   var e=extraFor(raceNo,r);
-  if(!e||!e.lastJockey||e.lastJockey===r.jockey)return null;
-  return "換咗騎師：上仗 "+e.lastJockey+"，今仗 "+r.jockey;
+  var pj=e&&(e.lastJockey||e.prevJockey);
+  if(!pj||pj===r.jockey)return null;
+  return "換咗騎師：上仗 "+pj+"，今仗 "+r.jockey;
 }
 function gearChangeText(raceNo,r){
   var e=extraFor(raceNo,r);
-  if(e&&e.gearChangeText)return "配備有變化："+e.gearChangeText;
-  var f=factorFor(raceNo,r.no),gear=f&&f[0];
-  if(gear&&gear!=="-"&&(gear.indexOf("1")>=0||gear.indexOf("-")>=0))
-    return "配備有變化（"+gear+"）";
+  if(e&&(e.gearChangeText||e.gear))return "配備有變化："+(e.gearChangeText||e.gear);
+  var f=factorFor(raceNo,r.no);
+  var gInfo=translateGear((r&&r.gear)||(f&&f[0]));
+  if(gInfo&&gInfo.changed)return "配備有變化："+gInfo.full;
   return null;
 }
 /* 場地狀況：有真數據先填，冇就唔顯示。 */
-var GOING_BY_RACE={};
-function goingText(race){return race.going||GOING_BY_RACE[race.raceNo]||null;}
+var GOING_BY_RACE={"1":"好地","2":"好地","3":"好地","4":"好地","5":"好地","6":"好地","7":"好地","8":"好地","9":"好地","10":"好地","11":"好地"};
+function goingText(race){return race.going||GOING_BY_RACE[race.raceNo]||GOING_BY_RACE[String(race.raceNo)]||null;}
 var ODDS_TIME_ORDER=[];
 function oddsPointKey(pt){return pt.t+(pt.late?"#late":"");}
 function oddsTimeLabel(key){return String(key).split("#")[0];}
@@ -843,14 +1063,13 @@ function oddsChangeText(first,last){
 function sparklineHtml(raceNo,r){
   var hist=ODDS_HISTORY[raceNo+"-"+r.no];
   if(!hist||hist.length<2)return "";
-  /* 重點區異動同下方賠率異動區一致：只用最後兩個快照。 */
-  var pair=hist.slice(-2),first=pair[0],last=pair[1];
+  var pair=hist.slice(-6),first=pair[0],last=pair[pair.length-1];
   var W=110,H=34,pad=6;
   var vals=pair.map(function(h){return h.odds;});
   var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
   if(hi-lo<0.4){hi+=0.2;lo-=0.2;}
   var pts=pair.map(function(h,i){
-    var x=pad+(W-2*pad)*i;
+    var x=pad+(W-2*pad)*(pair.length===1?0.5:i/(pair.length-1));
     var y=pad+(H-2*pad)*((h.odds-lo)/(hi-lo));
     return x.toFixed(1)+","+y.toFixed(1);
   }).join(" ");
@@ -872,7 +1091,8 @@ function renderOddsMoves(raceNo){
   var race=RACES.filter(function(r){return r.raceNo===raceNo;})[0];
   var sub=document.getElementById("oddsMoveSub"),body=document.getElementById("oddsMoveBody");
   if(!race||!body)return;
-  if(sub)sub.textContent="第 "+race.raceNo+" 場 · "+race.name;
+  var rTitle=raceTitleText(race);
+  if(sub)sub.textContent=rTitle;
   var tracked=race.runners.filter(function(r){
     var h=ODDS_HISTORY[race.raceNo+"-"+r.no];return h&&h.length>=2;
   }).sort(function(a,b){return a.odds-b.odds;});
@@ -930,26 +1150,27 @@ function renderOddsMoves(raceNo){
     +'<h3>第 '+race.raceNo+' 場賠率異動</h3>'
     +'<p class="hint" style="color:var(--dim);font-size:14px;line-height:1.7;margin:6px 0 0">'
     +(moveSummary
-      ?'第 '+race.raceNo+' 場 · '+esc(race.name)+'。'+moveSummary
-      :'第 '+race.raceNo+' 場 · '+esc(race.name)+'，大熱 '+fav.no+' 號 '+esc(fav.horseZh)
+      ?esc(rTitle)+'。'+moveSummary
+      :esc(rTitle)+'，大熱 '+fav.no+' 號 '+esc(fav.horseZh)
         +' 賠率 '+fav.odds.toFixed(1)+'。')
     +'以下係全場賠率異動，最新比較 '+latestMoveText(race)+'。賠率跌即係熱咗，升即係冷咗。</p>'
     +'<div class="timeline">'+rowsHtml+'</div></section>';
 }
 
-/* 步速徽章（2026-12-29 跑馬地）：只顯示，唔入概率公式。
-   按場次＋馬號＋馬名對應，排位有變就唔會貼錯馬。 */
+/* 步速徽章：只顯示，唔入概率公式。兼容「場-號-馬名」及「場-號」索引。 */
 var PACE_SIM_BADGES={};
-function paceSimBadge(raceNo,r){return PACE_SIM_BADGES[raceNo+"-"+r.no+"-"+r.horseZh]||null;}
-function paceSimClass(label){return label==="可能獨領"?"pace-sim pace-sim-solo":"pace-sim pace-sim-contest";}
-/* 步速預測一句（2026-12-29 跑馬地）：逐場一句白話，只顯示，唔入概率公式。
-   唔用步速徽章數目推分類，每匹步速徽章本身照舊。 */
+function paceSimBadge(raceNo,r){
+  var raw=PACE_SIM_BADGES[raceNo+"-"+r.no+"-"+(r.horseZh||"")]||PACE_SIM_BADGES[raceNo+"-"+r.no]||null;
+  if(!raw)return null;
+  return typeof raw==="object"?(raw.t||null):raw;
+}
+function paceSimClass(label){return String(label).indexOf("獨領")>=0?"pace-sim pace-sim-solo":"pace-sim pace-sim-contest";}
 var PACE_FORECAST_BY_RACE={};
 function paceForecast(race){
-  return PACE_FORECAST_BY_RACE[race.raceNo]||"呢場步速正常，唔使太擔心形勢。";
+  return PACE_FORECAST_BY_RACE[race.raceNo]||PACE_FORECAST_BY_RACE[String(race.raceNo)]||"呢場步速正常，唔使太擔心形勢。";
 }
 function paceForecastHtml(race){
-  var txt=PACE_FORECAST_BY_RACE[race.raceNo];
+  var txt=PACE_FORECAST_BY_RACE[race.raceNo]||PACE_FORECAST_BY_RACE[String(race.raceNo)];
   if(!txt)return "";
   return '<p class="pace-forecast"><span class="pf-label">步速預測</span>'+esc(txt)+'</p>';
 }
@@ -971,13 +1192,19 @@ function oddsMovePillHtml(raceNo,r){
 
 function badgesFor(raceNo,r,rows){
   var cand=[];
+  var race=raceObjByNo(raceNo);
   function add(pri,t,c){cand.push({pri:pri,t:t,c:c});}
   if(lateMoney(raceNo,r))add(99,"開跑前好多人買","late-money");
   var simBadge=paceSimBadge(raceNo,r);
   if(simBadge)add(98,simBadge,paceSimClass(simBadge));
-  if(jockeyChangeText(raceNo,r))add(97,"換咗騎師","warn");
+  var ps=placeSupportFor(raceNo,r,rows?rows.length:0);
+  if(ps)add(98,"位置飛托底 "+ps.pla.toFixed(1)+"倍","good");
+  if(isTrumpFor(raceNo,r))add(97,"★ 王牌出擊","gold");
+  if(jockeyChangeText(raceNo,r))add(95,"換咗騎師","warn");
+  var f=factorFor(raceNo,r.no);
+  var gInfo=translateGear(r.gear||(f&&f[0]));
   var gearText=gearChangeText(raceNo,r);
-  if(gearText)add(93,gearText,"warn");
+  if(gearText||(gInfo&&gInfo.changed))add(93,gInfo&&gInfo.changed?gInfo.zh:gearText,"warn");
   var bwText=bodyWeightText(raceNo,r);
   if(bwText)add(65,bwText,"neutral");
   var jClaim=peopleClaim(JOCKEY_STATS,r.jockey,"騎師");
@@ -986,10 +1213,13 @@ function badgesFor(raceNo,r,rows){
   if(tClaim)add(94,tClaim.short,tClaim.dir>0?"good":"bad");
   var edge=handicapEdge(raceNo,r,rows),edgeText=handicapBadgeText(edge);
   if(edgeText)add(90,edgeText,edge>0?"good":"bad");
+  var ds=runnerDrawStat(race,r);
+  if(ds&&ds.hot)add(82,"黃金 "+r.draw+" 檔（同程勝率 "+ds.win_pct.toFixed(0)+"%）","good");
+  else if(ds&&ds.cold)add(64,r.draw+" 檔同程偏弱（上名 "+ds.place_pct.toFixed(0)+"%）","warn");
+  else if(r.draw!=null&&r.draw<=2)add(60,"排內檔 "+r.draw+" 檔","good");
+  else if(r.draw!=null&&r.draw>=10)add(60,"排外檔 "+r.draw+" 檔","warn");
   if(r.odds!=null&&r.odds<=5)add(70,"熱門 "+r.odds.toFixed(1),"warn");
   else if(r.odds!=null&&r.odds>=20)add(70,"冷門 "+r.odds.toFixed(1),"bad");
-  if(r.draw!=null&&r.draw<=2)add(60,"排內檔 "+r.draw+" 檔","good");
-  else if(r.draw!=null&&r.draw>=10)add(60,"排外檔 "+r.draw+" 檔","warn");
   if(!cand.length)add(0,"各項接近平均","neutral");
   cand.sort(function(a,b){return b.pri-a.pri;});
   return cand.slice(0,5);
@@ -1003,8 +1233,6 @@ function badgesHtml(raceNo,r,rows,extraClass){
 var PACE_RACES={};
 var PACE_HORSES={};
 function paceFor(raceNo,no){return PACE_HORSES[raceNo+"-"+no]||null;}
-/* 步速壓力：計途程同領放馬冷熱——長途打折，冷門領放打折，
-   長途冷門領放唔當互燒，唔會單靠數量判快步速 */
 function pacePressure(raceNo){
   var race=RACES.filter(function(x){return x.raceNo===raceNo;})[0];
   if(!race)return 0;
@@ -1051,7 +1279,6 @@ function paceFit(raceNo,r){
     if(st==="跟前")return p.gain>=1?{t:"形勢受惠",c:"good"}:{t:"形勢中性",c:"neutral"};
     return p.gain>=0.5?{t:"形勢受惠",c:"good"}:{t:"形勢中性",c:"neutral"};
   }
-  
   if(st==="跟前")return {t:"形勢受惠",c:"good"};
   if((st==="後上"||st==="留後")&&p.gain>=1)return {t:"形勢受惠",c:"good"};
   return {t:"形勢中性",c:"neutral"};
@@ -1064,22 +1291,20 @@ function paceBadgesHtml(raceNo,r){
     +'<span class="tagchip '+fit.c+'">'+fit.t+'</span></div>';
 }
 function paceDetailHtml(raceNo,r){
-  var p=paceFor(raceNo,r.no),pr=PACE_RACES[raceNo];
+  var p=paceFor(raceNo,r.no);
   if(!p)return "";
   var fit=paceFit(raceNo,r);
   return '<h4>步速</h4><p>跑法<strong>'+p.style+'</strong>（近 '+p.n+' 仗，平均早段位置比例 '+p.early.toFixed(2)+'，追勢 '+(p.gain>0?"+":"")+p.gain.toFixed(1)+'），今場<strong>'+paceLabel(raceNo)+'</strong>，呢匹<strong>'+fit.t+'</strong>。</p>';
 }
-var FACTORS = {"1-1":[null,null,null,null,null,null,null,null,null,-7,null],"1-7":[null,null,null,null,null,null,null,null,null,-2,null],"1-12":[null,null,null,null,null,null,null,null,null,-2,null],"2-1":[null,null,null,null,null,null,null,null,null,-2,null],"2-2":[null,null,null,null,null,null,null,null,null,-2,null],"2-12":[null,null,null,null,null,null,null,null,null,-7,null],"3-2":[null,null,null,null,null,null,null,null,null,-7,null],"3-3":[null,null,null,null,null,null,null,null,null,-2,null],"4-6":[null,null,null,null,null,null,null,null,null,-3,null],"4-9":[null,null,null,null,null,null,null,null,null,-2,null],"4-11":[null,null,null,null,null,null,null,null,null,-7,null],"5-1":[null,null,null,null,null,null,null,null,null,-2,null],"5-2":[null,null,null,null,null,null,null,null,null,-7,null],"5-3":[null,null,null,null,null,null,null,null,null,-2,null],"5-7":[null,null,null,null,null,null,null,null,null,-3,null],"6-4":[null,null,null,null,null,null,null,null,null,-2,null],"6-7":[null,null,null,null,null,null,null,null,null,-7,null],"6-8":[null,null,null,null,null,null,null,null,null,-2,null],"6-10":[null,null,null,null,null,null,null,null,null,-2,null],"7-1":[null,null,null,null,null,null,null,null,null,-2,null],"7-10":[null,null,null,null,null,null,null,null,null,-2,null],"9-3":[null,null,null,null,null,null,null,null,null,-2,null],"9-7":[null,null,null,null,null,null,null,null,null,-7,null],"9-9":[null,null,null,null,null,null,null,null,null,-2,null],"10-7":[null,null,null,null,null,null,null,null,null,-7,null],"10-11":[null,null,null,null,null,null,null,null,null,-2,null],"11-5":[null,null,null,null,null,null,null,null,null,-2,null],"11-7":[null,null,null,null,null,null,null,null,null,-2,null],"11-8":[null,null,null,null,null,null,null,null,null,-3,null],"11-13":[null,null,null,null,null,null,null,null,null,-7,null],"11-14":[null,null,null,null,null,null,null,null,null,-2,null]};
+var FACTORS = {"1-1":["E","2/3/1/8/5/10",null,null,null,null,null,null,null,-7,null],"1-2":["CP","10/1/11/8/7/5",null,null,null,null,null,null,"優先出賽權",null,null],"1-3":["B","12/5/6/13/10/10",null,null,null,null,null,null,"優先出賽權",null,null],"1-4":["B-/PC1","14/12/10/11/12/6",null,null,null,null,null,null,"優先出賽權",null,null],"1-5":["SR-/B2/TT","12/11/8/8/13/9",null,null,null,null,null,null,"王牌",null,null],"1-6":["H/CP1/TT","4/8/9/5/1/6",null,null,null,null,null,null,null,null,null],"1-7":["B-/TT","12/13/12/11/12/13",null,null,null,null,null,null,"王牌",-2,null],"1-8":["TT","3/9/4/6/11/5",null,null,null,null,null,null,"王牌",null,null],"1-9":[null,"9/11/11/8/14/11",null,null,null,null,null,null,"優先出賽權",null,null],"1-10":["B/H/TT","10/2/7/3/3/12",null,null,null,null,null,null,null,null,null],"1-11":["TT","6/2/11/2/7/10",null,null,null,null,null,null,"王牌",null,null],"1-12":["TT2","10/14/7/8/7/5",null,null,null,null,null,null,"優先出賽權",-2,null],"1-13":["TT","5/13/9/8/11/6",null,null,null,null,null,null,"王牌",null,null],"1-14":["TT","7/10/5/9/5/6",null,null,null,null,null,null,"王牌",null,null],"2-1":["TT","2/1",null,null,null,null,null,null,"王牌",-2,null],"2-2":["B-/XB-","10/12/9/14/10/8",null,null,null,null,null,null,"優先出賽權",-2,null],"2-3":["TT1",null,null,null,null,null,null,null,"優先出賽權",null,null],"2-4":[null,"11",null,null,null,null,null,null,"優先出賽權",null,null],"2-5":["CP1",null,null,null,null,null,null,null,"王牌",null,null],"2-6":[null,"4/2/3",null,null,null,null,null,null,"優先出賽權",null,null],"2-7":["TT1",null,null,null,null,null,null,null,"優先出賽權",null,null],"2-8":["TT1",null,null,null,null,null,null,null,"優先出賽權",null,null],"2-9":[null,null,null,null,null,null,null,null,"優先出賽權",null,null],"2-10":["B","9/7/7/8/5/3",null,null,null,null,null,null,"優先出賽權",null,null],"2-11":["CP/TT","13/13/10/10/11/4",null,null,null,null,null,null,"優先出賽權",null,null],"2-12":[null,"10/6/6/11/2/9",null,null,null,null,null,null,"王牌",-7,null],"2-13":["B-/CP2","5/8/7",null,null,null,null,null,null,"優先出賽權",null,null],"2-14":["V/TT","8/6/4/3/10/12",null,null,null,null,null,null,"優先出賽權",null,null],"3-1":["XB/TT","1/1/1/1/2/5",null,null,null,null,null,null,null,null,null],"3-2":["H-/TT","12/7/7/5/7/4",null,null,null,null,null,null,null,-7,null],"3-3":["CP","9/1/6/1/1/2",null,null,null,null,null,null,null,-2,null],"3-4":["B/XB/TT","8/2/9/4/9/6",null,null,null,null,null,null,null,null,null],"3-5":["TT","11/1/1/1/4/1",null,null,null,null,null,null,null,null,null],"3-6":[null,"2/10/8/11/12/2",null,null,null,null,null,null,null,null,null],"3-7":["CP/XB/TT","4/3/5/6/8/3",null,null,null,null,null,null,null,null,null],"4-1":["B","10/5/9/11/9/10",null,null,null,null,null,null,"優先出賽權",null,null],"4-2":["TT","10/11/8/1/2/5",null,null,null,null,null,null,null,null,null],"4-3":[null,"10/1/5/2/7/13",null,null,null,null,null,null,null,null,null],"4-4":["TT","5/6/4/6/6/8",null,null,null,null,null,null,null,null,null],"4-5":["V-/B2","9/13/9/10/6/12",null,null,null,null,null,null,"王牌",null,null],"4-6":["B1/TT1","14/10",null,null,null,null,null,null,"優先出賽權",-3,null],"4-7":["B/TT","5/11/2/2/5/2",null,null,null,null,null,null,null,null,null],"4-8":["B","10/14/14",null,null,null,null,null,null,null,null,null],"4-9":["CP/TT","9/2/8/4/4/5",null,null,null,null,null,null,"優先出賽權",-2,null],"4-10":["V/TT","10/2/1/1/2/7",null,null,null,null,null,null,"優先出賽權",null,null],"4-11":["CP","3/4/6/7/8/6",null,null,null,null,null,null,null,-7,null],"4-12":[null,"2/12/9/11/12/9",null,null,null,null,null,null,null,null,null],"4-13":["B-","6/4/7/10/6/2",null,null,null,null,null,null,"優先出賽權",null,null],"4-14":["XB","11/9/10/3/5/9",null,null,null,null,null,null,"優先出賽權",null,null],"5-1":["CP/TT","9/5/5/11",null,null,null,null,null,null,"優先出賽權",-2,null],"5-2":["XB1/TT-","4/4/1/4/3",null,null,null,null,null,null,"優先出賽權",-7,null],"5-3":["CP-/B1/TT","11/8/10/1/14/5",null,null,null,null,null,null,"優先出賽權",-2,null],"5-4":["TT","10",null,null,null,null,null,null,"優先出賽權",null,null],"5-5":[null,null,null,null,null,null,null,null,"王牌",null,null],"5-6":["B1",null,null,null,null,null,null,null,"優先出賽權",null,null],"5-7":["TT1",null,null,null,null,null,null,null,"優先出賽權",-3,null],"5-8":["E/TT","9/9/12/7/11/9",null,null,null,null,null,null,"優先出賽權",null,null],"5-9":["B-/H1/TT-","12/10/10",null,null,null,null,null,null,"優先出賽權",null,null],"5-10":["B1/TT1","12/9/5",null,null,null,null,null,null,"王牌",null,null],"5-11":["TT","1/8/7/4/7/10",null,null,null,null,null,null,null,null,null],"5-12":["B/TT","2/5/12/13/5/7",null,null,null,null,null,null,"優先出賽權",null,null],"5-13":["H-/P-/XB/PC1","10/9/6/11/7/8",null,null,null,null,null,null,"優先出賽權",null,null],"5-14":[null,"2/2/9/11/6/8",null,null,null,null,null,null,"王牌",null,null],"6-1":["B/TT-","11/11/9/7/3/11",null,null,null,null,null,null,"優先出賽權",null,null],"6-2":[null,"4/9/7/4",null,null,null,null,null,null,"王牌",null,null],"6-3":["CP","2/6/6/8/6/9",null,null,null,null,null,null,"王牌",null,null],"6-4":["B-/CP2/TT-","10/6/3/1/5/2",null,null,null,null,null,null,"王牌",-2,null],"6-5":["CP-","-/10/6/6/10/9",null,null,null,null,null,null,"優先出賽權",null,null],"6-6":["TT","4/6/1/11/12",null,null,null,null,null,null,"王牌",null,null],"6-7":["B2/TT","13/14/9/7/9/5",null,null,null,null,null,null,"優先出賽權",-7,null],"6-8":["B1",null,null,null,null,null,null,null,"優先出賽權",-2,null],"6-9":[null,"14/14",null,null,null,null,null,null,"優先出賽權",null,null],"6-10":["TT","10/11/13",null,null,null,null,null,null,"優先出賽權",-2,null],"6-11":["B/TT","12/14/11/12/7/8",null,null,null,null,null,null,"優先出賽權",null,null],"6-12":[null,"8/7/4/6/1/1",null,null,null,null,null,null,"優先出賽權",null,null],"6-13":["TT","3/2/3/6/8/3",null,null,null,null,null,null,"王牌",null,null],"6-14":["B1","11/11/8/11",null,null,null,null,null,null,"王牌",null,null],"7-1":[null,"4/12/1/3/9/10",null,null,null,null,null,null,"優先出賽權",-2,null],"7-2":["V","13/2/3/13/12/12",null,null,null,null,null,null,"優先出賽權",null,null],"7-3":["XB","3/1/2/5/4/10",null,null,null,null,null,null,"優先出賽權",null,null],"7-4":["B","6/9/10/5/6/13",null,null,null,null,null,null,"優先出賽權",null,null],"7-5":["B","2/9/5/7/12/4",null,null,null,null,null,null,"王牌",null,null],"7-6":["B","13/5/3/10/11/6",null,null,null,null,null,null,"優先出賽權",null,null],"7-7":[null,"7",null,null,null,null,null,null,"優先出賽權",null,null],"7-8":["H-","7/3",null,null,null,null,null,null,"優先出賽權",null,null],"7-9":["B/TT","10/10/8/-/4/2",null,null,null,null,null,null,"優先出賽權",null,null],"7-10":["CP1/TT","12/11/13/10/11/11",null,null,null,null,null,null,"優先出賽權",-2,null],"7-11":["B/XB","11/2/7/6/2/8",null,null,null,null,null,null,"優先出賽權",null,null],"7-12":[null,"4/2/9/6/2/4",null,null,null,null,null,null,"王牌",null,null],"7-13":["XB/B2","9/10/8/10/3/8",null,null,null,null,null,null,"優先出賽權",null,null],"7-14":["B/XB","6/5/8/11/8",null,null,null,null,null,null,"優先出賽權",null,null],"8-1":["B","3/3/3/5/1/6",null,null,null,null,null,null,null,null,null],"8-2":["XB","7/2/7/10/10/5",null,null,null,null,null,null,null,null,null],"8-3":[null,"11/4/1/4/1/1",null,null,null,null,null,null,null,null,null],"8-4":["H/TT","2/11/8/7/4/7",null,null,null,null,null,null,null,null,null],"8-5":["TT","4/1/5/9/2/9",null,null,null,null,null,null,null,null,null],"8-6":["TT","3/3/1/8/6/10",null,null,null,null,null,null,null,null,null],"8-7":["TT","1/3/2/2/1",null,null,null,null,null,null,null,null,null],"8-8":["CP","5/2/2/1/2/10",null,null,null,null,null,null,null,null,null],"9-1":[null,"2",null,null,null,null,null,null,"王牌",null,null],"9-2":["TT","4/2/1/1/8/1",null,null,null,null,null,null,"王牌",null,null],"9-3":["TT","8/5/9/12/7/10",null,null,null,null,null,null,"王牌",-2,null],"9-4":["SR-",null,null,null,null,null,null,null,"王牌",null,null],"9-5":["B2","5/10/9/7/3/1",null,null,null,null,null,null,"王牌",null,null],"9-6":[null,null,null,null,null,null,null,null,"優先出賽權",null,null],"9-7":["CP","11/5/6/10/3/9",null,null,null,null,null,null,"優先出賽權",-7,null],"9-8":["TT2","11",null,null,null,null,null,null,"優先出賽權",null,null],"9-9":["B/TT","12/12/8/12/7/12",null,null,null,null,null,null,"王牌",-2,null],"9-10":["XB","9/11/1/7/5/4",null,null,null,null,null,null,"王牌",null,null],"9-11":[null,"7",null,null,null,null,null,null,"王牌",null,null],"9-12":["TT-",null,null,null,null,null,null,null,"優先出賽權",null,null],"9-13":["TT","13",null,null,null,null,null,null,"優先出賽權",null,null],"9-14":["BK-/TT",null,null,null,null,null,null,null,"王牌",null,null],"10-1":["B","9",null,null,null,null,null,null,"王牌",null,null],"10-2":["B","1/2/5/7/4/2",null,null,null,null,null,null,null,null,null],"10-3":[null,"11",null,null,null,null,null,null,"優先出賽權",null,null],"10-4":["CP-",null,null,null,null,null,null,null,null,null,null],"10-5":["CP","8/9/1/5/14/8",null,null,null,null,null,null,"優先出賽權",null,null],"10-6":["B-/TT","9/8/8/9/1/8",null,null,null,null,null,null,"優先出賽權",null,null],"10-7":["PC1","12/7/1/1/11/2",null,null,null,null,null,null,null,-7,null],"10-8":["TT","8/9/11/9/2/1",null,null,null,null,null,null,null,null,null],"10-9":["B/TT","7/1/14/7/14/12",null,null,null,null,null,null,"優先出賽權",null,null],"10-10":["B/TT","9/1/9/7/5/12",null,null,null,null,null,null,null,null,null],"10-11":["B/TT","11/14",null,null,null,null,null,null,null,-2,null],"10-12":["TT","3/7/12",null,null,null,null,null,null,null,null,null],"10-13":[null,null,null,null,null,null,null,null,"王牌",null,null],"10-14":["TT","10/6/11",null,null,null,null,null,null,"王牌",null,null],"11-1":["P/TT","5/2/6/2/2/2",null,null,null,null,null,null,null,null,null],"11-2":["B-/TT1","9",null,null,null,null,null,null,null,null,null],"11-3":["B","5/8/1/5/1/2",null,null,null,null,null,null,"優先出賽權",null,null],"11-4":["H/TT","4/10/7/6/7/3",null,null,null,null,null,null,null,null,null],"11-5":["XB/TT","6/1/7/6/4/3",null,null,null,null,null,null,"王牌",-2,null],"11-6":[null,"4/4/13/8/2/7",null,null,null,null,null,null,null,null,null],"11-7":["TT","7",null,null,null,null,null,null,null,-2,null],"11-8":["TT","2/2/12/4/5/1",null,null,null,null,null,null,null,-3,null],"11-9":["V","8/8/2/13/1/7",null,null,null,null,null,null,null,null,null],"11-10":["TT","14/6",null,null,null,null,null,null,null,null,null],"11-11":["TT","12",null,null,null,null,null,null,"優先出賽權",null,null],"11-12":["H-/XB/P1","10/1/2",null,null,null,null,null,null,"王牌",null,null],"11-13":["TT","11/12",null,null,null,null,null,null,null,-7,null],"11-14":["TT","2/1/4/1/3/7",null,null,null,null,null,null,null,-2,null]};
 function factorFor(raceNo,no){return FACTORS[raceNo+"-"+no]||null;}
 function signed(n){return (n>0?"+":"")+n;}
 function factorBadges(raceNo,r,rows,full){
   var f=factorFor(raceNo,r.no),out=[];
   if(!f)return out;
   var gear=f[0],rest=f[2],ratingCh=f[4],weightCh=f[5],distCh=f[6],firstDist=f[7],priority=f[8],appr=f[9],drop=f[10];
-  var gearChanged=gear&&gear!=="-"&&(gear.indexOf("1")>=0||gear.indexOf("-")>=0);
-  if(gearChanged)out.push({t:"配備有變化（"+gear+"）",c:"warn"});
+  var gInfo=translateGear(r.gear||gear);
   if(firstDist===1)out.push({t:"首次此路程",c:"warn"});
-  if(priority==="王牌")out.push({t:"王牌",c:"good"});
   if(appr!=null&&appr!==0)out.push({t:"見習減磅 "+Math.abs(appr)+" 磅",c:"good"});
   if(drop)out.push({t:"上場落飛 "+drop,c:"warn"});
   if(rest!=null&&rest<=7)out.push({t:"密跑 · 休 "+rest+" 日",c:"bad"});
@@ -1090,8 +1315,8 @@ function factorBadges(raceNo,r,rows,full){
   var sameStable=rows.filter(function(x){return x.trainer===r.trainer;}).length;
   if(sameStable>1)out.push({t:"同廐同場 "+sameStable+" 匹",c:"factor"});
   if(full){
-    if(priority==="保護權")out.push({t:"保護權",c:"neutral"});
-    if(!gearChanged&&gear&&gear!=="-")out.push({t:"配備 "+gear,c:"neutral"});
+    if(priority&&priority!=="王牌")out.push({t:priority,c:"neutral"});
+    if(gInfo&&!gInfo.changed)out.push({t:"配備 "+gInfo.code+" "+gInfo.zh,c:"neutral"});
     if(rest!=null&&rest>7&&rest<35)out.push({t:"休 "+rest+" 日",c:"neutral"});
   }
   return out;
@@ -1105,23 +1330,26 @@ function factorBadgesHtml(raceNo,r,rows,extraClass,full){
 }
 function factorDetailHtml(raceNo,r){
   var f=factorFor(raceNo,r.no);
-  if(!f)return "";
-  var gear=f[0],form=f[1],rest=f[2],ratingCh=f[4],weightCh=f[5],distCh=f[6],firstDist=f[7],priority=f[8],appr=f[9],drop=f[10];
-  var gearChanged=gear&&gear!=="-"&&(gear.indexOf("1")>=0||gear.indexOf("-")>=0);
+  var gear=f&&f[0],form=f&&f[1],rest=f&&f[2],ratingCh=f&&f[4],weightCh=f&&f[5],distCh=f&&f[6],firstDist=f&&f[7],priority=f&&f[8],drop=f&&f[10];
+  var gInfo=translateGear((r&&r.gear)||gear);
+  var rawForm=(r&&r.last6&&r.last6!=="-")?r.last6:((form&&form!=="-")?form:null);
   var items=[];
-  if(form&&form!=="-")items.push("近績名次："+form);
-  if(f[3])items.push("上場日期："+f[3]);
-  if(gear&&gear!=="-")items.push("配備："+gear+(gearChanged?"（今場有變化）":""));
+  if(rawForm)items.push("近 6 仗名次："+rawForm);
+  if(f&&f[3])items.push("上場日期："+f[3]);
+  if(gInfo)items.push("配備："+gInfo.full+(gInfo.changed?"（今場有變化）":""));
+  if(r&&r.horseWeight)items.push("排位體重："+r.horseWeight+" 磅");
   if(rest!=null)items.push("休咗 "+rest+" 日"+(rest<=7?"（密跑）":rest>=35?"（休得耐）":""));
   if(ratingCh!=null)items.push("評分變化："+signed(ratingCh)+" 分");
   if(weightCh!=null)items.push("負磅比上仗 "+signed(weightCh)+" 磅");
   if(distCh!=null&&distCh!==0)items.push("路程變化："+signed(distCh)+" 米");
   if(firstDist===1)items.push("首次此路程");
-  if(priority)items.push(priority==="王牌"?"王牌":"優先次序："+priority);
-  if(appr!=null&&appr!==0)items.push("見習減磅："+Math.abs(appr)+" 磅");
+  if(isTrumpFor(raceNo,r))items.push("★ 王牌馬");
+  else if(priority)items.push("優先次序："+priority);
+  var cl=effectiveClaim(raceNo,r);
+  if(cl<0)items.push("見習減磅：減 "+Math.abs(cl)+" 磅（"+weightLabel(raceNo,r)+"）");
   if(drop)items.push("上場落飛："+drop);
   if(!items.length)return "";
-  return '<h4>近況</h4><ul>'+items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul>';
+  return '<h4>近況與配備</h4><ul>'+items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul>';
 }
 
 
@@ -1158,14 +1386,17 @@ function shortReason(r,raceNo,rows){
   else text="各項接近全場平均。";
   return {text:text,used:used};
 }
-/* 排名卡徽章：騎練優先，唔會俾其他徽章擠走；唔重複原因句講咗嘅嘢 */
+/* 排名卡徽章：騎練優先，唔重複原因句講咗嘅嘢 */
 function pickBadgesHtml(raceNo,r,used,rows){
+  var race=raceObjByNo(raceNo);
   var f=factorFor(raceNo,r.no),paceP=paceFor(raceNo,r.no),fit=paceFit(raceNo,r);
   var cand=[];
   function add(key,pri,t,c){if(!used[key])cand.push({pri:pri,t:t,c:c});}
   if(lateMoney(raceNo,r))add("lateMoney",99,"開跑前好多人買","late-money");
   var simBadge=paceSimBadge(raceNo,r);
   if(simBadge)add("paceSim",98,simBadge,paceSimClass(simBadge));
+  var ps=placeSupportFor(raceNo,r,rows?rows.length:0);
+  if(ps)add("placeSupport",98,"位置飛托底 "+ps.pla.toFixed(1)+"倍","good");
   if(jockeyChangeText(raceNo,r))add("jockeyChange",97,"換咗騎師","warn");
   var bwText=bodyWeightText(raceNo,r);
   if(bwText)add("bodyWeight",65,bwText,"neutral");
@@ -1176,15 +1407,17 @@ function pickBadgesHtml(raceNo,r,used,rows){
   var edge=handicapEdge(raceNo,r,rows),edgeText=handicapBadgeText(edge);
   if(edgeText)add("handicap",90,edgeText,edge>0?"good":"bad");
   if(fit&&fit.c!=="neutral")add("paceFit",88,fit.t,fit.c);
-  if(f&&f[8]==="王牌")add("priority",86,"王牌","good");
+  var cl=effectiveClaim(raceNo,r);
+  if(cl<0)add("claim",87,"見習減 "+Math.abs(cl)+" 磅","good");
   if(f&&f[10])add("drop",84,"上場落飛","warn");
   if(f&&f[7]===1)add("firstDist",80,"首次此路程","warn");
-  var gearText=gearChangeText(raceNo,r);
-  if(gearText)add("gear",76,gearText,"warn");
   if(f&&f[2]!=null&&f[2]<=7)add("rest",68,"密跑","bad");
   else if(f&&f[2]!=null&&f[2]>=35)add("rest",40,"休長","neutral");
   if(paceP)add("paceStyle",58,"跑法："+paceP.style,"style");
-  if(r.draw!=null&&r.draw<=2)add("draw",36,"排內檔","good");
+  var ds=runnerDrawStat(race,r);
+  if(ds&&ds.hot)add("draw",82,"黃金 "+r.draw+" 檔（勝率 "+ds.win_pct.toFixed(0)+"%）","good");
+  else if(ds&&ds.cold)add("draw",52,r.draw+" 檔同程偏弱","warn");
+  else if(r.draw!=null&&r.draw<=2)add("draw",36,"排內檔","good");
   else if(r.draw!=null&&r.draw>=10)add("draw",36,"排外檔","warn");
   if(r.odds!=null&&r.odds<=5)add("odds",30,"熱門","warn");
   else if(r.odds!=null&&r.odds>=20)add("odds",30,"冷門","bad");
@@ -1194,34 +1427,41 @@ function pickBadgesHtml(raceNo,r,used,rows){
   return '<div class="tags">'+top.map(function(b){
     return '<span class="tagchip '+b.c+'">'+esc(b.t)+'</span>';}).join("")+'</div>';
 }
-/* 排名卡詳情（摺埋）：每個數字只出現一次 */
+/* 排名卡詳情（摺埋） */
 function pickDetailHtml(raceNo,r){
+  var race=raceObjByNo(raceNo);
   var f=factorFor(raceNo,r.no),paceP=paceFor(raceNo,r.no),fit=paceFit(raceNo,r);
-  var gearChanged=f&&f[0]&&f[0]!=="-"&&(f[0].indexOf("1")>=0||f[0].indexOf("-")>=0);
+  var gInfo=translateGear(r.gear||(f&&f[0]));
+  var pla=effectivePlaceOdds(raceNo,r);
+  var ds=runnerDrawStat(race,r);
+  var rawForm=(r.last6&&r.last6!=="-")?r.last6:((f&&f[1]&&f[1]!=="-")?f[1]:null);
   var items=[
     ["騎師",peopleText(JOCKEY_STATS,r.jockey)],
     ["練馬師",peopleText(TRAINER_STATS,r.trainer)],
     ["英文名",r.horseEn||null],
-    ["檔位",r.draw!=null?r.draw+" 檔":null],
+    ["檔位",r.draw!=null?(r.draw+" 檔"+(ds?" · "+ds.summary:"")):null],
     ["評分",r.rating!=null?r.rating+" 分":null],
-    ["負磅",r.weight!=null?r.weight+" 磅":null],
+    ["負磅",weightLabel(raceNo,r)],
+    ["排位體重",r.horseWeight!=null?r.horseWeight+" 磅":null],
+    ["位置賠率",pla!=null?pla.toFixed(1)+" 倍":null],
     ["市場估勝率",r.pMarket!=null?pct(r.pMarket):null],
-    ["配備",f&&f[0]?(f[0]==="-"?"無配備":f[0]+(gearChanged?"（今場有變化）":"")):null],
+    ["配備",gInfo?gInfo.full+(gInfo.changed?"（今場有變化）":""):null],
     ["臨場熱度",lateMoneyText(raceNo,r)],
-    ["體重",bodyWeightText(raceNo,r)],
+    ["體重變化",bodyWeightText(raceNo,r)],
     ["換騎師",jockeyChangeText(raceNo,r)],
-    ["近績",f&&f[1]&&f[1]!=="-"?f[1]:null],
+    ["近 6 仗名次",rawForm],
     ["上場",f&&f[3]?f[3]+(f[2]!=null?" · 休 "+f[2]+" 日":""):(f&&f[2]!=null?"休 "+f[2]+" 日":null)],
     ["跑法",paceP?paceP.style+(fit?" · "+fit.t:""):null],
     ["評分變化",f&&f[4]!=null?signed(f[4])+" 分":null],
     ["負磅變化",f&&f[5]!=null?"比上仗 "+signed(f[5])+" 磅":null],
     ["路程變化",f&&f[6]!=null&&f[6]!==0?signed(f[6])+" 米":null],
     ["首次此路程",f&&f[7]===1?"係":null],
-    ["優先次序",f&&f[8]?f[8]:null],
-    ["見習減磅",f&&f[9]!=null&&f[9]!==0?Math.abs(f[9])+" 磅":null],
+    ["優先次序",f&&f[8]&&f[8]!=="王牌"?f[8]:null],
     ["上場落飛",f&&f[10]?f[10]:null]
   ].filter(function(x){return x[1]!=null;});
-  return '<details class="pick-more"><summary>詳情</summary><div class="pick-more-body">'
+  var spk=sparklineHtml(raceNo,r);
+  return '<details class="pick-more"><summary>更多數據</summary><div class="pick-more-body">'
+    +(spk?'<div style="padding:4px 0">'+spk+'</div>':'')
     +'<dl class="detail-grid">'+items.map(function(x){
         return '<div class="dg"><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>';
       }).join("")+'</dl></div></details>';
@@ -1238,24 +1478,31 @@ function peopleText(stats,name){
   return s?name+" · 今季 "+s[0]+" 戰 "+s[1]+" 冠（"+(s[1]/s[0]*100).toFixed(0)+"%）":name;
 }
 function detailGridHtml(raceNo,r){
+  var race=raceObjByNo(raceNo);
   var f=factorFor(raceNo,r.no),paceP=paceFor(raceNo,r.no);
+  var gInfo=translateGear(r.gear||(f&&f[0]));
+  var pla=effectivePlaceOdds(raceNo,r);
+  var ds=runnerDrawStat(race,r);
+  var rawForm=(r.last6&&r.last6!=="-")?r.last6:((f&&f[1]&&f[1]!=="-")?f[1]:null);
   var gap=(r.pModel!=null&&r.pMarket!=null)?r.pModel-r.pMarket:null;
   var items=[
     ["英文名",r.horseEn||null],
-    ["檔位",r.draw!=null?r.draw+" 檔":null],
+    ["檔位",r.draw!=null?(r.draw+" 檔"+(ds?" · "+ds.summary:"")):null],
     ["騎師",peopleText(JOCKEY_STATS,r.jockey)],
     ["練馬師",peopleText(TRAINER_STATS,r.trainer)],
     ["評分",r.rating!=null?r.rating+" 分":null],
-    ["負磅",r.weight!=null?r.weight+" 磅":null],
-    ["賠率",r.odds!=null?r.odds.toFixed(1)+" 倍":null],
+    ["負磅",weightLabel(raceNo,r)],
+    ["排位體重",r.horseWeight!=null?r.horseWeight+" 磅":null],
+    ["獨贏賠率",r.odds!=null?r.odds.toFixed(1)+" 倍":null],
+    ["位置賠率",pla!=null?pla.toFixed(1)+" 倍":null],
     ["估計勝率",pct(r.pModel)],
     ["市場估勝率",r.pMarket!=null?pct(r.pMarket):null],
     ["同市場差距",gapText(gap)],
-    ["配備",f?(f[0]==="-"?"無配備":f[0]):null],
+    ["配備",gInfo?gInfo.full:null],
     ["臨場熱度",lateMoneyText(raceNo,r)],
-    ["體重",bodyWeightText(raceNo,r)],
+    ["體重變化",bodyWeightText(raceNo,r)],
     ["換騎師",jockeyChangeText(raceNo,r)],
-    ["近績",f&&f[1]&&f[1]!=="-"?f[1]:null],
+    ["近 6 仗名次",rawForm],
     ["上場",f&&f[3]?f[3]+(f[2]!=null?" · 休 "+f[2]+" 日":""):null],
     ["步速跑法",paceP?paceP.style+"（近 "+paceP.n+" 仗）":null]
   ].filter(function(x){return x[1]!=null;});
@@ -1486,6 +1733,7 @@ var MEETING_META={"date":"2027-01-01","venue":"ST"};
 var RACE_RESULTS={"1":{"status":"RESULT","top4":[{"pos":1,"no":10,"name":"果然僥倖","sp":7.5},{"pos":2,"no":8,"name":"增旺","sp":3.7},{"pos":3,"no":11,"name":"建測精英","sp":9.9},{"pos":4,"no":9,"name":"紅衣財神","sp":44.0}],"dividends":[{"comb":"10","payout":"75.50","pool":"獨贏"},{"comb":"10","payout":"24.50","pool":"位置"},{"comb":"8","payout":"15.50","pool":"位置"},{"comb":"11","payout":"25.00","pool":"位置"},{"comb":"8,10","payout":"145.50","pool":"連贏"},{"comb":"8,10","payout":"56.00","pool":"位置Q"},{"comb":"10,11","payout":"111.00","pool":"位置Q"},{"comb":"8,11","payout":"58.50","pool":"位置Q"},{"comb":"10,8","payout":"296.00","pool":"二重彩"},{"comb":"10,8,11","payout":"1,929.00","pool":"三重彩"},{"comb":"8,10,11","payout":"355.00","pool":"單T"},{"comb":"8,9,10,11","payout":"2,824.00","pool":"四連環"},{"comb":"10,8,11,9","payout":"35,958.00","pool":"四重彩"}]},"2":{"status":"RESULT","top4":[{"pos":1,"no":6,"name":"騰雲絕影","sp":4.6},{"pos":2,"no":1,"name":"丙午傳奇","sp":1.9},{"pos":3,"no":10,"name":"跨境駿馬","sp":19.0},{"pos":4,"no":13,"name":"美好夢想","sp":18.0}],"dividends":[{"comb":"6","payout":"46.50","pool":"獨贏"},{"comb":"6","payout":"15.00","pool":"位置"},{"comb":"1","payout":"12.00","pool":"位置"},{"comb":"10","payout":"43.50","pool":"位置"},{"comb":"1,6","payout":"46.50","pool":"連贏"},{"comb":"1,6","payout":"21.50","pool":"位置Q"},{"comb":"6,10","payout":"92.50","pool":"位置Q"},{"comb":"1,10","payout":"90.00","pool":"位置Q"},{"comb":"6,1","payout":"131.00","pool":"二重彩"},{"comb":"6,1,10","payout":"834.00","pool":"三重彩"},{"comb":"1,6,10","payout":"169.00","pool":"單T"},{"comb":"1,6,10,13","payout":"494.00","pool":"四連環"},{"comb":"6,1,10,13","payout":"5,866.00","pool":"四重彩"}]},"3":{"status":"RESULT","top4":[{"pos":1,"no":5,"name":"櫻花酒杯","sp":11.0},{"pos":2,"no":7,"name":"千帆駒","sp":5.9},{"pos":3,"no":3,"name":"超輕鬆","sp":15.0},{"pos":4,"no":1,"name":"包裝戰仕","sp":1.3}],"dividends":[{"comb":"5","payout":"112.50","pool":"獨贏"},{"comb":"5","payout":"19.50","pool":"位置"},{"comb":"7","payout":"15.00","pool":"位置"},{"comb":"3","payout":"19.00","pool":"位置"},{"comb":"5,7","payout":"207.00","pool":"連贏"},{"comb":"5,7","payout":"42.50","pool":"位置Q"},{"comb":"3,5","payout":"85.50","pool":"位置Q"},{"comb":"3,7","payout":"42.00","pool":"位置Q"},{"comb":"5,7","payout":"398.00","pool":"二重彩"},{"comb":"5,7,3","payout":"2,842.00","pool":"三重彩"},{"comb":"3,5,7","payout":"476.00","pool":"單T"},{"comb":"1,3,5,7","payout":"58.00","pool":"四連環"},{"comb":"5,7,3,1","payout":"4,498.00","pool":"四重彩"}]},"4":{"status":"RESULT","top4":[{"pos":1,"no":13,"name":"滿洛城","sp":8.1},{"pos":2,"no":1,"name":"傲聖","sp":17.0},{"pos":3,"no":4,"name":"喜豐年","sp":3.7},{"pos":4,"no":14,"name":"智多多寶","sp":8.9}],"dividends":[{"comb":"13","payout":"81.00","pool":"獨贏"},{"comb":"13","payout":"26.00","pool":"位置"},{"comb":"1","payout":"48.50","pool":"位置"},{"comb":"4","payout":"17.50","pool":"位置"},{"comb":"1,13","payout":"679.00","pool":"連贏"},{"comb":"1,13","payout":"214.00","pool":"位置Q"},{"comb":"4,13","payout":"66.50","pool":"位置Q"},{"comb":"1,4","payout":"119.50","pool":"位置Q"},{"comb":"13,1","payout":"1,232.00","pool":"二重彩"},{"comb":"13,1,4","payout":"6,470.00","pool":"三重彩"},{"comb":"1,4,13","payout":"935.00","pool":"單T"},{"comb":"1,4,13,14","payout":"2,039.00","pool":"四連環"},{"comb":"13,1,4,14","payout":"53,346.00","pool":"四重彩"}]},"5":{"status":"RESULT","top4":[{"pos":1,"no":5,"name":"威武星耀","sp":3.1},{"pos":2,"no":13,"name":"幸運大夫","sp":10.0},{"pos":3,"no":6,"name":"嫡愛心動","sp":7.0},{"pos":4,"no":14,"name":"佳佳友","sp":9.6}],"dividends":[{"comb":"5","payout":"31.50","pool":"獨贏"},{"comb":"5","payout":"14.50","pool":"位置"},{"comb":"13","payout":"31.50","pool":"位置"},{"comb":"6","payout":"25.50","pool":"位置"},{"comb":"5,13","payout":"185.50","pool":"連贏"},{"comb":"5,13","payout":"71.00","pool":"位置Q"},{"comb":"5,6","payout":"51.50","pool":"位置Q"},{"comb":"6,13","payout":"125.00","pool":"位置Q"},{"comb":"5,13","payout":"236.00","pool":"二重彩"},{"comb":"5,13,6","payout":"1,667.00","pool":"三重彩"},{"comb":"5,6,13","payout":"388.00","pool":"單T"},{"comb":"5,6,13,14","payout":"1,220.00","pool":"四連環"},{"comb":"5,13,6,14","payout":"20,210.00","pool":"四重彩"}]},"6":{"status":"RESULT","top4":[{"pos":1,"no":7,"name":"友贏威馳","sp":50.0},{"pos":2,"no":13,"name":"你知我寶","sp":3.9},{"pos":3,"no":2,"name":"絲王之王","sp":5.6},{"pos":4,"no":3,"name":"量子力奇","sp":5.6}],"dividends":[{"comb":"7","payout":"500.50","pool":"獨贏"},{"comb":"7","payout":"118.50","pool":"位置"},{"comb":"13","payout":"16.00","pool":"位置"},{"comb":"2","payout":"20.50","pool":"位置"},{"comb":"7,13","payout":"990.50","pool":"連贏"},{"comb":"7,13","payout":"309.00","pool":"位置Q"},{"comb":"2,7","payout":"445.50","pool":"位置Q"},{"comb":"2,13","payout":"50.00","pool":"位置Q"},{"comb":"7,13","payout":"3,116.00","pool":"二重彩"},{"comb":"7,13,2","payout":"16,429.00","pool":"三重彩"},{"comb":"2,7,13","payout":"2,267.00","pool":"單T"},{"comb":"2,3,7,13","payout":"2,469.00","pool":"四連環"},{"comb":"7,13,2,3","payout":"81,176.00","pool":"四重彩"}]},"7":{"status":"RESULT","top4":[{"pos":1,"no":8,"name":"赤雲武士","sp":5.8},{"pos":2,"no":11,"name":"潮流勇駒","sp":14.0},{"pos":3,"no":2,"name":"超拍檔","sp":24.0},{"pos":4,"no":3,"name":"熱氣球","sp":4.8}],"dividends":[{"comb":"8","payout":"58.00","pool":"獨贏"},{"comb":"8","payout":"20.00","pool":"位置"},{"comb":"11","payout":"39.00","pool":"位置"},{"comb":"2","payout":"65.00","pool":"位置"},{"comb":"8,11","payout":"521.50","pool":"連贏"},{"comb":"8,11","payout":"162.00","pool":"位置Q"},{"comb":"2,8","payout":"248.00","pool":"位置Q"},{"comb":"2,11","payout":"347.50","pool":"位置Q"},{"comb":"8,11","payout":"859.00","pool":"二重彩"},{"comb":"8,11,2","payout":"16,890.00","pool":"三重彩"},{"comb":"2,8,11","payout":"3,609.00","pool":"單T"},{"comb":"2,3,8,11","payout":"1,822.00","pool":"四連環"},{"comb":"8,11,2,3","payout":"55,754.00","pool":"四重彩"}]},"8":{"status":"RESULT","top4":[{"pos":1,"no":7,"name":"實力股","sp":2.3},{"pos":2,"no":5,"name":"美麗星晨","sp":7.3},{"pos":3,"no":6,"name":"玩笑","sp":12.0},{"pos":4,"no":4,"name":"好友心得","sp":24.0}],"dividends":[{"comb":"7","payout":"23.50","pool":"獨贏"},{"comb":"7","payout":"11.00","pool":"位置"},{"comb":"5","payout":"21.00","pool":"位置"},{"comb":"6","payout":"26.50","pool":"位置"},{"comb":"5,7","payout":"76.50","pool":"連贏"},{"comb":"5,7","payout":"29.50","pool":"位置Q"},{"comb":"6,7","payout":"42.00","pool":"位置Q"},{"comb":"5,6","payout":"100.00","pool":"位置Q"},{"comb":"7,5","payout":"128.00","pool":"二重彩"},{"comb":"7,5,6","payout":"786.00","pool":"三重彩"},{"comb":"5,6,7","payout":"259.00","pool":"單T"},{"comb":"4,5,6,7","payout":"853.00","pool":"四連環"},{"comb":"7,5,6,4","payout":"8,758.00","pool":"四重彩"}]},"9":{"status":"RESULT","top4":[{"pos":1,"no":6,"name":"綫路新星","sp":7.5},{"pos":2,"no":5,"name":"手機錶勁","sp":11.0},{"pos":3,"no":1,"name":"伯樂之星","sp":3.4},{"pos":4,"no":3,"name":"綫路滿貫","sp":12.0}],"dividends":[{"comb":"6","payout":"75.00","pool":"獨贏"},{"comb":"6","payout":"24.00","pool":"位置"},{"comb":"5","payout":"28.50","pool":"位置"},{"comb":"1","payout":"15.00","pool":"位置"},{"comb":"5,6","payout":"374.00","pool":"連贏"},{"comb":"5,6","payout":"111.00","pool":"位置Q"},{"comb":"1,6","payout":"57.50","pool":"位置Q"},{"comb":"1,5","payout":"81.50","pool":"位置Q"},{"comb":"6,5","payout":"696.00","pool":"二重彩"},{"comb":"6,5,1","payout":"2,641.00","pool":"三重彩"},{"comb":"1,5,6","payout":"419.00","pool":"單T"},{"comb":"1,3,5,6","payout":"1,186.00","pool":"四連環"},{"comb":"6,5,1,3","payout":"33,769.00","pool":"四重彩"}]},"10":{"status":"RESULT","top4":[{"pos":1,"no":12,"name":"健康波","sp":5.5},{"pos":2,"no":2,"name":"泰力","sp":3.3},{"pos":3,"no":14,"name":"手到快來","sp":24.0},{"pos":4,"no":10,"name":"建測羣英","sp":23.0}],"dividends":[{"comb":"12","payout":"55.50","pool":"獨贏"},{"comb":"12","payout":"18.00","pool":"位置"},{"comb":"2","payout":"14.00","pool":"位置"},{"comb":"14","payout":"56.50","pool":"位置"},{"comb":"2,12","payout":"101.50","pool":"連贏"},{"comb":"2,12","payout":"42.00","pool":"位置Q"},{"comb":"12,14","payout":"164.00","pool":"位置Q"},{"comb":"2,14","payout":"127.50","pool":"位置Q"},{"comb":"12,2","payout":"236.00","pool":"二重彩"},{"comb":"12,2,14","payout":"2,545.00","pool":"三重彩"},{"comb":"2,12,14","payout":"538.00","pool":"單T"},{"comb":"2,10,12,14","payout":"2,031.00","pool":"四連環"},{"comb":"12,2,14,10","payout":"25,630.00","pool":"四重彩"}]},"11":{"status":"RESULT","top4":[{"pos":1,"no":6,"name":"大眾福星","sp":19.0},{"pos":2,"no":14,"name":"閃電奇駿","sp":3.1},{"pos":3,"no":1,"name":"綠野飛馳","sp":5.3},{"pos":4,"no":3,"name":"包裝明將","sp":6.6}],"dividends":[{"comb":"6","payout":"197.00","pool":"獨贏"},{"comb":"6","payout":"46.00","pool":"位置"},{"comb":"14","payout":"14.50","pool":"位置"},{"comb":"1","payout":"21.00","pool":"位置"},{"comb":"6,14","payout":"329.50","pool":"連贏"},{"comb":"6,14","payout":"103.50","pool":"位置Q"},{"comb":"1,6","payout":"140.50","pool":"位置Q"},{"comb":"1,14","payout":"37.00","pool":"位置Q"},{"comb":"6,14","payout":"989.00","pool":"二重彩"},{"comb":"6,14,1","payout":"4,967.00","pool":"三重彩"},{"comb":"1,6,14","payout":"340.00","pool":"單T"},{"comb":"1,3,6,14","payout":"452.00","pool":"四連環"},{"comb":"6,14,1,3","payout":"14,958.00","pool":"四重彩"}]}};
 var RACE_FREEZES={"2":{"race_id":"2027-01-01_ST_R2","frozen_at":"12:46","minutes_before_post":13.08,"timing":"on_time","sha10":"bf81ba79e5","runners":[{"no":1,"name":"丙午傳奇","odds":2.6,"p_market":0.311266,"p_model":0.346831},{"no":2,"name":"騰龍踏雪","odds":80.0,"p_market":0.010116,"p_model":0.009523},{"no":3,"name":"共利高","odds":17.0,"p_market":0.047605,"p_model":0.044934},{"no":4,"name":"烈火寶貝","odds":102.0,"p_market":0.007934,"p_model":0.007406},{"no":5,"name":"魯班傳承","odds":31.0,"p_market":0.026106,"p_model":0.023798},{"no":6,"name":"騰雲絕影","odds":3.3,"p_market":0.24524,"p_model":0.247746},{"no":7,"name":"智盛人生","odds":35.0,"p_market":0.023123,"p_model":0.021752},{"no":8,"name":"青春無敵","odds":8.1,"p_market":0.099912,"p_model":0.093158},{"no":9,"name":"錶之星晨","odds":26.0,"p_market":0.031127,"p_model":0.029305},{"no":10,"name":"跨境駿馬","odds":11.0,"p_market":0.073572,"p_model":0.068494},{"no":11,"name":"時尚歡欣","odds":33.0,"p_market":0.024524,"p_model":0.02084},{"no":12,"name":"千杯敬典","odds":24.0,"p_market":0.03372,"p_model":0.031244},{"no":13,"name":"美好夢想","odds":20.0,"p_market":0.040465,"p_model":0.034226},{"no":14,"name":"加州勇勝","odds":32.0,"p_market":0.02529,"p_model":0.020744}]},"3":{"race_id":"2027-01-01_ST_R3","frozen_at":"12:46","minutes_before_post":43.08,"timing":"on_time","sha10":"270f7eaf79","runners":[{"no":1,"name":"包裝戰仕","odds":1.2,"p_market":0.666497,"p_model":0.698176},{"no":2,"name":"太陽勇士","odds":25.0,"p_market":0.031992,"p_model":0.033117},{"no":3,"name":"超輕鬆","odds":10.0,"p_market":0.07998,"p_model":0.077381},{"no":4,"name":"風再起時","odds":15.0,"p_market":0.05332,"p_model":0.048222},{"no":5,"name":"櫻花酒杯","odds":14.0,"p_market":0.057128,"p_model":0.050381},{"no":6,"name":"一起美麗","odds":18.0,"p_market":0.044433,"p_model":0.037652},{"no":7,"name":"千帆駒","odds":12.0,"p_market":0.06665,"p_model":0.055071}]},"4":{"race_id":"2027-01-01_ST_R4","frozen_at":"13:19","minutes_before_post":40.63,"timing":"on_time","sha10":"2bcbfdff53","runners":[{"no":1,"name":"傲聖","odds":18.0,"p_market":0.045273,"p_model":0.050273},{"no":2,"name":"雙贏","odds":20.0,"p_market":0.040745,"p_model":0.043331},{"no":3,"name":"澄心知遇","odds":8.2,"p_market":0.099379,"p_model":0.105978},{"no":4,"name":"喜豐年","odds":4.1,"p_market":0.198758,"p_model":0.216307},{"no":5,"name":"本領多好","odds":46.0,"p_market":0.017715,"p_model":0.017321},{"no":6,"name":"奪寶奇兵","odds":84.0,"p_market":0.009701,"p_model":0.009948},{"no":7,"name":"風起雲湧","odds":13.0,"p_market":0.062685,"p_model":0.059701},{"no":8,"name":"日出沙頭","odds":82.0,"p_market":0.009938,"p_model":0.00904},{"no":9,"name":"浪漫老撾","odds":12.0,"p_market":0.067909,"p_model":0.066764},{"no":10,"name":"捷足奔馳","odds":7.3,"p_market":0.111631,"p_model":0.105406},{"no":11,"name":"晉步贏","odds":8.2,"p_market":0.099379,"p_model":0.100271},{"no":12,"name":"夢照發","odds":7.4,"p_market":0.110123,"p_model":0.102124},{"no":13,"name":"滿洛城","odds":10.0,"p_market":0.081491,"p_model":0.074029},{"no":14,"name":"智多多寶","odds":18.0,"p_market":0.045273,"p_model":0.039506}]},"6":{"race_id":"2027-01-01_ST_R6","frozen_at":"14:27","minutes_before_post":32.1,"timing":"on_time","sha10":"90e27ea46b","runners":[{"no":1,"name":"勁無限","odds":34.0,"p_market":0.023924,"p_model":0.025588},{"no":2,"name":"絲王之王","odds":3.9,"p_market":0.208573,"p_model":0.224011},{"no":3,"name":"量子力奇","odds":5.7,"p_market":0.142708,"p_model":0.159459},{"no":4,"name":"隨緣得勝","odds":14.0,"p_market":0.058102,"p_model":0.06118},{"no":5,"name":"不同世界","odds":13.0,"p_market":0.062572,"p_model":0.061274},{"no":6,"name":"潮州高球","odds":6.4,"p_market":0.127099,"p_model":0.124502},{"no":7,"name":"友贏威馳","odds":49.0,"p_market":0.016601,"p_model":0.017854},{"no":8,"name":"福盈","odds":59.0,"p_market":0.013787,"p_model":0.013218},{"no":9,"name":"開心滿滿","odds":80.0,"p_market":0.010168,"p_model":0.009527},{"no":10,"name":"天罡北斗","odds":68.0,"p_market":0.011962,"p_model":0.011024},{"no":11,"name":"爆出美麗","odds":33.0,"p_market":0.024649,"p_model":0.021968},{"no":12,"name":"金鑽精靈","odds":25.0,"p_market":0.032537,"p_model":0.029034},{"no":13,"name":"你知我寶","odds":3.2,"p_market":0.254198,"p_model":0.229853},{"no":14,"name":"鬥志","odds":62.0,"p_market":0.01312,"p_model":0.011507}]},"8":{"race_id":"2027-01-01_ST_R8","frozen_at":"15:49","minutes_before_post":15.57,"timing":"on_time","sha10":"cbd1d3dfdb","runners":[{"no":1,"name":"翠紅","odds":7.5,"p_market":0.109238,"p_model":0.118959},{"no":2,"name":"手機錶霸","odds":8.4,"p_market":0.097534,"p_model":0.105187},{"no":3,"name":"首飾天空","odds":3.0,"p_market":0.273094,"p_model":0.285561},{"no":4,"name":"好友心得","odds":13.0,"p_market":0.063022,"p_model":0.063437},{"no":5,"name":"美麗星晨","odds":9.1,"p_market":0.090031,"p_model":0.085898},{"no":6,"name":"玩笑","odds":11.0,"p_market":0.07448,"p_model":0.072747},{"no":7,"name":"實力股","odds":3.5,"p_market":0.234081,"p_model":0.218577},{"no":8,"name":"友瑩亮","odds":14.0,"p_market":0.05852,"p_model":0.049635}]},"9":{"race_id":"2027-01-01_ST_R9","frozen_at":"15:49","minutes_before_post":50.57,"timing":"on_time","sha10":"ef2cecbbdd","runners":[{"no":1,"name":"伯樂之星","odds":3.3,"p_market":0.487598,"p_model":0.50654},{"no":3,"name":"綫路滿貫","odds":11.0,"p_market":0.146279,"p_model":0.151839},{"no":5,"name":"手機錶勁","odds":8.5,"p_market":0.189303,"p_model":0.176444},{"no":6,"name":"綫路新星","odds":9.1,"p_market":0.17682,"p_model":0.165177}]},"10":{"race_id":"2027-01-01_ST_R10","frozen_at":"16:53","minutes_before_post":21.75,"timing":"on_time","sha10":"e6537bf149","runners":[{"no":1,"name":"綠至尊","odds":4.4,"p_market":0.18521,"p_model":0.214295},{"no":2,"name":"泰力","odds":4.3,"p_market":0.189517,"p_model":0.200319},{"no":3,"name":"日光明照","odds":51.0,"p_market":0.015979,"p_model":0.015581},{"no":4,"name":"至尊高速","odds":18.0,"p_market":0.045274,"p_model":0.042946},{"no":5,"name":"膨才","odds":25.0,"p_market":0.032597,"p_model":0.030988},{"no":6,"name":"共享富裕","odds":15.0,"p_market":0.054328,"p_model":0.052466},{"no":7,"name":"步風影","odds":6.3,"p_market":0.129353,"p_model":0.133191},{"no":8,"name":"浪漫鬥士","odds":55.0,"p_market":0.014817,"p_model":0.013943},{"no":9,"name":"自然動力","odds":14.0,"p_market":0.058209,"p_model":0.053233},{"no":10,"name":"建測羣英","odds":25.0,"p_market":0.032597,"p_model":0.028763},{"no":11,"name":"炎龍","odds":95.0,"p_market":0.008578,"p_model":0.007635},{"no":12,"name":"健康波","odds":4.9,"p_market":0.166311,"p_model":0.147133},{"no":13,"name":"錶之勁勝","odds":16.0,"p_market":0.050933,"p_model":0.045865},{"no":14,"name":"手到快來","odds":50.0,"p_market":0.016298,"p_model":0.013643}]},"11":{"race_id":"2027-01-01_ST_R11","frozen_at":"16:53","minutes_before_post":56.75,"timing":"on_time","sha10":"f3ad415c5d","runners":[{"no":1,"name":"綠野飛馳","odds":5.0,"p_market":0.163755,"p_model":0.182816},{"no":2,"name":"君子愛才","odds":23.0,"p_market":0.035599,"p_model":0.036836},{"no":3,"name":"包裝明將","odds":5.1,"p_market":0.160544,"p_model":0.165964},{"no":4,"name":"超勁赤兔","odds":13.0,"p_market":0.062983,"p_model":0.065132},{"no":5,"name":"做好自己","odds":22.0,"p_market":0.037217,"p_model":0.039317},{"no":6,"name":"大眾福星","odds":12.0,"p_market":0.068231,"p_model":0.067825},{"no":7,"name":"運來煌星","odds":53.0,"p_market":0.015449,"p_model":0.014715},{"no":8,"name":"仁仁有餘","odds":8.7,"p_market":0.094112,"p_model":0.093319},{"no":9,"name":"金滙千帥","odds":20.0,"p_market":0.040939,"p_model":0.038864},{"no":10,"name":"美麗力量","odds":34.0,"p_market":0.024082,"p_model":0.022705},{"no":11,"name":"動力王","odds":35.0,"p_market":0.023394,"p_model":0.021522},{"no":12,"name":"包裝醒目","odds":9.9,"p_market":0.082705,"p_model":0.076064},{"no":13,"name":"長勝猛將","odds":63.0,"p_market":0.012996,"p_model":0.012953},{"no":14,"name":"閃電奇駿","odds":4.6,"p_market":0.177995,"p_model":0.161967}]}};
 var TRACK_RECORD={"integrity_ok":true,"model_version":"prior_adj_v2","races":[{"race_id":"2027-01-01_ST_R11","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":11,"frozen_hhmm":"16:53","minutes_before_post":56.75,"timing":"on_time","sha10":"f3ad415c5d","picks":[{"no":1,"name":"綠野飛馳","p":0.1828,"odds":5.0},{"no":3,"name":"包裝明將","p":0.166,"odds":5.1},{"no":14,"name":"閃電奇駿","p":0.162,"odds":4.6},{"no":8,"name":"仁仁有餘","p":0.0933,"odds":8.7}],"top4":[{"pos":1,"no":6,"name":"大眾福星","sp":19.0,"m_rank":6},{"pos":2,"no":14,"name":"閃電奇駿","sp":3.1,"m_rank":3},{"pos":3,"no":1,"name":"綠野飛馳","sp":5.3,"m_rank":1},{"pos":4,"no":3,"name":"包裝明將","sp":6.6,"m_rank":2}],"winner_rank":6,"winner_p":0.0678},{"race_id":"2027-01-01_ST_R10","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":10,"frozen_hhmm":"16:53","minutes_before_post":21.75,"timing":"on_time","sha10":"e6537bf149","picks":[{"no":1,"name":"綠至尊","p":0.2143,"odds":4.4},{"no":2,"name":"泰力","p":0.2003,"odds":4.3},{"no":12,"name":"健康波","p":0.1471,"odds":4.9},{"no":7,"name":"步風影","p":0.1332,"odds":6.3}],"top4":[{"pos":1,"no":12,"name":"健康波","sp":5.5,"m_rank":3},{"pos":2,"no":2,"name":"泰力","sp":3.3,"m_rank":2},{"pos":3,"no":14,"name":"手到快來","sp":24.0,"m_rank":13},{"pos":4,"no":10,"name":"建測羣英","sp":23.0,"m_rank":10}],"winner_rank":3,"winner_p":0.1471},{"race_id":"2027-01-01_ST_R9","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":9,"frozen_hhmm":"15:49","minutes_before_post":50.57,"timing":"on_time","sha10":"ef2cecbbdd","picks":[{"no":1,"name":"伯樂之星","p":0.5065,"odds":3.3},{"no":5,"name":"手機錶勁","p":0.1764,"odds":8.5},{"no":6,"name":"綫路新星","p":0.1652,"odds":9.1},{"no":3,"name":"綫路滿貫","p":0.1518,"odds":11.0}],"top4":[{"pos":1,"no":6,"name":"綫路新星","sp":7.5,"m_rank":3},{"pos":2,"no":5,"name":"手機錶勁","sp":11.0,"m_rank":2},{"pos":3,"no":1,"name":"伯樂之星","sp":3.4,"m_rank":1},{"pos":4,"no":3,"name":"綫路滿貫","sp":12.0,"m_rank":4}],"winner_rank":3,"winner_p":0.1652},{"race_id":"2027-01-01_ST_R8","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":8,"frozen_hhmm":"15:49","minutes_before_post":15.57,"timing":"on_time","sha10":"cbd1d3dfdb","picks":[{"no":3,"name":"首飾天空","p":0.2856,"odds":3.0},{"no":7,"name":"實力股","p":0.2186,"odds":3.5},{"no":1,"name":"翠紅","p":0.119,"odds":7.5},{"no":2,"name":"手機錶霸","p":0.1052,"odds":8.4}],"top4":[{"pos":1,"no":7,"name":"實力股","sp":2.3,"m_rank":2},{"pos":2,"no":5,"name":"美麗星晨","sp":7.3,"m_rank":5},{"pos":3,"no":6,"name":"玩笑","sp":12.0,"m_rank":6},{"pos":4,"no":4,"name":"好友心得","sp":24.0,"m_rank":7}],"winner_rank":2,"winner_p":0.2186},{"race_id":"2027-01-01_ST_R6","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":6,"frozen_hhmm":"14:27","minutes_before_post":32.1,"timing":"on_time","sha10":"90e27ea46b","picks":[{"no":13,"name":"你知我寶","p":0.2299,"odds":3.2},{"no":2,"name":"絲王之王","p":0.224,"odds":3.9},{"no":3,"name":"量子力奇","p":0.1595,"odds":5.7},{"no":6,"name":"潮州高球","p":0.1245,"odds":6.4}],"top4":[{"pos":1,"no":7,"name":"友贏威馳","sp":50.0,"m_rank":10},{"pos":2,"no":13,"name":"你知我寶","sp":3.9,"m_rank":1},{"pos":3,"no":2,"name":"絲王之王","sp":5.6,"m_rank":2},{"pos":4,"no":3,"name":"量子力奇","sp":5.6,"m_rank":3}],"winner_rank":10,"winner_p":0.0179},{"race_id":"2027-01-01_ST_R4","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":4,"frozen_hhmm":"13:19","minutes_before_post":40.63,"timing":"on_time","sha10":"2bcbfdff53","picks":[{"no":4,"name":"喜豐年","p":0.2163,"odds":4.1},{"no":3,"name":"澄心知遇","p":0.106,"odds":8.2},{"no":10,"name":"捷足奔馳","p":0.1054,"odds":7.3},{"no":12,"name":"夢照發","p":0.1021,"odds":7.4}],"top4":[{"pos":1,"no":13,"name":"滿洛城","sp":8.1,"m_rank":6},{"pos":2,"no":1,"name":"傲聖","sp":17.0,"m_rank":9},{"pos":3,"no":4,"name":"喜豐年","sp":3.7,"m_rank":1},{"pos":4,"no":14,"name":"智多多寶","sp":8.9,"m_rank":11}],"winner_rank":6,"winner_p":0.074},{"race_id":"2027-01-01_ST_R3","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":3,"frozen_hhmm":"12:46","minutes_before_post":43.08,"timing":"on_time","sha10":"270f7eaf79","picks":[{"no":1,"name":"包裝戰仕","p":0.6982,"odds":1.2},{"no":3,"name":"超輕鬆","p":0.0774,"odds":10.0},{"no":7,"name":"千帆駒","p":0.0551,"odds":12.0},{"no":5,"name":"櫻花酒杯","p":0.0504,"odds":14.0}],"top4":[{"pos":1,"no":5,"name":"櫻花酒杯","sp":11.0,"m_rank":4},{"pos":2,"no":7,"name":"千帆駒","sp":5.9,"m_rank":3},{"pos":3,"no":3,"name":"超輕鬆","sp":15.0,"m_rank":2},{"pos":4,"no":1,"name":"包裝戰仕","sp":1.3,"m_rank":1}],"winner_rank":4,"winner_p":0.0504},{"race_id":"2027-01-01_ST_R2","date":"2027-01-01","venue":"ST","venue_zh":"沙田","race_no":2,"frozen_hhmm":"12:46","minutes_before_post":13.08,"timing":"on_time","sha10":"bf81ba79e5","picks":[{"no":1,"name":"丙午傳奇","p":0.3468,"odds":2.6},{"no":6,"name":"騰雲絕影","p":0.2477,"odds":3.3},{"no":8,"name":"青春無敵","p":0.0932,"odds":8.1},{"no":10,"name":"跨境駿馬","p":0.0685,"odds":11.0}],"top4":[{"pos":1,"no":6,"name":"騰雲絕影","sp":4.6,"m_rank":2},{"pos":2,"no":1,"name":"丙午傳奇","sp":1.9,"m_rank":1},{"pos":3,"no":10,"name":"跨境駿馬","sp":19.0,"m_rank":4},{"pos":4,"no":13,"name":"美好夢想","sp":18.0,"m_rank":6}],"winner_rank":2,"winner_p":0.2477},{"race_id":"2026-12-29_HV_R9","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":9,"frozen_hhmm":"22:22","minutes_before_post":27.58,"timing":"on_time","sha10":"fbe685d57c","picks":[{"no":2,"name":"踏雪尋梅","p":0.1489,"odds":5.8},{"no":8,"name":"傑出雷霆","p":0.1448,"odds":5.4},{"no":1,"name":"加州本事","p":0.1282,"odds":6.9},{"no":5,"name":"耀寶","p":0.106,"odds":7.8}],"top4":[{"pos":1,"no":10,"name":"贏完又贏","sp":6.2,"m_rank":7},{"pos":2,"no":8,"name":"傑出雷霆","sp":3.7,"m_rank":2},{"pos":3,"no":5,"name":"耀寶","sp":7.9,"m_rank":4},{"pos":4,"no":6,"name":"高士威勁","sp":15.0,"m_rank":11}],"winner_rank":7,"winner_p":0.0838},{"race_id":"2026-12-29_HV_R8","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":8,"frozen_hhmm":"21:16","minutes_before_post":58.63,"timing":"on_time","sha10":"f23da6082e","picks":[{"no":5,"name":"何方來聲","p":0.3198,"odds":2.6},{"no":1,"name":"俏眼光","p":0.1366,"odds":6.6},{"no":8,"name":"禾道豐","p":0.1204,"odds":6.4},{"no":10,"name":"創寶駒","p":0.093,"odds":8.0}],"top4":[{"pos":1,"no":5,"name":"何方來聲","sp":1.6,"m_rank":1},{"pos":2,"no":1,"name":"俏眼光","sp":8.8,"m_rank":2},{"pos":3,"no":10,"name":"創寶駒","sp":7.4,"m_rank":4},{"pos":4,"no":2,"name":"馬達","sp":50.0,"m_rank":8}],"winner_rank":1,"winner_p":0.3198},{"race_id":"2026-12-29_HV_R7","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":7,"frozen_hhmm":"21:16","minutes_before_post":28.63,"timing":"on_time","sha10":"b296c051e9","picks":[{"no":7,"name":"金錢遊戲","p":0.3042,"odds":2.7},{"no":3,"name":"風將","p":0.2007,"odds":4.2},{"no":5,"name":"細水長流","p":0.1053,"odds":7.5},{"no":8,"name":"天時威威","p":0.0911,"odds":8.4}],"top4":[{"pos":1,"no":7,"name":"金錢遊戲","sp":2.8,"m_rank":1},{"pos":2,"no":10,"name":"紫辰之星","sp":11.0,"m_rank":7},{"pos":3,"no":8,"name":"天時威威","sp":16.0,"m_rank":4},{"pos":4,"no":9,"name":"勁進駒","sp":24.0,"m_rank":11}],"winner_rank":1,"winner_p":0.3042},{"race_id":"2026-12-29_HV_R6","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":6,"frozen_hhmm":"20:13","minutes_before_post":57.0,"timing":"on_time","sha10":"eb46a6b4fa","picks":[{"no":2,"name":"靖哥哥","p":0.3266,"odds":2.7},{"no":10,"name":"牛精新星","p":0.1136,"odds":6.3},{"no":8,"name":"領袖勁力","p":0.098,"odds":8.1},{"no":1,"name":"蓮冠皇","p":0.0832,"odds":10.0}],"top4":[{"pos":1,"no":7,"name":"駿驃第一","sp":14.0,"m_rank":5},{"pos":2,"no":3,"name":"環球英雄","sp":8.9,"m_rank":6},{"pos":3,"no":12,"name":"勝多多","sp":23.0,"m_rank":10},{"pos":4,"no":6,"name":"鴻圖新星","sp":19.0,"m_rank":7}],"winner_rank":5,"winner_p":0.071},{"race_id":"2026-12-29_HV_R5","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":5,"frozen_hhmm":"20:13","minutes_before_post":27.0,"timing":"on_time","sha10":"8d8ac4a37a","picks":[{"no":2,"name":"鄉村威龍","p":0.2604,"odds":3.3},{"no":8,"name":"路路勁","p":0.125,"odds":6.2},{"no":5,"name":"飛來閃耀","p":0.1106,"odds":7.9},{"no":1,"name":"星球勇士","p":0.1,"odds":8.7}],"top4":[{"pos":1,"no":2,"name":"鄉村威龍","sp":4.6,"m_rank":1},{"pos":2,"no":8,"name":"路路勁","sp":6.7,"m_rank":2},{"pos":3,"no":6,"name":"凝聚美麗","sp":8.7,"m_rank":5},{"pos":4,"no":7,"name":"友駿同心","sp":21.0,"m_rank":8}],"winner_rank":1,"winner_p":0.2604},{"race_id":"2026-12-29_HV_R4","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":4,"frozen_hhmm":"19:11","minutes_before_post":58.18,"timing":"on_time","sha10":"fed44f52c2","picks":[{"no":4,"name":"勤德天下","p":0.2022,"odds":4.1},{"no":6,"name":"知道穩勝","p":0.1933,"odds":4.6},{"no":8,"name":"金駒永騰","p":0.1391,"odds":5.7},{"no":9,"name":"同心","p":0.1103,"odds":7.0}],"top4":[{"pos":1,"no":6,"name":"知道穩勝","sp":3.2,"m_rank":2},{"pos":2,"no":5,"name":"鵲橋飛昇","sp":28.0,"m_rank":10},{"pos":3,"no":4,"name":"勤德天下","sp":3.2,"m_rank":1},{"pos":4,"no":12,"name":"精彩勇將","sp":40.0,"m_rank":7}],"winner_rank":2,"winner_p":0.1933},{"race_id":"2026-12-29_HV_R3","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":3,"frozen_hhmm":"19:11","minutes_before_post":28.18,"timing":"on_time","sha10":"bc9df720f1","picks":[{"no":3,"name":"沙井之友","p":0.1939,"odds":4.5},{"no":9,"name":"昇龍戰駒","p":0.1767,"odds":4.5},{"no":12,"name":"團結戰靈","p":0.1419,"odds":5.1},{"no":8,"name":"領航多福","p":0.1079,"odds":7.2}],"top4":[{"pos":1,"no":3,"name":"沙井之友","sp":8.0,"m_rank":1},{"pos":2,"no":7,"name":"老鼠斑","sp":5.2,"m_rank":5},{"pos":3,"no":9,"name":"昇龍戰駒","sp":8.0,"m_rank":2},{"pos":4,"no":8,"name":"領航多福","sp":2.8,"m_rank":4}],"winner_rank":1,"winner_p":0.1939},{"race_id":"2026-12-29_HV_R2","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":2,"frozen_hhmm":"18:12","minutes_before_post":57.07,"timing":"on_time","sha10":"984d14ddb3","picks":[{"no":1,"name":"焦點","p":0.3234,"odds":2.8},{"no":2,"name":"銳高","p":0.1364,"odds":6.2},{"no":3,"name":"有盈勇士","p":0.086,"odds":9.8},{"no":8,"name":"雙子美麗","p":0.0852,"odds":8.8}],"top4":[{"pos":1,"no":8,"name":"雙子美麗","sp":5.0,"m_rank":4},{"pos":2,"no":2,"name":"銳高","sp":4.9,"m_rank":2},{"pos":3,"no":12,"name":"怡昌奇兵","sp":21.0,"m_rank":12},{"pos":4,"no":1,"name":"焦點","sp":4.6,"m_rank":1}],"winner_rank":4,"winner_p":0.0852},{"race_id":"2026-12-29_HV_R1","date":"2026-12-29","venue":"HV","venue_zh":"跑馬地","race_no":1,"frozen_hhmm":"18:12","minutes_before_post":27.07,"timing":"on_time","sha10":"3ac7b2dda0","picks":[{"no":8,"name":"銳一","p":0.2404,"odds":3.3},{"no":1,"name":"開心五月","p":0.1733,"odds":5.2},{"no":7,"name":"獎星","p":0.1118,"odds":7.0},{"no":2,"name":"無極勇將","p":0.1041,"odds":8.1}],"top4":[{"pos":1,"no":8,"name":"銳一","sp":2.7,"m_rank":1},{"pos":2,"no":6,"name":"安定神駒","sp":19.0,"m_rank":7},{"pos":3,"no":2,"name":"無極勇將","sp":10.0,"m_rank":4},{"pos":4,"no":1,"name":"開心五月","sp":5.7,"m_rank":2}],"winner_rank":1,"winner_p":0.2404},{"race_id":"2026-12-26_ST_R11","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":11,"frozen_hhmm":"17:15","minutes_before_post":29.25,"timing":"on_time","sha10":"d98c32f630","picks":[{"no":13,"name":"美麗大獎","p":0.3237,"odds":2.4},{"no":6,"name":"競駿皇者","p":0.1436,"odds":5.7},{"no":2,"name":"星月飛雲","p":0.1357,"odds":6.5},{"no":5,"name":"富國兄弟","p":0.0731,"odds":13.0}],"top4":[{"pos":1,"no":2,"name":"星月飛雲","sp":9.3,"m_rank":3},{"pos":2,"no":9,"name":"開心鑽寶","sp":25.0,"m_rank":13},{"pos":3,"no":5,"name":"富國兄弟","sp":9.3,"m_rank":4},{"pos":4,"no":6,"name":"競駿皇者","sp":9.3,"m_rank":2}],"winner_rank":3,"winner_p":0.1357},{"race_id":"2026-12-26_ST_R10","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":10,"frozen_hhmm":"16:41","minutes_before_post":28.53,"timing":"on_time","sha10":"5641f33886","picks":[{"no":1,"name":"重新出發","p":0.2483,"odds":3.6},{"no":5,"name":"環保巨星","p":0.1814,"odds":4.4},{"no":13,"name":"輝煌猛將","p":0.1467,"odds":5.2},{"no":4,"name":"開心指數","p":0.1036,"odds":8.1}],"top4":[{"pos":1,"no":4,"name":"開心指數","sp":6.0,"m_rank":4},{"pos":2,"no":14,"name":"客家福星","sp":13.0,"m_rank":10},{"pos":3,"no":7,"name":"睿明途嘉","sp":244.0,"m_rank":14},{"pos":4,"no":2,"name":"遙遙領先","sp":59.0,"m_rank":8}],"winner_rank":4,"winner_p":0.1036},{"race_id":"2026-12-26_ST_R9","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":9,"frozen_hhmm":"16:00","minutes_before_post":34.45,"timing":"on_time","sha10":"8b66bbc313","picks":[{"no":5,"name":"牽旺富星","p":0.2643,"odds":3.1},{"no":3,"name":"幸運多彩","p":0.177,"odds":4.9},{"no":1,"name":"八仟好運","p":0.1651,"odds":5.4},{"no":13,"name":"久久為軍","p":0.0818,"odds":9.0}],"top4":[{"pos":1,"no":2,"name":"彪形勇將","sp":16.0,"m_rank":6},{"pos":2,"no":5,"name":"牽旺富星","sp":3.8,"m_rank":1},{"pos":3,"no":14,"name":"準希望","sp":8.8,"m_rank":7},{"pos":4,"no":10,"name":"天風雲","sp":106.0,"m_rank":11}],"winner_rank":6,"winner_p":0.0562},{"race_id":"2026-12-26_ST_R8","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":8,"frozen_hhmm":"15:06","minutes_before_post":58.6,"timing":"on_time","sha10":"52771cca3f","picks":[{"no":4,"name":"阿米之光","p":0.2358,"odds":3.5},{"no":1,"name":"好好戀愛","p":0.147,"odds":6.2},{"no":5,"name":"㩒住贏","p":0.1262,"odds":6.5},{"no":2,"name":"好評如潮","p":0.118,"odds":7.2}],"top4":[{"pos":1,"no":3,"name":"領創優勢","sp":6.8,"m_rank":8},{"pos":2,"no":11,"name":"青春飛馳","sp":22.0,"m_rank":11},{"pos":3,"no":4,"name":"阿米之光","sp":4.6,"m_rank":1},{"pos":4,"no":2,"name":"好評如潮","sp":5.7,"m_rank":4}],"winner_rank":8,"winner_p":0.0377},{"race_id":"2026-12-26_ST_R7","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":7,"frozen_hhmm":"15:06","minutes_before_post":28.6,"timing":"on_time","sha10":"ba4cf70688","picks":[{"no":7,"name":"安泰","p":0.1644,"odds":4.8},{"no":2,"name":"滿心星","p":0.1193,"odds":7.7},{"no":5,"name":"泰坦","p":0.1037,"odds":7.8},{"no":1,"name":"華麗再勝","p":0.0906,"odds":10.0}],"top4":[{"pos":1,"no":9,"name":"榮利雙收","sp":12.0,"m_rank":11},{"pos":2,"no":10,"name":"暴風之子","sp":6.9,"m_rank":6},{"pos":3,"no":5,"name":"泰坦","sp":5.9,"m_rank":3},{"pos":4,"no":2,"name":"滿心星","sp":8.8,"m_rank":2}],"winner_rank":11,"winner_p":0.038},{"race_id":"2026-12-26_ST_R6","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":6,"frozen_hhmm":"14:00","minutes_before_post":59.55,"timing":"on_time","sha10":"b50f666ad1","picks":[{"no":1,"name":"八玲瓏","p":0.3572,"odds":2.5},{"no":6,"name":"非凡節拍","p":0.1183,"odds":6.8},{"no":7,"name":"太康銘耀","p":0.1006,"odds":7.7},{"no":3,"name":"砂漿麒星","p":0.0822,"odds":9.5}],"top4":[{"pos":1,"no":1,"name":"八玲瓏","sp":3.6,"m_rank":1},{"pos":2,"no":7,"name":"太康銘耀","sp":4.4,"m_rank":3},{"pos":3,"no":6,"name":"非凡節拍","sp":6.5,"m_rank":2},{"pos":4,"no":10,"name":"溫暖旋風","sp":8.7,"m_rank":9}],"winner_rank":1,"winner_p":0.3572},{"race_id":"2026-12-26_ST_R5","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":5,"frozen_hhmm":"14:00","minutes_before_post":29.55,"timing":"on_time","sha10":"c98950ccf6","picks":[{"no":1,"name":"千杯不醉","p":0.1794,"odds":5.2},{"no":2,"name":"晨曦鳳凰","p":0.1588,"odds":5.3},{"no":4,"name":"錶之萬里","p":0.1256,"odds":6.5},{"no":9,"name":"王者無雙","p":0.1125,"odds":7.3}],"top4":[{"pos":1,"no":14,"name":"神箭","sp":7.4,"m_rank":8},{"pos":2,"no":4,"name":"錶之萬里","sp":4.7,"m_rank":3},{"pos":3,"no":9,"name":"王者無雙","sp":9.9,"m_rank":4},{"pos":4,"no":3,"name":"祥勝將鋒","sp":6.5,"m_rank":7}],"winner_rank":8,"winner_p":0.0707},{"race_id":"2026-12-26_ST_R4","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":4,"frozen_hhmm":"13:00","minutes_before_post":59.58,"timing":"on_time","sha10":"64846e7169","picks":[{"no":1,"name":"超加加","p":0.2421,"odds":3.7},{"no":4,"name":"喜豐年","p":0.1303,"odds":6.3},{"no":13,"name":"林寶精神","p":0.1194,"odds":6.1},{"no":3,"name":"光年程祥","p":0.084,"odds":10.0}],"top4":[{"pos":1,"no":7,"name":"喜駿昇星","sp":12.0,"m_rank":9},{"pos":2,"no":1,"name":"超加加","sp":3.8,"m_rank":1},{"pos":3,"no":13,"name":"林寶精神","sp":5.5,"m_rank":3},{"pos":4,"no":10,"name":"加州星馳","sp":15.0,"m_rank":5}],"winner_rank":9,"winner_p":0.0524},{"race_id":"2026-12-26_ST_R3","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":3,"frozen_hhmm":"13:00","minutes_before_post":29.58,"timing":"on_time","sha10":"1c82f2f29b","picks":[{"no":2,"name":"紫荊傳令","p":0.5586,"odds":1.5},{"no":3,"name":"勇謀神駒","p":0.1227,"odds":6.3},{"no":1,"name":"安騁","p":0.0862,"odds":10.0},{"no":8,"name":"昭易搵","p":0.0813,"odds":8.9}],"top4":[{"pos":1,"no":3,"name":"勇謀神駒","sp":7.6,"m_rank":2},{"pos":2,"no":2,"name":"紫荊傳令","sp":1.6,"m_rank":1},{"pos":3,"no":8,"name":"昭易搵","sp":4.8,"m_rank":4},{"pos":4,"no":7,"name":"川河靈駒","sp":24.0,"m_rank":7}],"winner_rank":2,"winner_p":0.1227},{"race_id":"2026-12-26_ST_R2","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":2,"frozen_hhmm":"12:01","minutes_before_post":58.25,"timing":"on_time","sha10":"51c5e9c439","picks":[{"no":6,"name":"東方魅影","p":0.165,"odds":5.3},{"no":3,"name":"我最好","p":0.1319,"odds":7.1},{"no":11,"name":"知恩圖報","p":0.1232,"odds":6.0},{"no":12,"name":"怪獸叉燒","p":0.101,"odds":7.3}],"top4":[{"pos":1,"no":3,"name":"我最好","sp":12.0,"m_rank":2},{"pos":2,"no":2,"name":"光輝歲月","sp":13.0,"m_rank":5},{"pos":3,"no":12,"name":"怪獸叉燒","sp":8.9,"m_rank":4},{"pos":4,"no":6,"name":"東方魅影","sp":3.2,"m_rank":1}],"winner_rank":2,"winner_p":0.1319},{"race_id":"2026-12-26_ST_R1","date":"2026-12-26","venue":"ST","venue_zh":"沙田","race_no":1,"frozen_hhmm":"12:01","minutes_before_post":28.25,"timing":"on_time","sha10":"62b425e8d5","picks":[{"no":2,"name":"萬里雲","p":0.2563,"odds":3.9},{"no":7,"name":"海鑽石","p":0.1156,"odds":8.1},{"no":9,"name":"牛精豪情","p":0.114,"odds":7.8},{"no":1,"name":"疾風財子","p":0.1098,"odds":9.2}],"top4":[{"pos":1,"no":9,"name":"牛精豪情","sp":10.0,"m_rank":3},{"pos":2,"no":14,"name":"紅旺繽紛","sp":29.0,"m_rank":10},{"pos":3,"no":13,"name":"快樂寶寶","sp":21.0,"m_rank":7},{"pos":4,"no":12,"name":"八里旺","sp":10.0,"m_rank":11}],"winner_rank":3,"winner_p":0.114},{"race_id":"2026-12-23_HV_R9","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":9,"frozen_hhmm":"22:21","minutes_before_post":28.92,"timing":"on_time","sha10":"d5bd4c1eb0","picks":[{"no":5,"name":"幸運派彩","p":0.2048,"odds":4.0},{"no":12,"name":"盈好威楓","p":0.115,"odds":6.6},{"no":2,"name":"包裝福星","p":0.1125,"odds":7.9},{"no":4,"name":"極光之子","p":0.0999,"odds":8.6}],"top4":[{"pos":1,"no":5,"name":"幸運派彩","sp":2.8,"m_rank":1},{"pos":2,"no":8,"name":"一起美麗","sp":28.0,"m_rank":10},{"pos":3,"no":9,"name":"觀眾之力","sp":11.0,"m_rank":6},{"pos":4,"no":12,"name":"盈好威楓","sp":3.3,"m_rank":2}],"winner_rank":1,"winner_p":0.2048},{"race_id":"2026-12-23_HV_R8","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":8,"frozen_hhmm":"21:16","minutes_before_post":58.63,"timing":"on_time","sha10":"2625921bf1","picks":[{"no":2,"name":"粵港資駒","p":0.2458,"odds":3.5},{"no":4,"name":"利高八斗","p":0.204,"odds":3.9},{"no":9,"name":"假面勇士","p":0.1152,"odds":6.8},{"no":1,"name":"驕陽雄心","p":0.0938,"odds":10.0}],"top4":[{"pos":1,"no":1,"name":"驕陽雄心","sp":5.1,"m_rank":4},{"pos":1,"no":9,"name":"假面勇士","sp":9.4,"m_rank":3},{"pos":3,"no":2,"name":"粵港資駒","sp":3.3,"m_rank":1},{"pos":4,"no":4,"name":"利高八斗","sp":3.1,"m_rank":2}],"winner_rank":4,"winner_p":0.0938},{"race_id":"2026-12-23_HV_R7","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":7,"frozen_hhmm":"21:16","minutes_before_post":28.63,"timing":"on_time","sha10":"09229c8b73","picks":[{"no":10,"name":"明德輝煌","p":0.2675,"odds":3.1},{"no":7,"name":"烈焰光芒","p":0.1466,"odds":5.3},{"no":8,"name":"喵喵怪","p":0.1215,"odds":6.3},{"no":1,"name":"勇敢巨星","p":0.1104,"odds":8.5}],"top4":[{"pos":1,"no":10,"name":"明德輝煌","sp":3.8,"m_rank":1},{"pos":2,"no":8,"name":"喵喵怪","sp":4.8,"m_rank":3},{"pos":3,"no":7,"name":"烈焰光芒","sp":3.8,"m_rank":2},{"pos":4,"no":5,"name":"快活英雄","sp":61.0,"m_rank":10}],"winner_rank":1,"winner_p":0.2675},{"race_id":"2026-12-23_HV_R6","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":6,"frozen_hhmm":"20:16","minutes_before_post":53.02,"timing":"on_time","sha10":"bb7ee8474b","picks":[{"no":3,"name":"莊家班","p":0.2764,"odds":3.1},{"no":9,"name":"奇異歡星","p":0.1339,"odds":5.7},{"no":2,"name":"安康萬里","p":0.1224,"odds":7.1},{"no":6,"name":"飛輪霸","p":0.0805,"odds":9.9}],"top4":[{"pos":1,"no":8,"name":"鋼鐵安防","sp":18.0,"m_rank":5},{"pos":2,"no":1,"name":"非凡時刻","sp":14.0,"m_rank":7},{"pos":3,"no":3,"name":"莊家班","sp":3.9,"m_rank":1},{"pos":4,"no":7,"name":"有你有我","sp":14.0,"m_rank":6}],"winner_rank":5,"winner_p":0.0694},{"race_id":"2026-12-23_HV_R5","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":5,"frozen_hhmm":"20:16","minutes_before_post":23.02,"timing":"on_time","sha10":"593ac2fbe4","picks":[{"no":6,"name":"步風雷","p":0.1734,"odds":4.8},{"no":5,"name":"有情有義","p":0.17,"odds":4.7},{"no":1,"name":"部族高手","p":0.147,"odds":5.9},{"no":2,"name":"傲視同群","p":0.0854,"odds":10.0}],"top4":[{"pos":1,"no":6,"name":"步風雷","sp":5.7,"m_rank":1},{"pos":2,"no":5,"name":"有情有義","sp":4.0,"m_rank":2},{"pos":3,"no":10,"name":"巴閉仔","sp":10.0,"m_rank":9},{"pos":4,"no":2,"name":"傲視同群","sp":15.0,"m_rank":4}],"winner_rank":1,"winner_p":0.1734},{"race_id":"2026-12-23_HV_R4","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":4,"frozen_hhmm":"19:14","minutes_before_post":55.02,"timing":"on_time","sha10":"1b0359d099","picks":[{"no":9,"name":"天寶威威","p":0.2616,"odds":3.0},{"no":6,"name":"醒先生","p":0.2016,"odds":4.2},{"no":1,"name":"首飾悟空","p":0.1197,"odds":7.6},{"no":11,"name":"朗日雪峰","p":0.0916,"odds":8.3}],"top4":[{"pos":1,"no":9,"name":"天寶威威","sp":2.3,"m_rank":1},{"pos":2,"no":1,"name":"首飾悟空","sp":9.3,"m_rank":3},{"pos":3,"no":6,"name":"醒先生","sp":7.6,"m_rank":2},{"pos":4,"no":4,"name":"紅愛舍","sp":17.0,"m_rank":7}],"winner_rank":1,"winner_p":0.2616},{"race_id":"2026-12-23_HV_R3","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":3,"frozen_hhmm":"19:14","minutes_before_post":25.02,"timing":"on_time","sha10":"326d11324b","picks":[{"no":12,"name":"捷威","p":0.2583,"odds":3.0},{"no":2,"name":"好實力","p":0.1651,"odds":5.4},{"no":10,"name":"幸運威龍","p":0.1456,"odds":5.3},{"no":3,"name":"安帝","p":0.1026,"odds":8.8}],"top4":[{"pos":1,"no":2,"name":"好實力","sp":5.4,"m_rank":2},{"pos":2,"no":12,"name":"捷威","sp":2.9,"m_rank":1},{"pos":3,"no":1,"name":"展雄志","sp":23.0,"m_rank":7},{"pos":4,"no":10,"name":"幸運威龍","sp":3.6,"m_rank":3}],"winner_rank":2,"winner_p":0.1651},{"race_id":"2026-12-23_HV_R2","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":2,"frozen_hhmm":"18:12","minutes_before_post":57.98,"timing":"on_time","sha10":"b8671044eb","picks":[{"no":1,"name":"北斗福星","p":0.2764,"odds":3.2},{"no":12,"name":"總統輝煌","p":0.1019,"odds":7.2},{"no":7,"name":"頑童","p":0.0969,"odds":7.9},{"no":3,"name":"本領非凡","p":0.0844,"odds":10.0}],"top4":[{"pos":1,"no":12,"name":"總統輝煌","sp":10.0,"m_rank":2},{"pos":2,"no":2,"name":"三寶進財","sp":18.0,"m_rank":9},{"pos":3,"no":1,"name":"北斗福星","sp":3.1,"m_rank":1},{"pos":4,"no":7,"name":"頑童","sp":7.0,"m_rank":3}],"winner_rank":2,"winner_p":0.1019},{"race_id":"2026-12-23_HV_R1","date":"2026-12-23","venue":"HV","venue_zh":"跑馬地","race_no":1,"frozen_hhmm":"18:12","minutes_before_post":27.98,"timing":"on_time","sha10":"0badbd7532","picks":[{"no":1,"name":"富裕君子","p":0.194,"odds":4.8},{"no":9,"name":"銳一","p":0.1918,"odds":4.2},{"no":6,"name":"鑽得勝","p":0.1113,"odds":7.4},{"no":8,"name":"萬事勝利","p":0.1105,"odds":7.1}],"top4":[{"pos":1,"no":11,"name":"精算特殊","sp":12.0,"m_rank":9},{"pos":2,"no":8,"name":"萬事勝利","sp":7.4,"m_rank":4},{"pos":3,"no":1,"name":"富裕君子","sp":6.9,"m_rank":1},{"pos":4,"no":4,"name":"良駒好友","sp":31.0,"m_rank":8}],"winner_rank":9,"winner_p":0.0462}]};
+var DRAW_STATS={"ST_1000_B+2":{"races":12,"inside_win_pct":2,"inside_place_pct":15,"outside_from":10,"outside_win_pct":7,"outside_place_pct":29,"best_draw":8,"by_draw":{"1":{"runs":11,"wins":0,"win_pct":0,"place_pct":null},"2":{"runs":12,"wins":1,"win_pct":8,"place_pct":null},"3":{"runs":12,"wins":0,"win_pct":0,"place_pct":null},"4":{"runs":12,"wins":0,"win_pct":0,"place_pct":null},"5":{"runs":12,"wins":0,"win_pct":0,"place_pct":null},"6":{"runs":12,"wins":1,"win_pct":8,"place_pct":null},"7":{"runs":12,"wins":2,"win_pct":17,"place_pct":null},"8":{"runs":12,"wins":3,"win_pct":25,"place_pct":null},"9":{"runs":12,"wins":1,"win_pct":8,"place_pct":null},"10":{"runs":12,"wins":1,"win_pct":8,"place_pct":null},"11":{"runs":12,"wins":0,"win_pct":0,"place_pct":null},"12":{"runs":12,"wins":0,"win_pct":0,"place_pct":null},"13":{"runs":10,"wins":2,"win_pct":20,"place_pct":null},"14":{"runs":10,"wins":1,"win_pct":10,"place_pct":null}}},"ST_1200_B+2":{"races":46,"inside_win_pct":10,"inside_place_pct":32,"outside_from":10,"outside_win_pct":7,"outside_place_pct":19,"best_draw":2,"by_draw":{"1":{"runs":46,"wins":4,"win_pct":9,"place_pct":35},"2":{"runs":46,"wins":8,"win_pct":17,"place_pct":35},"3":{"runs":45,"wins":1,"win_pct":2,"place_pct":31},"4":{"runs":46,"wins":6,"win_pct":13,"place_pct":26},"5":{"runs":44,"wins":3,"win_pct":7,"place_pct":20},"6":{"runs":46,"wins":3,"win_pct":7,"place_pct":20},"7":{"runs":45,"wins":2,"win_pct":4,"place_pct":22},"8":{"runs":44,"wins":1,"win_pct":2,"place_pct":18},"9":{"runs":44,"wins":5,"win_pct":11,"place_pct":18},"10":{"runs":43,"wins":3,"win_pct":7,"place_pct":12},"11":{"runs":42,"wins":4,"win_pct":10,"place_pct":26},"12":{"runs":38,"wins":4,"win_pct":11,"place_pct":21},"13":{"runs":37,"wins":0,"win_pct":0,"place_pct":16},"14":{"runs":33,"wins":2,"win_pct":6,"place_pct":18}}},"ST_1400_B+2":{"races":43,"inside_win_pct":10,"inside_place_pct":31,"outside_from":10,"outside_win_pct":7,"outside_place_pct":18,"best_draw":1,"by_draw":{"1":{"runs":43,"wins":8,"win_pct":19,"place_pct":40},"2":{"runs":43,"wins":6,"win_pct":14,"place_pct":40},"3":{"runs":42,"wins":2,"win_pct":5,"place_pct":14},"4":{"runs":42,"wins":1,"win_pct":2,"place_pct":31},"5":{"runs":42,"wins":0,"win_pct":0,"place_pct":12},"6":{"runs":43,"wins":2,"win_pct":5,"place_pct":28},"7":{"runs":42,"wins":1,"win_pct":2,"place_pct":12},"8":{"runs":39,"wins":5,"win_pct":13,"place_pct":28},"9":{"runs":40,"wins":6,"win_pct":15,"place_pct":28},"10":{"runs":40,"wins":2,"win_pct":5,"place_pct":18},"11":{"runs":38,"wins":3,"win_pct":8,"place_pct":16},"12":{"runs":36,"wins":4,"win_pct":11,"place_pct":22},"13":{"runs":35,"wins":2,"win_pct":6,"place_pct":20},"14":{"runs":33,"wins":1,"win_pct":3,"place_pct":12}}},"ST_1600_B+2":{"races":23,"inside_win_pct":8,"inside_place_pct":23,"outside_from":10,"outside_win_pct":7,"outside_place_pct":22,"best_draw":2,"by_draw":{"1":{"runs":23,"wins":3,"win_pct":13,"place_pct":22},"2":{"runs":23,"wins":3,"win_pct":13,"place_pct":30},"3":{"runs":23,"wins":0,"win_pct":0,"place_pct":22},"4":{"runs":23,"wins":1,"win_pct":4,"place_pct":17},"5":{"runs":23,"wins":1,"win_pct":4,"place_pct":22},"6":{"runs":23,"wins":2,"win_pct":9,"place_pct":26},"7":{"runs":23,"wins":1,"win_pct":4,"place_pct":26},"8":{"runs":21,"wins":3,"win_pct":14,"place_pct":29},"9":{"runs":21,"wins":3,"win_pct":14,"place_pct":29},"10":{"runs":19,"wins":3,"win_pct":16,"place_pct":null},"11":{"runs":19,"wins":0,"win_pct":0,"place_pct":null},"12":{"runs":18,"wins":2,"win_pct":11,"place_pct":null},"13":{"runs":17,"wins":1,"win_pct":6,"place_pct":null},"14":{"runs":14,"wins":0,"win_pct":0,"place_pct":null}}},"ST_2000_B+2":{"races":13,"inside_win_pct":15,"inside_place_pct":42,"outside_from":10,"outside_win_pct":3,"outside_place_pct":19,"best_draw":1,"by_draw":{"1":{"runs":13,"wins":3,"win_pct":23,"place_pct":null},"2":{"runs":13,"wins":3,"win_pct":23,"place_pct":null},"3":{"runs":13,"wins":1,"win_pct":8,"place_pct":null},"4":{"runs":13,"wins":1,"win_pct":8,"place_pct":null},"5":{"runs":13,"wins":0,"win_pct":0,"place_pct":null},"6":{"runs":13,"wins":1,"win_pct":8,"place_pct":null},"7":{"runs":12,"wins":2,"win_pct":17,"place_pct":null},"8":{"runs":12,"wins":0,"win_pct":0,"place_pct":null},"9":{"runs":12,"wins":1,"win_pct":8,"place_pct":null},"10":{"runs":10,"wins":0,"win_pct":0,"place_pct":null},"11":{"runs":9,"wins":1,"win_pct":11,"place_pct":null},"12":{"runs":7,"wins":0,"win_pct":0,"place_pct":null},"13":{"runs":6,"wins":0,"win_pct":0,"place_pct":null},"14":{"runs":5,"wins":0,"win_pct":0,"place_pct":null}}}};
 var LIVE_ODDS_API="https://api.github.com/repos/tsangapikey1-lab/hkjc-live/contents/live_odds.json?ref=live-odds";
 var LIVE_ODDS_RAW="https://raw.githubusercontent.com/tsangapikey1-lab/hkjc-live/live-odds/live_odds.json";
 var LIVE_POLL_MS=45000;
@@ -1955,7 +2203,7 @@ function buildReviewData(raceNo){
   else if(qpInTop4)chips.push({c:"good",t:"✓ 頭 4 命中位置Q"});
   else if(top1Pos&&top1Pos<=3)chips.push({c:"good",t:"✓ 頭選保住三甲位置"});
 
-  var baseO=w1?(ODDS_BASELINE[raceNo+"-"+w1.no+"-"+w1.name]||preOddsByNo[w1.no]):null;
+  var baseO=w1?(ODDS_BASELINE[raceNo+"-"+w1.no+"-"+w1.name]||ODDS_BASELINE[raceNo+"-"+w1.no]||preOddsByNo[w1.no]):null;
   var s1="";
   if(w1){
     s1="頭馬 #"+w1.no+" "+w1.name+(w1.sp!=null?"（最終 "+w1.sp.toFixed(1)+" 倍）":"")
@@ -2155,7 +2403,7 @@ function renderReviewPanel(){
         var winDiv=(rv.dividends||[]).filter(function(d){return d.pool==="獨贏";})[0];
         var qDiv=(rv.dividends||[]).filter(function(d){return d.pool==="連贏";})[0];
         return '<div class="rv-item">'
-          +'<div class="rv-item-top"><span class="rv-item-title">第 '+race.raceNo+' 場 · '+esc([race.cls,race.dist?race.dist+" 米":null].filter(Boolean).join(" "))+'</span>'
+          +'<div class="rv-item-top"><span class="rv-item-title">'+esc(raceTitleText(race))+' · '+esc([race.cls,race.dist?race.dist+" 米":null].filter(Boolean).join(" "))+'</span>'
           +'<div class="rv-chips">'+rv.chips.slice(0,2).map(function(c){return '<span class="rv-chip '+c.c+'">'+esc(c.t)+'</span>';}).join("")+'</div></div>'
           +'<div class="rv-podium-line">'+rv.top4.slice(0,4).map(function(t){
               var lbl=["","冠","亞","季","殿"][t.pos]||("第"+t.pos);
@@ -2314,45 +2562,63 @@ function renderRace(){
   var medals=["第 1 位","第 2 位","第 3 位","第 4 位"];
   var cl=raceClarity(rows);
   var raceRes=getRaceResult(race.raceNo),finMap=finishPosMap(race.raceNo);
+  var goingStr=goingText(race);
+  var poolLbl=poolTotalLabel(race);
+  var surfStr=surfaceText(race);
 
   var html="";
   html+=liveOddsBoxHtml(race.raceNo);
   html+='<div class="race-head">'
-    +'<div class="race-head-top">'
-    +'<h3>'+esc(raceTitleText(race))+'</h3>'
+    +'<div class="race-eyebrow">'
+    +'<div class="race-kicker-left">'
+    +'<span class="rno-tag mono">RACE '+race.raceNo+'</span>'
+    +(race.cls?'<span class="cls-pill'+(isGroupClass(race.cls)?' grp':'')+'">'+esc(race.cls)+'</span>':'')
+    +'</div>'
     +'<div class="race-head-right">'
     +(raceRes?'<span class="res-pill">已完場</span>':'')
     +(race.postTime?'<span class="time-pill mono">'+esc(race.postTime)+' 開跑</span>':'')
     +'<span class="tagchip '+cl.tone+'">'+esc(cl.label)+'</span>'
     +'</div></div>'
-    +'<p class="race-meta-line">'+[race.cls,race.dist?race.dist+' 米':null,surfaceText(race),rows.length+' 匹出賽'].filter(Boolean).join(' · ')+'</p>'
-    +(goingText(race)?'<div class="race-meta-chips"><span class="meta-chip">場地：'+esc(goingText(race))+'</span></div>':'')
+    +'<div class="race-head-top"><h3>'+esc(raceTitleText(race))+'</h3></div>'
+    +'<div class="race-specs">'
+    +(race.dist?'<span class="spec-chip mono">途程 <b>'+race.dist+' 米</b></span>':'')
+    +(surfStr?'<span class="spec-chip">跑道 <b>'+esc(surfStr)+'</b></span>':'')
+    +(goingStr?'<span class="spec-chip going">場地 <b>'+esc(goingStr)+'</b></span>':'')
+    +'<span class="spec-chip mono">出賽 <b>'+rows.length+' 匹</b></span>'
+    +(poolLbl?'<span class="spec-chip mono">彩池 <b>'+esc(poolLbl)+'</b></span>':'')
+    +'</div>'
+    +drawInsightHtml(race)
     +paceForecastHtml(race)
     +(PACE_RACES[race.raceNo]?'<p class="pace-line"><span class="tagchip '+PACE_RACES[race.raceNo].chip+'">步速：'+paceLabel(race.raceNo)+'</span>'+PACE_RACES[race.raceNo].line+'</p>':'')
     +'</div>';
 
   html+=resultReviewCardHtml(race.raceNo);
 
-  html+='<div class="sec-kicker"><b>'+(raceRes?'賽前重點頭 4 位對照':'重點頭 4 位')+'</b><span>按估計勝率排 · 全場加埋 100%</span></div>';
+  html+='<div class="sec-kicker"><b>'+(raceRes?'賽前重點頭 4 位對照':'重點頭 4 位')+'</b><span>按估計勝率排 · 豎線＝市場賠率推算勝率</span></div>';
   html+='<div class="top4">'+top4.map(function(r,i){
     var ri=shortReason(r,race.raceNo,rows);
     var mv=raceRes?"":oddsMovePillHtml(race.raceNo,r);
     var fpHtml=finishPillHtml(finMap[r.no]);
-    var subParts=[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.weight!=null?r.weight+" 磅":null].filter(Boolean).join(" · ");
+    var pla=effectivePlaceOdds(race.raceNo,r);
+    var trump=isTrumpFor(race.raceNo,r);
+    var ppDiff=(r.pMarket!=null)?((r.pModel-r.pMarket)*100):0;
+    var subParts=[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.rating!=null?"評分 "+r.rating:null,weightLabel(race.raceNo,r)].filter(Boolean).join(" · ");
     return '<article class="pick-card'+(i===0?" first":"")+'">'
       +'<div class="pick-top">'
-      +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="rank-pill r'+(i+1)+'">'+medals[i]+'</span>'+fpHtml+'</div>'
+      +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="rank-pill r'+(i+1)+'">'+medals[i]+'</span>'+(trump?'<span class="trump-pill">★ 王牌</span>':'')+fpHtml+'</div>'
       +'<div class="odds-group">'
       +(r.odds!=null?'<span class="odds-pill mono">'+r.odds.toFixed(1)+' 倍</span>':'')
+      +(pla!=null?'<span class="pla-pill mono">位置 '+pla.toFixed(1)+'</span>':'')
       +mv
       +'</div></div>'
       +'<div class="pick-hero">'
       +'<div class="pick-id">'+silk(r.no)+'<div><div class="nm">'+esc(r.horseZh)+'</div>'
       +'<div class="sub">'+subParts+'</div></div></div>'
       +'<div class="pick-prob"><div class="v mono">'+pct(r.pModel)+'</div>'
-      +'<div class="k mono">'+(r.pMarket!=null?'市場 '+pct(r.pMarket):'估計勝率')+'</div></div>'
+      +'<div class="k mono'+(ppDiff>=1.5?' pos':'')+'">'+(r.pMarket!=null?('市場 '+pct(r.pMarket)+(ppDiff>=1.5?' (+'+ppDiff.toFixed(1)+'%)':'')):'估計勝率')+'</div></div>'
       +'</div>'
-      +'<div class="bar" aria-hidden="true"><i style="width:'+Math.max(4,(r.pModel/maxP)*100)+'%"></i></div>'
+      +formAndGearStripHtml(race.raceNo,r)
+      +probGaugeHtml(r,maxP)
       +'<p class="pick-reason">'+esc(ri.text)+'</p>'
       +pickBadgesHtml(race.raceNo,r,ri.used,rows)
       +pickDetailHtml(race.raceNo,r)
@@ -2402,11 +2668,11 @@ function renderRace(){
      values:top4.map(peopleAvg),
      display:top4.map(function(r){var v=peopleAvg(r);return v!=null?v.toFixed(0)+"%":"—";}),
      scale:25},
-    {label:"讓磅優勢",note:"負磅比評分預期輕幾多",
-     values:top4.map(function(r){var e=handicapEdge(race.raceNo,r,rows);return e!=null&&e>=2?e:null;}),
+    {label:"讓磅優勢",note:"負磅比評分預期輕幾多（中位＝50%）",
+     values:top4.map(function(r){var e=handicapEdge(race.raceNo,r,rows);return e==null?null:Math.max(1,Math.min(14,7+e));}),
      display:top4.map(function(r){var e=handicapEdge(race.raceNo,r,rows);
        return e==null?"—":e>=2?"佔優 "+Math.round(e)+" 磅":e<=-2?"蝕 "+Math.round(-e)+" 磅":"跟足評分";}),
-     scale:7}
+     scale:14}
   ];
   html+='<details class="card fold-card" aria-label="機率排名第1至4位圖表比較"><summary>機率排名頭 4 位圖表比較</summary>'
     +'<p class="hint">一眼睇清頭 4 匹邊度強、邊度弱。</p>'
@@ -2416,7 +2682,7 @@ function renderRace(){
     +metrics.map(function(mt){
         return '<div class="metric"><div class="metric-head"><b>'+mt.label+'</b><span>'+mt.note+'</span></div>'
           +top4.map(function(r,i){
-              var v=mt.values[i],w=v==null?0:Math.max(3,Math.min(100,(v/mt.scale)*100));
+              var v=mt.values[i],w=v==null?0:Math.max(4,Math.min(100,(v/mt.scale)*100));
               return '<div class="metric-row"><span class="who">'+r.no+' 號 '+esc(r.horseZh)+'</span>'
                 +'<span class="track" aria-hidden="true"><i style="width:'+w+'%;background:'+COMPARE_COLORS[i]+'"></i></span>'
                 +'<span class="val mono">'+mt.display[i]+'</span></div>';
@@ -2497,16 +2763,18 @@ function renderRace(){
         var open=state.openNo===r.no;
         var mv=raceRes?"":oddsMovePillHtml(race.raceNo,r);
         var fpRunner=finishPillHtml(finMap[r.no]);
+        var plaR=effectivePlaceOdds(race.raceNo,r);
         return '<div class="runner'+(idx<4?" top-tier":"")+(open?" open":"")+'" data-no="'+r.no+'" data-search="'
           +esc((r.no+" "+r.horseZh+" "+(r.horseEn||"")+" "+r.jockey+" "+r.trainer).toLowerCase())+'">'
           +'<button type="button" class="runner-btn" data-no="'+r.no+'" aria-expanded="'+open+'">'
           +'<span class="runner-rk mono">'+(idx+1)+'</span>'
           +silk(r.no)
           +'<span class="runner-main"><span class="nm">'+esc(r.horseZh)+(fpRunner?' '+fpRunner:'')+'</span>'
-          +'<span class="sub" style="display:block">'+[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.rating!=null?r.rating+" 分":null,r.weight!=null?r.weight+" 磅":null].filter(Boolean).join(" · ")+'</span></span>'
+          +'<span class="sub" style="display:block">'+[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.rating!=null?r.rating+" 分":null,weightLabel(race.raceNo,r)].filter(Boolean).join(" · ")+'</span></span>'
           +'<span class="runner-pct"><span class="v mono">'+pct(r.pModel)+'</span>'
-          +'<span class="rk mono">'+(r.odds!=null?r.odds.toFixed(1)+' 倍':'—')+mv+'</span></span>'
+          +'<span class="rk mono">'+(r.odds!=null?r.odds.toFixed(1)+' 倍':'—')+(plaR!=null?' · 位'+plaR.toFixed(1):'')+mv+'</span></span>'
           +'</button>'
+          +formAndGearStripHtml(race.raceNo,r)
           +badgesHtml(race.raceNo,r,rows,"runner-tags")
           +paceBadgesHtml(race.raceNo,r)
           +factorBadgesHtml(race.raceNo,r,rows,"runner-tags")
