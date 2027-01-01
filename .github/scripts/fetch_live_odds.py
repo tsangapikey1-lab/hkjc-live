@@ -130,7 +130,7 @@ ODDS_QUERY = (
     "}"
 )
 
-DONE_STATUSES = {"FINAL", "PAY", "CLOSED", "COMPLETED", "ABANDONED"}
+DONE_STATUSES = {"FINAL", "PAY", "PAYOUT", "RESULT", "CLOSED", "COMPLETED", "ABANDONED"}
 
 
 def _safe_float(val: Any) -> float | None:
