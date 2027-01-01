@@ -384,30 +384,36 @@ def update_pre_off_entry(
     return None
 
 
-def _fetch_pm_win_odds(race_date: str, venue: str, race_no: int) -> tuple[dict[str, float], str, str, str]:
+def _fetch_pm_win_odds(
+    race_date: str, venue: str, race_no: int
+) -> tuple[dict[str, float], dict[str, float], str, str, str]:
     resp = _gql_post(
         ODDS_QUERY,
         {"date": race_date, "venueCode": venue, "oddsTypes": ["WIN", "PLA"], "raceNo": race_no},
     )
     meetings = (resp.get("data") or {}).get("raceMeetings") or []
     if not meetings:
-        return {}, "", "", ""
+        return {}, {}, "", "", ""
     win_map: dict[str, float] = {}
+    pla_map: dict[str, float] = {}
     last_upd = ""
     pool_status = ""
     sell_status = ""
     for pool in meetings[0].get("pmPools") or []:
-        if str(pool.get("oddsType") or "").upper() != "WIN":
+        otype = str(pool.get("oddsType") or "").upper()
+        if otype not in ("WIN", "PLA"):
             continue
-        pool_status = str(pool.get("status") or "")
-        sell_status = str(pool.get("sellStatus") or "")
-        last_upd = str(pool.get("lastUpdateTime") or "")
+        if otype == "WIN":
+            pool_status = str(pool.get("status") or "")
+            sell_status = str(pool.get("sellStatus") or "")
+            last_upd = str(pool.get("lastUpdateTime") or "")
+        target = win_map if otype == "WIN" else pla_map
         for node in pool.get("oddsNodes") or []:
             hno = _parse_comb_horse_no(node.get("combString"))
             val = _safe_float(node.get("oddsValue"))
             if hno is not None and val is not None:
-                win_map[str(hno)] = val
-    return win_map, last_upd, pool_status, sell_status
+                target[str(hno)] = val
+    return win_map, pla_map, last_upd, pool_status, sell_status
 
 
 def fetch_today_snapshot(
@@ -510,13 +516,15 @@ def fetch_today_snapshot(
             finished_races.append(rno)
         races_payload[str(rno)] = race_entry
 
-    # Overlay freshest WIN pool odds for all non-finished races & maintain T-1m pre_off lock
+    # Overlay freshest WIN + PLA pool odds for all non-finished races & maintain T-1m pre_off lock
     pool_meta_by_race: dict[int, tuple[str, str, str]] = {}
     for rno in sorted(active_races):
         try:
-            pm_odds, last_upd, pool_st, sell_st = _fetch_pm_win_odds(target_date, chosen_venue, rno)
+            pm_odds, pm_pla, last_upd, pool_st, sell_st = _fetch_pm_win_odds(target_date, chosen_venue, rno)
             if pm_odds:
                 races_payload[str(rno)]["odds"].update(pm_odds)
+            if pm_pla:
+                races_payload[str(rno)]["place_odds"] = pm_pla
             if last_upd:
                 races_payload[str(rno)]["last_update"] = last_upd
             if pool_st:
