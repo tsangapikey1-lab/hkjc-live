@@ -672,6 +672,167 @@
   footer a{color:var(--accent-bright);font-weight:700}
   .panel,section[id],.runner,details.fold,#waitlist,#pricing{scroll-margin-top:116px}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+  /* ===== App-style layout (HKJC-inspired): green app bar, bottom navigation, detail sheet ===== */
+  :root{--jc:#0a5c3b;--jc-deep:#06432a;--jc-gold:#c9a45c;--nav-h:62px}
+  body{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 8px)}
+  .hero{margin:0 -14px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;
+    background:linear-gradient(160deg,#0d6a45 0%,var(--jc) 45%,var(--jc-deep) 100%);color:#fff;
+    position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,164,92,.28),transparent 68%);pointer-events:none}
+  @media(min-width:720px){.hero{margin:0 -24px;padding:18px 24px 16px}}
+  .hero h1{color:#fff}
+  .hero-mark{background:linear-gradient(180deg,#e7c987,var(--jc-gold))}
+  .hero-sub{color:rgba(255,255,255,.86)}
+  .hero-pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:none;position:relative;z-index:1}
+  .sticky-bar{padding-top:8px;padding-bottom:8px}
+  .race-btn{border-radius:14px}
+  .race-btn .rfav{display:inline-block;margin-left:3px;color:#b7791f;font-style:normal;font-size:11px}
+  .race-btn[aria-pressed="true"] .rfav{color:#fde68a}
+
+  /* Bottom navigation (mobile) / floating dock (desktop) */
+  .tab-bar.app-nav{position:fixed;left:0;right:0;bottom:0;z-index:80;margin:0;border-radius:0;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));
+    background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--border-strong);box-shadow:0 -6px 20px -8px rgba(12,21,36,.14)}
+  .app-nav .tab-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:var(--nav-h);padding:4px 0;font-size:11.5px;font-weight:700;color:#66768a;border-radius:12px;background:transparent;box-shadow:none}
+  .app-nav .tab-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .app-nav .tab-btn[aria-pressed="true"]{color:var(--jc);background:#eaf5ef;box-shadow:none;font-weight:800}
+  @media(min-width:900px){
+    .tab-bar.app-nav{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:600px;border-radius:20px;
+      border:1px solid var(--border-strong);padding:5px;box-shadow:0 14px 36px -10px rgba(12,21,36,.28)}
+    .app-nav .tab-btn{font-size:12.5px}
+  }
+
+  /* Race card list (HKJC race-card style rows) */
+  .runner-line{display:flex;align-items:stretch}
+  .runner-line .runner-btn{flex:1;min-width:0}
+  .runner-btn .chev{flex:none;color:#9aa7b6;font-size:20px;line-height:1;margin-left:2px}
+  .runner-pct .lbl{font-size:10.5px;color:var(--faint);font-weight:700;letter-spacing:.02em}
+  .odds-chip{display:inline-block;font-size:12.5px;font-weight:800;padding:1px 7px;border-radius:7px;background:#f1f5f3;color:var(--text)}
+  .fav-btn{flex:none;width:44px;min-height:44px;border:none;background:transparent;color:#b6c0cc;font-size:21px;line-height:1;
+    display:flex;align-items:center;justify-content:center;border-left:1px solid var(--border-soft)}
+  .fav-btn[aria-pressed="true"]{color:#d69e2e}
+  .fav-btn:hover{color:#d69e2e;background:#fffbeb}
+  .field-tip{font-size:12.5px;color:var(--dim);margin:6px 0 0}
+  .pick-more{display:flex;width:100%;align-items:center;justify-content:center;gap:6px;margin-top:10px;min-height:42px;
+    border-radius:12px;border:1px solid rgba(10,92,59,.28);background:#f3faf6;color:var(--jc);font-weight:800;font-size:14px}
+  .pick-more:hover{background:#e6f4ec}
+  .pick-card .fav-btn{width:36px;min-height:36px;border:1px solid var(--border-soft);border-radius:10px;font-size:18px}
+
+  /* 我的關注 board */
+  .fav-board{margin-top:12px;background:linear-gradient(180deg,#fffdf5,#fff);border:1px solid rgba(214,158,46,.35);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+  .fav-board h3{margin:0;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+  .fav-board h3 .st{color:#d69e2e}
+  .fav-board .fb-sub{font-size:12.5px;color:var(--dim);margin:3px 0 0}
+  .fav-list{display:grid;gap:6px;margin-top:9px}
+  .fav-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:12px;
+    background:#fff;border:1px solid var(--border-soft);color:var(--text)}
+  .fav-row:hover{border-color:var(--border-strong)}
+  .fav-row .fr-race{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--jc);border-radius:8px;padding:3px 7px}
+  .fav-row .fr-main{flex:1;min-width:0}
+  .fav-row .fr-nm{font-weight:800;font-size:14.5px}
+  .fav-row .fr-sub{font-size:12px;color:var(--dim)}
+  .fav-row .fr-v{flex:none;text-align:right;font-weight:900;color:var(--jc)}
+  .fav-row .fr-v small{display:block;font-size:11.5px;color:var(--dim);font-weight:700}
+
+  /* Horse detail sheet */
+  body.sheet-open{overflow:hidden}
+  .sheet-backdrop{position:fixed;inset:0;z-index:90;background:rgba(8,20,14,.45);opacity:0;transition:opacity .22s ease}
+  .sheet-backdrop.show{opacity:1}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:95;max-height:92vh;display:flex;flex-direction:column;
+    background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -18px 50px -12px rgba(0,0,0,.35);
+    transform:translateY(102%);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+  .sheet.show{transform:translateY(0)}
+  @media(min-width:900px){
+    .sheet{left:auto;top:0;bottom:0;right:0;width:500px;max-height:none;border-radius:22px 0 0 22px;transform:translateX(102%)}
+    .sheet.show{transform:translateX(0)}
+  }
+  .sheet-grab{width:42px;height:5px;border-radius:99px;background:#c5cfd8;margin:8px auto 0;flex:none}
+  @media(min-width:900px){.sheet-grab{display:none}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px 8px 18px;flex:none;border-bottom:1px solid var(--border)}
+  .sheet-head h2{margin:0;font-size:16px;font-weight:800}
+  .sheet-x{width:40px;height:40px;min-height:40px;border-radius:12px;border:1px solid var(--border-strong);background:#fff;font-size:20px;line-height:1;color:var(--dim)}
+  .sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 18px;overscroll-behavior:contain}
+  .sheet-foot{flex:none;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+    border-top:1px solid var(--border);background:#fff}
+  .sheet-foot button{min-height:46px;border-radius:13px;font-weight:800;font-size:14px;border:1px solid var(--border-strong);background:#fff;color:var(--text)}
+  .sheet-foot button.primary{background:var(--jc);border-color:var(--jc);color:#fff}
+  .sheet-foot button:disabled{opacity:.4;cursor:default}
+
+  .hs-id{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px}
+  .hs-id .silk{width:54px;height:54px}
+  .hs-id .silk span{font-size:19px}
+  .hs-id-main{flex:1;min-width:0}
+  .hs-nm{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+  .hs-en{font-size:12px;color:var(--faint);font-weight:700;margin-top:1px}
+  .hs-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .hs-chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1f5f3;color:#314152;border:1px solid var(--border-soft)}
+  .hs-chip.gold{background:#fef6e4;border-color:rgba(214,158,46,.4);color:#8a5a00}
+  .hs-people{font-size:13px;color:var(--dim);margin-top:6px}
+  .hs-people b{color:var(--text)}
+  .hs-id .fav-btn{border:1px solid var(--border-soft);border-radius:12px;width:44px}
+
+  .hs-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+  .hs-tile{background:#fff;border:1px solid var(--border);border-radius:14px;padding:9px 6px;text-align:center}
+  .hs-tile .k{font-size:11.5px;color:var(--dim);font-weight:700}
+  .hs-tile .v{font-size:19px;font-weight:900;margin-top:2px;letter-spacing:-.02em}
+  .hs-tile .s{font-size:10.5px;color:var(--faint);font-weight:700;margin-top:1px}
+  .hs-tile.hl{background:linear-gradient(180deg,#fff8e8,#fff);border-color:rgba(214,158,46,.45)}
+  .hs-tile.hl .v{color:#9a6400}
+  .hs-tile.g .v{color:var(--jc)}
+
+  .hs-sec{background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px 14px;margin-top:10px}
+  .hs-sec h3{margin:0 0 8px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hs-sec h3 small{font-size:12px;color:var(--faint);font-weight:700}
+  .hs-sec p{margin:0;font-size:13.5px;line-height:1.6}
+  .hs-sec .muted{color:var(--dim);font-size:12.5px}
+  .hs-chart svg{display:block;width:100%;height:auto}
+  .hs-form{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .hs-bead{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;
+    background:#eef2f5;color:#445468;border:1px solid var(--border-soft)}
+  .hs-bead.w1{background:#f6d77c;color:#5b3c00;border-color:#e0b54a}
+  .hs-bead.p3{background:var(--jc);color:#fff;border-color:var(--jc)}
+  .hs-form-note{font-size:12px;color:var(--faint);margin-top:6px}
+  .hs-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .hs-list li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.55}
+  .hs-list .ic{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;margin-top:1px}
+  .hs-list .ic.ok{background:#e4f4ea;color:var(--jc)}
+  .hs-list .ic.bad{background:#fdecec;color:var(--rose)}
+  .hs-list .ic.info{background:#eef2ff;color:var(--blue)}
+  .hs-core{background:#f3faf6;border:1px solid rgba(10,92,59,.18);border-radius:12px;padding:9px 11px;font-size:13.5px;line-height:1.6;margin-bottom:9px}
+  .hs-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px;line-height:1.55}
+  .hs-kv dt{color:var(--dim);font-weight:700;white-space:nowrap}
+  .hs-kv dd{margin:0}
+  .hs-kv dd.bad{color:var(--rose);font-weight:700}
+  .hs-pos{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:2px 0 8px}
+  .hs-pos .pp{min-width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;background:#eef2f5;color:#314152}
+  .hs-pos .pp.fin{background:var(--jc);color:#fff}
+  .hs-pos .ar{color:#9aa7b6;font-size:12px}
+  .hs-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+  .hs-metrics div{background:#f6f9f7;border-radius:10px;padding:7px 6px;text-align:center}
+  .hs-metrics b{display:block;font-size:15.5px}
+  .hs-metrics span{font-size:11px;color:var(--dim);font-weight:700}
+  .hs-fold{margin-top:10px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:0 14px}
+  .hs-fold>summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:800;font-size:14px;display:flex;justify-content:space-between}
+  .hs-fold>summary::-webkit-details-marker{display:none}
+  .hs-fold>summary::after{content:"＋";color:var(--dim)}
+  .hs-fold[open]>summary::after{content:"－"}
+  .hs-fold .sub-card{margin:0 0 12px}
+  .hs-fold h4{font-size:13px;color:var(--jc);margin:10px 0 4px}
+  .hs-actions{display:flex;gap:8px;margin-top:12px}
+  .hs-actions button{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--border-strong);background:#fff;font-weight:800;font-size:13.5px;color:var(--text)}
+  @media(max-width:360px){.hs-tiles{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){
+    .runner-btn{padding:10px 8px 10px 10px;gap:8px}
+    .runner-rk{width:16px}
+    .runner-btn .silk{width:30px;height:30px}
+    .runner-btn .chev{display:none}
+    .runner-line .fav-btn{width:38px}
+    .runner-main .sub{font-size:11.5px}
+  }
 </style>
 </head>
 <body>
@@ -689,14 +850,6 @@
 
   <div class="sticky-bar" id="stickyBar">
     <div class="race-picker" id="racePicker" role="group" aria-label="選擇場次"></div>
-    <nav class="tab-bar" aria-label="分頁">
-      <button type="button" class="tab-btn" data-tab="focus" aria-pressed="true">重點</button>
-      <button type="button" class="tab-btn" data-tab="field" aria-pressed="false">全場</button>
-      <button type="button" class="tab-btn" data-tab="detail" aria-pressed="false">拆解</button>
-      <button type="button" class="tab-btn" data-tab="bet" aria-pressed="false">玩法</button>
-      <button type="button" class="tab-btn" data-tab="review" aria-pressed="false">覆盤</button>
-      <button type="button" class="tab-btn" data-tab="waitlist" aria-pressed="false">說明</button>
-    </nav>
   </div>
 
   <div id="raceView"></div>
@@ -787,6 +940,25 @@
     <p>所有概率均為統計估計，並不保證賽果；本平台不設任何投注服務。</p>
   </footer>
 </main>
+<nav class="tab-bar app-nav" aria-label="分頁">
+  <button type="button" class="tab-btn" data-tab="focus" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>重點</button>
+  <button type="button" class="tab-btn" data-tab="field" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg>全場</button>
+  <button type="button" class="tab-btn" data-tab="detail" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>拆解</button>
+  <button type="button" class="tab-btn" data-tab="bet" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg>玩法</button>
+  <button type="button" class="tab-btn" data-tab="review" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 011 1v1H8V5a1 1 0 011-1z"/><path d="M16 5h2a1 1 0 011 1v14a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h2"/><path d="M9 13l2 2 4-4"/></svg>覆盤</button>
+  <button type="button" class="tab-btn" data-tab="waitlist" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>說明</button>
+</nav>
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<section class="sheet" id="horseSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <header class="sheet-head"><h2 id="sheetTitle">馬匹詳情</h2><button type="button" class="sheet-x" id="sheetClose" aria-label="關閉馬匹詳情">✕</button></header>
+  <div class="sheet-body" id="sheetBody"></div>
+  <footer class="sheet-foot">
+    <button type="button" id="sheetPrev">‹ 上一匹</button>
+    <button type="button" class="primary" id="sheetCmp">加入比較</button>
+    <button type="button" id="sheetNext">下一匹 ›</button>
+  </footer>
+</section>
 <script>
 "use strict";
 /* 賽事排位與賠率內建快照（賽馬日將由自動同步覆蓋更新）。 */
@@ -2749,7 +2921,7 @@ function renderPicker(){
     var res=getRaceResult(race.raceNo);
     var w1=res&&res.top4&&res.top4[0];
     return '<button type="button" class="race-btn'+(res?' done':'')+'" data-race="'+race.raceNo+'" aria-pressed="'+(state.raceNo===race.raceNo)+'">'
-      +'<span class="rn">R'+race.raceNo+(res?'<i class="rdone" aria-hidden="true">✓</i>':'')+'</span>'
+      +'<span class="rn">R'+race.raceNo+(res?'<i class="rdone" aria-hidden="true">✓</i>':'')+(raceHasFav(race.raceNo)?'<i class="rfav" aria-label="含關注馬匹">★</i>':'')+'</span>'
       +'<span class="rt mono">'+(w1?('#'+w1.no+' 勝'):race.postTime)+'</span></button>';
   }).join("");
   Array.prototype.forEach.call(picker.querySelectorAll(".race-btn"),function(btn){
@@ -2966,6 +3138,7 @@ function renderRace(){
   var html="";
   html+=liveOddsBoxHtml(race.raceNo);
   html+='<div class="panel" data-panel="focus">';
+  html+=favBoardHtml();
   html+=pacePredictHtml(race.raceNo);
   html+='<div class="race-head">'
     +'<div class="race-eyebrow">'
@@ -3007,7 +3180,7 @@ function renderRace(){
     var subParts=[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.rating!=null?"評分 "+r.rating:null,weightLabel(race.raceNo,r)].filter(Boolean).join(" · ");
     return '<article class="pick-card'+(i===0?" first":"")+'">'
       +'<div class="pick-top">'
-      +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="rank-pill r'+(i+1)+'">'+medals[i]+'</span>'+(trump?'<span class="trump-pill">★ 王牌</span>':'')+shiftPillHtml(race.raceNo,r)+fpHtml+'</div>'
+      +'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="rank-pill r'+(i+1)+'">'+medals[i]+'</span>'+(trump?'<span class="trump-pill">★ 王牌</span>':'')+shiftPillHtml(race.raceNo,r)+fpHtml+favBtnHtml(r)+'</div>'
       +'<div class="odds-group">'
       +(r.odds!=null?'<span class="odds-pill mono">'+r.odds.toFixed(1)+' 倍</span>':'')
       +(pla!=null?'<span class="pla-pill mono">位置 '+pla.toFixed(1)+'</span>':'')
@@ -3027,6 +3200,7 @@ function renderRace(){
         +badges.map(function(b){return '<span class="tagchip '+b.c+'">'+esc(b.t)+'</span>';}).join("")
         +'</div>':'')
       +pickDetailHtml(race.raceNo,r)
+      +'<button type="button" class="pick-more" data-sheet="'+r.no+'">查看馬匹完整資料 ›</button>'
       +'</article>';
   }).join("")+'</div>';
 
@@ -3173,7 +3347,7 @@ function renderRace(){
   html+='<div class="panel" data-panel="field">'+pacePredictHtml(race.raceNo)+'<section class="card" id="sec-field" aria-label="全場馬匹">'
     +'<div class="field-head"><h3>全場 '+rows.length+' 匹勝率排行</h3>'
     +'<input class="search-input" id="fieldSearch" type="search" aria-label="搜尋馬匹：可輸入馬名、騎師、練馬師或馬號" placeholder="搜尋馬名／騎師／練馬師／馬號" value="'+esc(state.query)+'" /></div>'
-    +'<p class="hint">按估計勝率由高至低排列，點擊任何賽駒可展開詳細數據。 <span id="fieldCount"></span></p>'
+    +'<p class="hint">按估計勝率由高至低排列，點擊任何賽駒即可查看完整資料（近績、賠率走勢、晨操試閘、覆盤）；點擊 ☆ 可加入我的關注。 <span id="fieldCount"></span></p>'
     +'<p class="hint" id="fieldEmpty" style="display:none">找不到符合條件的賽駒，請嘗試其他關鍵字。</p>'
     +'<div class="field">'+byModel.map(function(r,idx){
         var prof=horseProfile(r,rows,race.raceNo);
@@ -3183,30 +3357,21 @@ function renderRace(){
         var plaR=effectivePlaceOdds(race.raceNo,r);
         return '<div class="runner'+(idx<4?" top-tier":"")+(open?" open":"")+'" id="runner-'+r.no+'" data-no="'+r.no+'" data-search="'
           +esc((r.no+" "+r.horseZh+" "+(r.horseEn||"")+" "+r.jockey+" "+r.trainer).toLowerCase())+'">'
-          +'<button type="button" class="runner-btn" data-no="'+r.no+'" aria-expanded="'+open+'">'
+          +'<div class="runner-line"><button type="button" class="runner-btn" data-no="'+r.no+'" data-sheet="'+r.no+'" aria-haspopup="dialog" aria-label="查看 '+r.no+' 號 '+esc(r.horseZh)+' 完整資料">'
           +'<span class="runner-rk mono">'+(idx+1)+'</span>'
           +silk(r.no)
           +'<span class="runner-main"><span class="nm">'+esc(r.horseZh)+(fpRunner?' '+fpRunner:'')+'</span>'
           +'<span class="sub" style="display:block">'+[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.rating!=null?r.rating+" 分":null,weightLabel(race.raceNo,r)].filter(Boolean).join(" · ")+'</span></span>'
-          +'<span class="runner-pct"><span class="v mono">'+pct(r.pModel)+'</span>'
-          +'<span class="rk mono">'+(r.odds!=null?r.odds.toFixed(1)+' 倍':'—')+(plaR!=null?' · 位'+plaR.toFixed(1):'')+mv+'</span></span>'
-          +'</button>'
+          +'<span class="runner-pct"><span class="lbl">勝率</span><span class="v mono">'+pct(r.pModel)+'</span>'
+          +'<span class="rk mono"><span class="odds-chip">'+(r.odds!=null?r.odds.toFixed(1)+' 倍':'—')+'</span>'+(plaR!=null?' 位 '+plaR.toFixed(1):'')+mv+'</span></span>'
+          +'<span class="chev" aria-hidden="true">›</span>'
+          +'</button>'+favBtnHtml(r)+'</div>'
           +formAndGearStripHtml(race.raceNo,r)
           +badgesHtml(race.raceNo,r,rows,"runner-tags")
           +paceBadgesHtml(race.raceNo,r)
           +factorBadgesHtml(race.raceNo,r)
           +'<div class="bar" aria-hidden="true"><i style="width:'+Math.max(3,(r.pModel/maxP)*100)+'%"></i></div>'
-          +'<div class="runner-detail">'
-          +detailExtraHtml(race,r,rows)
-          +'<h4>狀態</h4><p>'+esc(prof.status)+'</p>'
-          +paceDetailHtml(race.raceNo,r)
-          +deepDetailNotesHtml(race.raceNo,r)
-          +changeDetailHtml(race.raceNo,r)
-          +factorDetailHtml(race.raceNo,r)
-          +'<h4>優點</h4><ul>'+prof.pros.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ul>'
-          +'<h4>缺點</h4><ul>'+prof.cons.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+'</ul>'
-          +'<div class="detail-actions"><button type="button" class="ghost-btn" data-deep="'+r.no+'">深入拆解</button></div>'
-          +'</div></div>';
+          +'</div>';
       }).join("")+'</div></section>';
 
   html+='<details class="fold"><summary>全場勝率長條圖</summary><section class="card" id="sec-wincharts" aria-label="全場勝率圖">'
@@ -3248,13 +3413,6 @@ function renderRace(){
   });
   var ocBtn=document.getElementById("oneClickBtn");
   if(ocBtn)ocBtn.addEventListener("click",function(){state.showOneClick=!state.showOneClick;renderRace();});
-  Array.prototype.forEach.call(document.querySelectorAll(".runner-btn"),function(btn){
-    btn.addEventListener("click",function(){
-      var no=+btn.getAttribute("data-no");
-      state.openNo=state.openNo===no?null:no;
-      renderRace();
-    });
-  });
   var searchInput=document.getElementById("fieldSearch");
   if(searchInput)searchInput.addEventListener("input",function(){
     state.query=searchInput.value;applySearch();
@@ -3284,14 +3442,7 @@ function renderRace(){
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(btn){
-    btn.addEventListener("click",function(){
-      var no=+btn.getAttribute("data-open");
-      state.openNo=no;state.query="";state.tab="field";renderRace();
-      var el=document.getElementById("runner-"+no);
-      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
-      var rb=document.querySelector('.runner-btn[data-no="'+no+'"]');
-      if(rb)rb.focus({preventScroll:true});
-    });
+    btn.addEventListener("click",function(){openHorseSheet(+btn.getAttribute("data-open"),btn);});
   });
   var csvBtn=document.getElementById("csvBtn");
   if(csvBtn)csvBtn.addEventListener("click",function(){
@@ -3336,7 +3487,319 @@ function renderRace(){
     }else{show("請長按下方文字手動複製。");}
   });
   restoreUiState(uiState);
+  if(typeof SHEET!=="undefined"&&SHEET.no!=null)renderSheet(true);
 }
+/* ===== 我的關注（本機儲存，不上傳） ===== */
+var FAV_KEY="hkjc_fav_v1";
+function favList(){try{var v=JSON.parse(localStorage.getItem(FAV_KEY)||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}}
+function isFav(name){return favList().indexOf(name)>=0;}
+function toggleFav(name){
+  var l=favList(),i=l.indexOf(name);
+  if(i>=0)l.splice(i,1);else l.push(name);
+  try{localStorage.setItem(FAV_KEY,JSON.stringify(l));}catch(e){}
+}
+function favBtnHtml(r){
+  var on=isFav(r.horseZh);
+  return '<button type="button" class="fav-btn" data-fav="'+esc(r.horseZh)+'" aria-pressed="'+on+'" aria-label="'+(on?'取消關注 ':'加入我的關注 ')+esc(r.horseZh)+'">'+(on?'★':'☆')+'</button>';
+}
+function raceHasFav(raceNo){
+  var l=favList();if(!l.length||!MODEL[raceNo])return false;
+  return MODEL[raceNo].rows.some(function(r){return l.indexOf(r.horseZh)>=0;});
+}
+function favBoardHtml(){
+  var l=favList();
+  if(!l.length)return "";
+  var items=[];
+  RACES.forEach(function(race){
+    var m=MODEL[race.raceNo];if(!m)return;
+    var list=(isProEvalActive(race.raceNo)&&m.byPro)?m.byPro:m.byModel;
+    list.forEach(function(r,idx){
+      if(l.indexOf(r.horseZh)>=0)items.push({race:race,r:r,rank:idx+1,p:activeProbFor(race.raceNo,r),fin:finishPosMap(race.raceNo)[r.no]});
+    });
+  });
+  var head='<h3><span class="st" aria-hidden="true">★</span>我的關注</h3>';
+  if(!items.length){
+    return '<section class="fav-board" aria-label="我的關注">'+head
+      +'<p class="fb-sub">已關注 '+l.length+' 匹賽駒，今日賽事均未有出賽。</p></section>';
+  }
+  return '<section class="fav-board" aria-label="我的關注">'+head
+    +'<p class="fb-sub">今日出賽 '+items.length+' 匹 · 點擊即可查看馬匹完整資料</p>'
+    +'<div class="fav-list">'+items.map(function(it){
+      var r=it.r;
+      return '<button type="button" class="fav-row" data-sheet="'+r.no+'" data-sheet-race="'+it.race.raceNo+'">'
+        +'<span class="fr-race mono">第'+it.race.raceNo+'場</span>'+silk(r.no)
+        +'<span class="fr-main"><span class="fr-nm">'+esc(r.horseZh)+'</span>'
+        +'<span class="fr-sub" style="display:block">'+esc(it.race.postTime||"")+' 開跑 · '+esc(r.jockey)+' · 排名第 '+it.rank+' 位'
+        +(it.fin?' · 賽果第 '+it.fin+' 名':'')+'</span></span>'
+        +'<span class="fr-v mono">'+pct(it.p)+'<small>'+(r.odds!=null?r.odds.toFixed(1)+' 倍':'—')+'</small></span>'
+        +'</button>';
+    }).join("")+'</div></section>';
+}
+
+/* ===== 馬匹詳情頁（底部彈出） ===== */
+var SHEET={no:null,order:[],opener:null};
+function sheetOddsChartHtml(raceNo,r){
+  var hist=(ODDS_HISTORY[raceNo+"-"+r.no]||[]).slice();
+  if(r.odds!=null&&hist.length&&Math.abs(hist[hist.length-1].odds-r.odds)>0.049)hist.push({t:"現價",odds:r.odds});
+  if(hist.length<2){
+    return '<p class="muted">'+(r.odds!=null?'目前獨贏賠率 '+r.odds.toFixed(1)+' 倍，暫無賠率走勢紀錄。':'暫無賠率走勢紀錄。')+'</p>';
+  }
+  var W=320,H=120,pl=30,pr=12,pt=14,pb=24;
+  var vals=hist.map(function(h){return h.odds;});
+  var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
+  if(hi-lo<0.4){hi+=0.2;lo=Math.max(1,lo-0.2);}
+  function X(i){return pl+(W-pl-pr)*(i/(hist.length-1));}
+  function Y(v){return pt+(H-pt-pb)*((v-lo)/(hi-lo));}
+  var pts=hist.map(function(h,i){return X(i).toFixed(1)+","+Y(h.odds).toFixed(1);});
+  var first=hist[0],last=hist[hist.length-1];
+  var hot=last.odds<first.odds-0.05,cold=last.odds>first.odds+0.05;
+  var col=hot?"#b3402e":(cold?"#1d4ed8":"#0a5c3b");
+  var area="M"+pts[0]+" L"+pts.slice(1).join(" L")+" L"+X(hist.length-1).toFixed(1)+","+(H-pb)+" L"+pl+","+(H-pb)+" Z";
+  var chg=first.odds>0?((last.odds-first.odds)/first.odds*100):0;
+  var lblIdx=hist.length<=5?hist.map(function(_,i){return i;}):[0,Math.floor((hist.length-1)/2),hist.length-1];
+  return '<div class="hs-chart"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="賠率走勢 '+esc(first.t)+' '+first.odds.toFixed(1)+' 至 '+esc(last.t)+' '+last.odds.toFixed(1)+'">'
+    +'<line x1="'+pl+'" y1="'+(H-pb)+'" x2="'+(W-pr)+'" y2="'+(H-pb)+'" stroke="#e2e8f0"/>'
+    +'<text x="4" y="'+(pt+4)+'" font-size="10" fill="#7f8ea3">'+lo.toFixed(1)+'</text>'
+    +'<text x="4" y="'+(H-pb)+'" font-size="10" fill="#7f8ea3">'+hi.toFixed(1)+'</text>'
+    +'<path d="'+area+'" fill="'+col+'" opacity=".08"/>'
+    +'<polyline points="'+pts.join(" ")+'" fill="none" stroke="'+col+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
+    +hist.map(function(h,i){var xy=pts[i].split(",");return '<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="3.6" fill="#fff" stroke="'+col+'" stroke-width="2"/>';}).join("")
+    +lblIdx.map(function(i){var a=i===0?"start":(i===hist.length-1?"end":"middle");return '<text x="'+X(i).toFixed(1)+'" y="'+(H-7)+'" font-size="10" fill="#7f8ea3" text-anchor="'+a+'">'+esc(hist[i].t)+'</text>';}).join("")
+    +'</svg></div>'
+    +'<p class="muted" style="margin-top:4px">'+first.odds.toFixed(1)+' → <b style="color:'+col+'">'+last.odds.toFixed(1)+'</b>（'+(chg>0?'+':'')+chg.toFixed(1)+'%）'
+    +(hot?' · 落飛（資金追捧）':cold?' · 回飛（市場轉淡）':' · 大致持平')+'。走勢線向上代表賠率下調。</p>';
+}
+function horseSheetHtml(raceNo,no){
+  var m=MODEL[raceNo];if(!m)return "";
+  var race=m.race,rows=m.rows;
+  var r=rows.filter(function(x){return x.no===no;})[0];if(!r)return "";
+  var usePro=isProEvalActive(raceNo);
+  var list=(usePro&&m.byPro)?m.byPro:m.byModel;
+  var rank=list.findIndex(function(x){return x.no===no;})+1;
+  var p=activeProbFor(raceNo,r);
+  var dist=distFor(m),pPlace=null;
+  if(dist&&dist._meta&&dist._meta.placePlaces){
+    var pe=dist.place.filter(function(c){return c.horses[0].no===no;})[0];
+    pPlace=pe?Math.min(0.99,pe.prob):null;
+  }
+  var pla=effectivePlaceOdds(raceNo,r);
+  var f=factorFor(raceNo,no);
+  var d=runnerDeepIntel(raceNo,no);
+  var gInfo=translateGear(r.gear||(f&&f.gear));
+  var prof=horseProfile(r,rows,raceNo);
+  var finPos=finishPosMap(raceNo)[no];
+  var trump=isTrumpFor(raceNo,r);
+  var ds=runnerDrawStat(race,r);
+  var h="";
+
+  /* 1. 身份 */
+  var chips=[];
+  if(r.rating!=null)chips.push('<span class="hs-chip">評分 '+r.rating+'</span>');
+  if(r.draw!=null)chips.push('<span class="hs-chip">'+r.draw+' 檔</span>');
+  var wl=weightLabel(raceNo,r);if(wl)chips.push('<span class="hs-chip">負磅 '+esc(wl)+'</span>');
+  if(r.horseWeight)chips.push('<span class="hs-chip">體重 '+r.horseWeight+' 磅</span>');
+  if(trump)chips.push('<span class="hs-chip gold">★ 王牌</span>');
+  if(finPos)chips.push('<span class="hs-chip gold">賽果 第 '+finPos+' 名</span>');
+  h+='<div class="hs-id">'+silk(no)
+    +'<div class="hs-id-main"><div class="hs-nm" id="sheetHorseName">'+esc(r.horseZh)+'</div>'
+    +(r.horseEn?'<div class="hs-en">'+esc(r.horseEn)+'</div>':'')
+    +'<div class="hs-chips">'+chips.join("")+'</div>'
+    +'<div class="hs-people">騎師 <b>'+esc(r.jockey)+'</b> · 練馬師 <b>'+esc(r.trainer)+'</b></div></div>'
+    +favBtnHtml(r)+'</div>';
+
+  /* 2. 核心數字 */
+  var mv=lateMoneyFor(raceNo,r);
+  h+='<div class="hs-tiles">'
+    +'<div class="hs-tile hl"><div class="k">勝率</div><div class="v mono">'+pct(p)+'</div><div class="s">'+(usePro?'深度評估':'基準公式')+'</div></div>'
+    +'<div class="hs-tile g"><div class="k">上名率</div><div class="v mono">'+(pPlace!=null?pct(pPlace):'—')+'</div><div class="s">'+(dist&&dist._meta&&dist._meta.placePlaces?'頭 '+dist._meta.placePlaces+' 名':'不設位置')+'</div></div>'
+    +'<div class="hs-tile"><div class="k">獨贏</div><div class="v mono">'+(r.odds!=null?r.odds.toFixed(1):'—')+'</div><div class="s">'+(pla!=null?'位置 '+pla.toFixed(1):(mv?'落飛':'倍'))+'</div></div>'
+    +'<div class="hs-tile"><div class="k">模型排名</div><div class="v mono">第'+rank+'</div><div class="s">全場 '+rows.length+' 匹</div></div>'
+    +'</div>';
+  if(r.pMarket!=null){
+    var gap=(p-r.pMarket)*100;
+    h+='<p class="muted" style="margin:8px 2px 0">市場賠率推算勝率 '+pct(r.pMarket)+'；模型'+(gap>=1?'較市場看高 '+gap.toFixed(1)+' 個百分點':gap<=-1?'較市場看低 '+(-gap).toFixed(1)+' 個百分點':'與市場看法相若')+'。</p>';
+  }
+
+  /* 3. 賠率走勢 */
+  h+='<section class="hs-sec"><h3>賠率走勢<small>獨贏</small></h3>'+sheetOddsChartHtml(raceNo,r)+'</section>';
+
+  /* 4. 近績 */
+  var rawForm=(r.last6&&r.last6!=="-")?r.last6:((f&&f.form&&f.form!=="-")?f.form:"");
+  var toks=rawForm?String(rawForm).split("/").filter(Boolean).slice(0,6):[];
+  h+='<section class="hs-sec"><h3>近 6 仗名次<small>左為最近</small></h3>'
+    +(toks.length?'<div class="hs-form">'+toks.map(function(tk){
+        var n=parseInt(tk,10);var c=n===1?" w1":(n>=2&&n<=3?" p3":"");
+        return '<span class="hs-bead mono'+c+'">'+esc(tk)+'</span>';}).join("")+'</div>'
+      :'<p class="muted">初出馬或暫無近績紀錄。</p>')
+    +'<p class="hs-form-note">'+[f&&f.rest!=null?'休賽 '+f.rest+' 日':null,f&&f.last?'上仗 '+esc(f.last):null,
+      ds?'此檔位勝率 '+ds.win_pct.toFixed(1)+'%'+(ds.place_pct!=null?'・上名 '+ds.place_pct.toFixed(1)+'%':''):null].filter(Boolean).join(' · ')+'</p>'
+    +'</section>';
+
+  /* 5. 評估依據 */
+  var reasons=(d&&d.reasons)||[];
+  h+='<section class="hs-sec"><h3>評估依據</h3>'
+    +'<div class="hs-core"><b>核心評估：</b>'+esc(reasonFor(raceNo,r,rows))+'</div>'
+    +'<ul class="hs-list">'
+    +prof.pros.filter(function(t){return t!=="各項指標接近全場平均";}).map(function(t){return '<li><span class="ic ok">✓</span><span>'+esc(t)+'</span></li>';}).join("")
+    +reasons.map(function(x){return '<li><span class="ic '+(x.adj>=0?'ok':'bad')+'">'+(x.adj>=0?'＋':'－')+'</span><span>'+esc(x.label)+'</span></li>';}).join("")
+    +prof.cons.filter(function(t){return t!=="各項指標接近全場平均";}).map(function(t){return '<li><span class="ic bad">!</span><span>'+esc(t)+'</span></li>';}).join("")
+    +'</ul></section>';
+
+  /* 6. 晨操／試閘／獸醫／配備 */
+  var kv=[];
+  if(d&&d.trackwork)kv.push(["晨操試閘",esc(d.trackwork).replace(/；/g,"<br>"),false]);
+  kv.push(["獸醫紀錄",d&&d.vet?esc(d.vet):"近期無官方傷患紀錄",!!(d&&d.vet)]);
+  if(gInfo)kv.push(["配備",esc(gInfo.full)+(gInfo.changed?"（今仗變動）":""),false]);
+  if(d&&d.partnership)kv.push(["騎練合作",esc(d.partnership),false]);
+  var jc=jockeyChangeText(raceNo,r);if(jc)kv.push(["騎師變動",esc(jc),false]);
+  var bw=bodyWeightText(raceNo,r);if(bw)kv.push(["體重變化",esc(bw),false]);
+  if(d&&d.conghua_return)kv.push(["從化回港",esc(d.conghua_return),false]);
+  if(d&&d.new_trainer)kv.push(["轉投馬房",esc(d.new_trainer),false]);
+  var jS=JOCKEY_STATS[r.jockey],tS=TRAINER_STATS[r.trainer];
+  if(jS)kv.push(["騎師季績",jS[0]+" 戰 "+jS[1]+" 冠（"+(jS[1]/jS[0]*100).toFixed(0)+"%）",false]);
+  if(tS)kv.push(["練馬師季績",tS[0]+" 戰 "+tS[1]+" 冠（"+(tS[1]/tS[0]*100).toFixed(0)+"%）",false]);
+  h+='<section class="hs-sec"><h3>晨操・試閘・獸醫・配備</h3><dl class="hs-kv">'
+    +kv.map(function(it){return '<dt>'+it[0]+'</dt><dd'+(it[2]?' class="bad"':'')+'>'+it[1]+'</dd>';}).join("")
+    +'</dl></section>';
+
+  /* 7. 覆盤 */
+  var rd=raceDeepIntel(raceNo),pr=rd&&rd.post_race,rev=pr&&pr.reviews&&(pr.reviews[String(no)]||pr.reviews[no]);
+  if(rev){
+    var pos=(rev.running_pos||[]);
+    h+='<section class="hs-sec"><h3>今仗覆盤<small>'+(rev.running_style?esc(rev.running_style):'')+'</small></h3>'
+      +(pos.length?'<div class="hs-pos" aria-label="沿途走位">'+pos.map(function(x,i){return (i?'<span class="ar">→</span>':'')+'<span class="pp mono'+(i===pos.length-1?' fin':'')+'">'+esc(x)+'</span>';}).join("")+'</div>':'')
+      +'<div class="hs-metrics">'
+      +'<div><b class="mono">第 '+esc(rev.finish_pos||"—")+' 名</b><span>名次</span></div>'
+      +'<div><b class="mono">'+(rev.finish_pos===1?'勝出':(rev.margin_raw?esc(rev.margin_raw)+' 馬位':'—'))+'</b><span>'+(rev.finish_pos===1?'頭馬':'落後頭馬')+'</span></div>'
+      +'<div><b class="mono">'+(rev.final_400m!=null?Number(rev.final_400m).toFixed(2)+'秒':'—')+'</b><span>末段 400 米'+(rev.final_400m_rank?'（第 '+rev.final_400m_rank+' 快）':'')+'</span></div>'
+      +'</div>'
+      +'<p>'+esc(rev.diagnosis_zh||"")+'</p>'
+      +(rev.blackbook_tag?'<p class="muted" style="margin-top:6px">記憶庫標記：<b>'+esc(rev.blackbook_tag)+'</b>（下仗出賽時自動納入評估）</p>':'')
+      +(rev.incident_text?'<details class="hs-fold" style="margin-top:8px"><summary>競賽事件報告</summary><p class="muted" style="padding-bottom:12px">'+esc(rev.incident_text)+'</p></details>':'')
+      +'</section>';
+  }else if(d&&(d.last_incident||d.formline)){
+    h+='<section class="hs-sec"><h3>上仗回顧</h3><dl class="hs-kv">'
+      +(d.last_incident?'<dt>競賽事件</dt><dd>'+esc(d.last_incident)+'</dd>':'')
+      +(d.formline?'<dt>同場對壘</dt><dd>'+esc(d.formline)+'</dd>':'')
+      +'</dl></section>';
+  }
+
+  /* 8. 完整拆解（摺疊） */
+  h+='<details class="hs-fold"><summary>完整模型拆解</summary>'
+    +modelExplainHtml(race,r,rows)
+    +paceDetailHtml(raceNo,r)
+    +factorDetailHtml(raceNo,r)
+    +'</details>';
+  h+='<div class="hs-actions"><button type="button" data-deep="'+no+'">在「拆解」頁查看</button></div>';
+  return h;
+}
+function renderSheet(keepScroll){
+  var body=document.getElementById("sheetBody");
+  if(!body||SHEET.no==null)return;
+  var m=MODEL[state.raceNo];
+  var list=(isProEvalActive(state.raceNo)&&m.byPro)?m.byPro:m.byModel;
+  SHEET.order=list.map(function(r){return r.no;});
+  var st=body.scrollTop;
+  body.innerHTML=horseSheetHtml(state.raceNo,SHEET.no);
+  if(keepScroll)body.scrollTop=st;else body.scrollTop=0;
+  var i=SHEET.order.indexOf(SHEET.no);
+  document.getElementById("sheetPrev").disabled=i<=0;
+  document.getElementById("sheetNext").disabled=i<0||i>=SHEET.order.length-1;
+  document.getElementById("sheetTitle").textContent="第 "+state.raceNo+" 場 · 排名第 "+(i+1)+" 位";
+  Array.prototype.forEach.call(body.querySelectorAll("[data-deep]"),function(btn){
+    btn.addEventListener("click",function(){
+      var no=+btn.getAttribute("data-deep");closeHorseSheet(true);
+      state.selectedNo=no;state.tab="detail";renderRace();scrollToBar();
+    });
+  });
+}
+function openHorseSheet(no,opener){
+  SHEET.no=no;SHEET.opener=opener||document.activeElement;
+  var sh=document.getElementById("horseSheet"),bd=document.getElementById("sheetBackdrop");
+  sh.hidden=false;bd.hidden=false;
+  renderSheet(false);
+  document.body.classList.add("sheet-open");
+  requestAnimationFrame(function(){sh.classList.add("show");bd.classList.add("show");});
+  setTimeout(function(){var x=document.getElementById("sheetClose");if(x)x.focus({preventScroll:true});},60);
+}
+function closeHorseSheet(noRestore){
+  var sh=document.getElementById("horseSheet"),bd=document.getElementById("sheetBackdrop");
+  if(!sh||SHEET.no==null)return;
+  SHEET.no=null;
+  sh.classList.remove("show");bd.classList.remove("show");
+  sh.style.transform="";
+  document.body.classList.remove("sheet-open");
+  setTimeout(function(){if(SHEET.no==null){sh.hidden=true;bd.hidden=true;}},280);
+  if(!noRestore&&SHEET.opener&&document.body.contains(SHEET.opener))SHEET.opener.focus({preventScroll:true});
+}
+function stepHorseSheet(dir){
+  var i=SHEET.order.indexOf(SHEET.no),j=i+dir;
+  if(j<0||j>=SHEET.order.length)return;
+  SHEET.no=SHEET.order[j];renderSheet(false);
+}
+(function bindSheet(){
+  document.getElementById("sheetClose").addEventListener("click",function(){closeHorseSheet();});
+  document.getElementById("sheetBackdrop").addEventListener("click",function(){closeHorseSheet();});
+  document.getElementById("sheetPrev").addEventListener("click",function(){stepHorseSheet(-1);});
+  document.getElementById("sheetNext").addEventListener("click",function(){stepHorseSheet(1);});
+  document.getElementById("sheetCmp").addEventListener("click",function(){
+    var no=SHEET.no,m=MODEL[state.raceNo];
+    var list=(isProEvalActive(state.raceNo)&&m.byPro)?m.byPro:m.byModel;
+    var a=state.cmpA||list[0].no;
+    if(a===no)a=(list[0].no===no?list[1].no:list[0].no);
+    state.cmpA=a;state.cmpB=no;state.tab="focus";
+    closeHorseSheet(true);renderRace();
+    var sm=Array.prototype.filter.call(document.querySelectorAll("#raceView details.fold > summary"),function(s){return s.textContent.indexOf("雙駒實力對比")>=0;})[0];
+    if(sm){sm.parentNode.open=true;sm.scrollIntoView({behavior:"smooth",block:"start"});}
+  });
+  document.addEventListener("keydown",function(e){
+    if(SHEET.no==null)return;
+    if(e.key==="Escape"){closeHorseSheet();}
+    else if(e.key==="ArrowRight"&&!/INPUT|SELECT|TEXTAREA/.test((e.target&&e.target.tagName)||""))stepHorseSheet(1);
+    else if(e.key==="ArrowLeft"&&!/INPUT|SELECT|TEXTAREA/.test((e.target&&e.target.tagName)||""))stepHorseSheet(-1);
+    else if(e.key==="Tab"){
+      var sh=document.getElementById("horseSheet");
+      var f=Array.prototype.filter.call(sh.querySelectorAll("button,summary,select,a[href]"),function(el){return !el.disabled&&el.offsetParent!==null;});
+      if(!f.length)return;
+      if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}
+      else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}
+    }
+  });
+  /* 向下輕掃關閉（流動裝置） */
+  var sh=document.getElementById("horseSheet"),y0=null,dy=0;
+  function startDrag(e){if(window.innerWidth>=900)return;y0=e.touches[0].clientY;dy=0;sh.style.transition="none";}
+  function moveDrag(e){if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform="translateY("+dy+"px)";}
+  function endDrag(){if(y0==null)return;sh.style.transition="";y0=null;if(dy>90)closeHorseSheet();else sh.style.transform="";}
+  [document.querySelector(".sheet-grab"),document.querySelector(".sheet-head")].forEach(function(el){
+    if(!el)return;
+    el.addEventListener("touchstart",startDrag,{passive:true});
+    el.addEventListener("touchmove",moveDrag,{passive:true});
+    el.addEventListener("touchend",endDrag);
+  });
+  /* 事件委派：關注星號、開啟詳情 */
+  document.addEventListener("click",function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    var fb=t.closest("[data-fav]");
+    if(fb){
+      e.preventDefault();e.stopPropagation();
+      toggleFav(fb.getAttribute("data-fav"));
+      renderPicker();renderRace();
+      if(SHEET.no!=null)renderSheet(true);
+      return;
+    }
+    var sb=t.closest("[data-sheet]");
+    if(sb){
+      e.preventDefault();
+      var rn=+(sb.getAttribute("data-sheet-race")||state.raceNo);
+      if(rn!==state.raceNo){
+        state.userPickedRace=true;state.raceNo=rn;state.openNo=null;state.showOneClick=false;state.showOddsEditor=false;
+        state.selectedNo=null;state.query="";state.cmpA=null;state.cmpB=null;
+        renderPicker();renderRace();
+      }
+      openHorseSheet(+sb.getAttribute("data-sheet"),sb);
+    }
+  },true);
+})();
 renderOverview();
 renderPicker();
 renderReviewPanel();
