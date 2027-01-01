@@ -7,7 +7,7 @@
 <meta name="description" content="一分鐘睇明一場賽馬。1月1日沙田日賽11場：機率排名第1–3位、賠率動向同九種玩法統計模擬。" />
 <link rel="icon" href="data:," />
 <meta name="referrer" content="no-referrer" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://api.github.com https://raw.githubusercontent.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'" />
 <title>香港賽馬量化分析 — 一分鐘睇明一場</title>
 <style>
   :root{
@@ -484,6 +484,14 @@
   .lo-clr{min-width:32px;min-height:36px;padding:0;border:1px solid var(--border-soft);border-radius:9px;background:#fff;color:var(--dim);font-size:14px;font-weight:900;cursor:pointer}
   .lo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
   .lo-msg{font-size:13px;color:#b3402e;font-weight:700;margin:6px 0 0}
+  .live-odds-box.synced{background:#f2faf5;border-color:rgba(46,125,79,.45)}
+  .live-odds-box.active{background:#fff8eb;border-color:#b08a3e}
+  .lo-badge.live{background:var(--emerald);display:inline-flex;align-items:center;gap:6px}
+  .lo-dot{width:7px;height:7px;border-radius:999px;background:#86efac;display:inline-block;animation:loPulse 1.8s infinite}
+  @keyframes loPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+  .lo-btn.sync{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+  .lo-btn.sync:disabled{opacity:.6;cursor:wait}
+  .lo-btn.auto-on{background:#e8f6ee;color:var(--emerald);border-color:rgba(46,125,79,.45)}
 </style>
 </head>
 <body>
@@ -1221,15 +1229,31 @@ function pickDetailHtml(raceNo,r){
     +'</div></details>';
 }
 var state={tab:"focus",raceNo:1,betType:"quinella",showOneClick:false,showOddsEditor:false,openNo:null,selectedNo:null,query:"",cmpA:null,cmpB:null};
+var MEETING_META={"date":"2027-01-01","venue":"ST"};
+var LIVE_ODDS_API="https://api.github.com/repos/tsangapikey1-lab/hkjc-live/contents/live_odds.json?ref=live-odds";
+var LIVE_ODDS_RAW="https://raw.githubusercontent.com/tsangapikey1-lab/hkjc-live/live-odds/live_odds.json";
+var LIVE_POLL_MS=45000;
+var LIVE_SYNC={enabled:true,status:"idle",updatedAt:"",etag:"",races:{},currentRace:null,timer:null,busy:false,lastErr:"",source:""};
 var LIVE_OVERRIDES={};
 var MODEL={};
+function syncedOddsForRace(raceNo){
+  var entry=LIVE_SYNC.races&&LIVE_SYNC.races[String(raceNo)];
+  return entry&&entry.odds?entry.odds:null;
+}
 function effectiveRaceFor(race){
+  var synced=syncedOddsForRace(race.raceNo);
   var ov=LIVE_OVERRIDES[race.raceNo];
-  if(!ov||!Object.keys(ov).length)return race;
+  var hasSync=synced&&Object.keys(synced).length>0;
+  var hasOv=ov&&Object.keys(ov).length>0;
+  if(!hasSync&&!hasOv)return race;
   var clone={};for(var k in race)clone[k]=race[k];
   clone.runners=race.runners.map(function(r){
     var nr={};for(var rk in r)nr[rk]=r[rk];
-    if(ov[r.no]!=null&&ov[r.no]>1)nr.odds=ov[r.no];
+    if(hasSync){
+      var sv=synced[String(r.no)];
+      if(sv!=null&&sv>1)nr.odds=sv;
+    }
+    if(hasOv&&ov[r.no]!=null&&ov[r.no]>1)nr.odds=ov[r.no];
     return nr;
   });
   return clone;
@@ -1250,53 +1274,182 @@ function recomputeRaceModel(raceNo){
   renderOverview();
   renderRace();
 }
+function decodeB64Json(b64){
+  var bin=atob(String(b64||"").replace(/\s+/g,""));
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var txt=typeof TextDecoder!=="undefined"?new TextDecoder("utf-8").decode(bytes):bin;
+  return JSON.parse(txt);
+}
+function refreshSyncUi(){
+  if(!state.showOddsEditor){renderOverview();renderRace();return;}
+  var st=document.getElementById("loSyncText");
+  if(st&&LIVE_SYNC.updatedAt)st.textContent="已自動同步馬會賠率至 "+LIVE_SYNC.updatedAt+"（關閉輸入框後更新畫面）";
+}
+function applyLiveSyncPayload(payload,source){
+  if(!payload||!payload.races)return false;
+  if(MEETING_META&&MEETING_META.date&&payload.date&&payload.date!==MEETING_META.date){
+    LIVE_SYNC.status="mismatch";LIVE_SYNC.lastErr="";refreshSyncUi();return false;
+  }
+  if(MEETING_META&&MEETING_META.venue&&payload.venue&&payload.venue!==MEETING_META.venue){
+    LIVE_SYNC.status="mismatch";LIVE_SYNC.lastErr="";refreshSyncUi();return false;
+  }
+  LIVE_SYNC.races=payload.races||{};
+  LIVE_SYNC.updatedAt=payload.updated_hhmmss||"";
+  LIVE_SYNC.currentRace=payload.current_race||null;
+  LIVE_SYNC.status="live";
+  LIVE_SYNC.source=source||"";
+  LIVE_SYNC.lastErr="";
+  RACES.forEach(buildRaceModel);
+  refreshSyncUi();
+  return true;
+}
+function fetchLiveOdds(isManual){
+  if(LIVE_SYNC.busy||typeof fetch!=="function")return Promise.resolve(false);
+  LIVE_SYNC.busy=true;
+  if(isManual||LIVE_SYNC.status==="idle"){
+    LIVE_SYNC.status="loading";
+    var sb=document.getElementById("loSyncNowBtn");
+    if(sb){sb.disabled=true;sb.textContent="同步中…";}
+  }
+  var headers={};
+  if(LIVE_SYNC.etag)headers["If-None-Match"]=LIVE_SYNC.etag;
+  function tryRaw(){
+    var bust=Math.floor(Date.now()/30000);
+    return fetch(LIVE_ODDS_RAW+"?t="+bust,{cache:"no-cache"}).then(function(r2){
+      if(!r2.ok)throw new Error("raw_"+r2.status);
+      return r2.json();
+    }).then(function(obj){
+      return applyLiveSyncPayload(obj,"raw");
+    });
+  }
+  return fetch(LIVE_ODDS_API,{cache:"no-cache",headers:headers}).then(function(resp){
+    if(resp.status===304){
+      LIVE_SYNC.status="live";LIVE_SYNC.lastErr="";
+      refreshSyncUi();
+      return true;
+    }
+    if(resp.ok){
+      var et=resp.headers.get("ETag");
+      if(et)LIVE_SYNC.etag=et;
+      return resp.json().then(function(d){
+        var obj=decodeB64Json(d.content);
+        return applyLiveSyncPayload(obj,"api");
+      });
+    }
+    return tryRaw();
+  }).catch(function(){
+    return tryRaw();
+  }).catch(function(){
+    if(LIVE_SYNC.status==="loading")LIVE_SYNC.status=Object.keys(LIVE_SYNC.races).length?"live":"offline";
+    if(isManual)LIVE_SYNC.lastErr="暫時連唔到最新賠率源，請幾秒後再試。";
+    refreshSyncUi();
+    return false;
+  }).then(function(res){
+    LIVE_SYNC.busy=false;
+    var sb=document.getElementById("loSyncNowBtn");
+    if(sb){sb.disabled=false;sb.textContent="立即同步";}
+    return res;
+  });
+}
+function startLiveOddsSync(){
+  if(typeof fetch!=="function")return;
+  var proto=window.location&&window.location.protocol||"";
+  if(proto==="http:"||proto==="https:"){
+    fetchLiveOdds(false);
+    if(LIVE_SYNC.timer)clearInterval(LIVE_SYNC.timer);
+    LIVE_SYNC.timer=setInterval(function(){
+      if(LIVE_SYNC.enabled&&!document.hidden&&!state.showOddsEditor)fetchLiveOdds(false);
+    },LIVE_POLL_MS);
+    document.addEventListener("visibilitychange",function(){
+      if(!document.hidden&&LIVE_SYNC.enabled&&!state.showOddsEditor)fetchLiveOdds(false);
+    });
+  }
+}
 function liveOddsBoxHtml(raceNo){
   var m=MODEL[raceNo],orig=m.origRace||m.race;
+  var synced=syncedOddsForRace(raceNo)||{};
   var ov=LIVE_OVERRIDES[raceNo]||{};
-  var changedNos=Object.keys(ov).map(Number).sort(function(a,b){return a-b;});
-  var active=changedNos.length>0;
+  var manualNos=Object.keys(ov).map(Number).sort(function(a,b){return a-b;});
+  var hasManual=manualNos.length>0;
+  var isLive=LIVE_SYNC.status==="live"&&Object.keys(synced).length>0;
   var byNo={};orig.runners.forEach(function(r){byNo[r.no]=r;});
-  var chips=changedNos.map(function(no){
-    var r=byNo[no];if(!r)return "";
-    var o0=r.odds,o1=ov[no];
-    var cls=o0!=null?(o1<o0?"drop":o1>o0?"drift":""):"";
-    var arr=o0!=null?(o1<o0?"↓":o1>o0?"↑":""):"";
-    return '<span class="lo-chip '+cls+' mono">#'+no+' '+esc(r.horseZh)+' '
-      +(o0!=null?o0.toFixed(1)+'→':'')+o1.toFixed(1)+arr+'</span>';
-  }).join("");
-  var out='<section class="live-odds-box'+(active?' active':'')+'" id="liveOddsBox" aria-label="臨場改賠率即算">'
+  var chips="";
+  if(hasManual){
+    chips=manualNos.map(function(no){
+      var r=byNo[no];if(!r)return "";
+      var o0=synced[String(no)]!=null?synced[String(no)]:r.odds,o1=ov[no];
+      var cls=o0!=null?(o1<o0?"drop":o1>o0?"drift":""):"";
+      var arr=o0!=null?(o1<o0?"↓":o1>o0?"↑":""):"";
+      return '<span class="lo-chip '+cls+' mono">#'+no+' '+esc(r.horseZh)+' '
+        +(o0!=null?o0.toFixed(1)+'→':'')+o1.toFixed(1)+arr+'</span>';
+    }).join("");
+  }else if(isLive){
+    var movers=orig.runners.map(function(r){
+      var o0=r.odds,o1=synced[String(r.no)];
+      if(o0==null||o1==null||Math.abs(o1-o0)<0.05)return null;
+      return {r:r,o0:o0,o1:o1,rel:Math.abs(o1-o0)/Math.max(o0,1)};
+    }).filter(Boolean).sort(function(a,b){return b.rel-a.rel;}).slice(0,6);
+    chips=movers.map(function(mv){
+      var cls=mv.o1<mv.o0?"drop":"drift";
+      var arr=mv.o1<mv.o0?"↓":"↑";
+      return '<span class="lo-chip '+cls+' mono">#'+mv.r.no+' '+esc(mv.r.horseZh)+' '
+        +mv.o0.toFixed(1)+'→'+mv.o1.toFixed(1)+arr+'</span>';
+    }).join("");
+  }
+  var boxCls="live-odds-box"+(hasManual?" active":(isLive?" synced":""));
+  var badgeHtml,statusTxt;
+  if(hasManual){
+    badgeHtml='<span class="lo-badge">人手重算中</span>';
+    statusTxt='已手改 '+manualNos.length+' 匹賠率'+(LIVE_SYNC.updatedAt?'（底層已同步馬會 '+LIVE_SYNC.updatedAt+'）':'')+'，勝率同 9 種玩法已即時重算（唔影響帳本）';
+  }else if(LIVE_SYNC.status==="loading"&&!isLive){
+    badgeHtml='<span class="lo-badge live"><i class="lo-dot" aria-hidden="true"></i>同步中…</span>';
+    statusTxt='正在自動同步馬會最新賠率…';
+  }else if(isLive){
+    badgeHtml='<span class="lo-badge live">'+(LIVE_SYNC.enabled?'<i class="lo-dot" aria-hidden="true"></i>自動追馬會賠率':'已同步馬會賠率')+'</span>';
+    statusTxt='已同步馬會賠率至 '+LIVE_SYNC.updatedAt+(LIVE_SYNC.enabled?'（每 45 秒自動更新，全場勝率同 9 種玩法已即時重算）':'（自動更新已暫停）');
+  }else if(LIVE_SYNC.status==="mismatch"){
+    badgeHtml='<span class="lo-badge">封存賽日</span>';
+    statusTxt='呢頁係過往賽日資料，沿用頁面內建賠率（亦可用人手微調試算）';
+  }else{
+    badgeHtml='<span class="lo-badge">自動追賠率</span>';
+    statusTxt=LIVE_SYNC.lastErr||'撳「立即同步」自動跟馬會最新賠率重算，唔使人手輸入';
+  }
+  var out='<section class="'+boxCls+'" id="liveOddsBox" aria-label="馬會臨場賠率同步">'
     +'<div class="lo-bar"><div class="lo-status">'
-    +'<span class="lo-badge">'+(active?'臨場重算中':'臨場工具')+'</span>'
-    +'<span>'+(active?('已改 '+changedNos.length+' 匹賠率，勝率同 9 種玩法已即時重算（只限本機預覽，唔影響帳本）'):'開跑前見到馬會 App 落飛／回飛？改賠率即刻重算')+'</span>'
+    +badgeHtml
+    +'<span id="loSyncText">'+esc(statusTxt)+'</span>'
     +'</div><div class="lo-btns">'
-    +'<button type="button" class="lo-btn'+(state.showOddsEditor?'':' primary')+'" id="loToggleBtn">'
-    +(state.showOddsEditor?'收起輸入框':(active?'再改賠率':'臨場改賠率即算'))+'</button>'
-    +(active?'<button type="button" class="lo-btn reset" id="loResetTopBtn">還原同步賠率</button>':'')
+    +'<button type="button" class="lo-btn sync" id="loSyncNowBtn"'+(LIVE_SYNC.busy?' disabled':'')+'>'+(LIVE_SYNC.busy?'同步中…':'立即同步')+'</button>'
+    +'<button type="button" class="lo-btn'+(LIVE_SYNC.enabled?' auto-on':'')+'" id="loAutoBtn">'+(LIVE_SYNC.enabled?'自動追：開':'自動追：關')+'</button>'
+    +'<button type="button" class="lo-btn" id="loToggleBtn">'+(state.showOddsEditor?'收起輸入框':'人手改賠率')+'</button>'
+    +(hasManual?'<button type="button" class="lo-btn reset" id="loResetTopBtn">還原同步賠率</button>':'')
     +'</div></div>';
-  if(active)out+='<div class="lo-chips">'+chips+'</div>';
+  if(chips)out+='<div class="lo-chips">'+chips+'</div>';
   if(state.showOddsEditor){
     var ordered=orig.runners.slice().sort(function(a,b){return a.no-b.no;});
     out+='<div class="lo-drawer">'
-      +'<p class="lo-help">淨係改有變動嘅馬就得（留空或按 ✕ 代表沿用同步賠率；賠率須大於 1.0）。改完撳「套用並即時重算」，0.01 秒更新全場勝率同 9 種玩法。</p>'
+      +'<p class="lo-help">系統會自動跟馬會最新賠率；如果想自己試算落飛，淨係改想試嗰幾匹就得（留空或按 ✕ 代表沿用同步賠率；賠率須大於 1.0）。</p>'
       +'<div class="lo-actions" style="margin-top:0;margin-bottom:10px">'
       +'<button type="button" class="lo-btn primary" id="loApplyTopBtn">套用並即時重算</button>'
       +'<button type="button" class="lo-btn reset" id="loResetMidBtn">還原同步賠率</button>'
       +'</div>'
       +'<div class="lo-grid">'+ordered.map(function(r){
+        var baseOdds=synced[String(r.no)]!=null?synced[String(r.no)]:r.odds;
         var cur=ov[r.no];
-        var origTxt=r.odds!=null?r.odds.toFixed(1):"—";
+        var origTxt=baseOdds!=null?baseOdds.toFixed(1):"—";
         var dTxt="",dCls="";
-        if(cur!=null&&r.odds!=null&&Math.abs(cur-r.odds)>=0.05){
-          if(cur<r.odds){dTxt="↓落飛";dCls="drop";}
+        if(cur!=null&&baseOdds!=null&&Math.abs(cur-baseOdds)>=0.05){
+          if(cur<baseOdds){dTxt="↓落飛";dCls="drop";}
           else{dTxt="↑回飛";dCls="drift";}
         }
         return '<div class="lo-row'+(cur!=null?' changed':'')+'" data-lo-row="'+r.no+'">'
           +'<div class="lo-who">'+silk(r.no)+'<div><div class="lo-name">'+esc(r.horseZh)+'</div>'
-          +'<div class="lo-orig mono">同步 '+origTxt+' 倍</div></div></div>'
+          +'<div class="lo-orig mono">'+(isLive?'馬會 ':'同步 ')+origTxt+' 倍</div></div></div>'
           +'<div class="lo-ctrl">'
           +'<span class="lo-delta '+dCls+'" data-lo-delta="'+r.no+'">'+dTxt+'</span>'
           +'<input type="number" class="lo-inp mono" inputmode="decimal" step="0.1" min="1.1" max="999" '
-          +'data-lo-no="'+r.no+'" data-lo-orig="'+(r.odds!=null?r.odds:'')+'" '
+          +'data-lo-no="'+r.no+'" data-lo-orig="'+(baseOdds!=null?baseOdds:'')+'" '
           +'placeholder="'+origTxt+'" value="'+(cur!=null?cur:'')+'" aria-label="'+r.no+'號 '+esc(r.horseZh)+' 臨場賠率" />'
           +'<button type="button" class="lo-clr" data-lo-clr="'+r.no+'" title="還原同步賠率" aria-label="還原 '+r.no+'號賠率">✕</button>'
           +'</div></div>';
@@ -1310,6 +1463,14 @@ function liveOddsBoxHtml(raceNo){
   return out;
 }
 function bindLiveOddsEvents(raceNo){
+  var syncBtn=document.getElementById("loSyncNowBtn");
+  if(syncBtn)syncBtn.addEventListener("click",function(){fetchLiveOdds(true);});
+  var autoBtn=document.getElementById("loAutoBtn");
+  if(autoBtn)autoBtn.addEventListener("click",function(){
+    LIVE_SYNC.enabled=!LIVE_SYNC.enabled;
+    if(LIVE_SYNC.enabled){fetchLiveOdds(false);}
+    renderRace();
+  });
   var tog=document.getElementById("loToggleBtn");
   if(tog)tog.addEventListener("click",function(){state.showOddsEditor=!state.showOddsEditor;renderRace();});
   function doReset(){
@@ -2105,6 +2266,7 @@ function renderRace(){
 renderOverview();
 renderPicker();
 renderRace();
+startLiveOddsSync();
 </script>
 </body>
 </html>
