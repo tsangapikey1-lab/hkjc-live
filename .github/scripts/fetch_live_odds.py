@@ -249,6 +249,21 @@ def fetch_hkjc_race_dividends(
     return parse_hkjc_dividends_html(html_doc)
 
 
+def _dividends_complete(divs: list[dict[str, str]] | None, field_size: int = 0) -> bool:
+    """Return True once HKJC dividends contain all core pools (including First4/Quartet when field >= 4)."""
+    if not divs:
+        return False
+    pools = {str(d.get("pool") or "").strip() for d in divs}
+    core = {"獨贏", "位置", "連贏", "二重彩", "三重彩", "單T"}
+    if not core.issubset(pools):
+        return False
+    if field_size >= 4 and not {"四連環", "四重彩"}.issubset(pools):
+        return False
+    if field_size >= 7 and "位置Q" not in pools:
+        return False
+    return True
+
+
 IN_PLAY_OR_POST_STATUSES = DONE_STATUSES | {
     "CLOSED",
     "RUNNING",
@@ -330,6 +345,7 @@ def update_pre_off_entry(
     *,
     declared_nos: list[int],
     odds: dict[str, float],
+    place_odds: dict[str, float] | None = None,
     r_status: str,
     pool_status: str,
     sell_status: str,
@@ -338,7 +354,7 @@ def update_pre_off_entry(
     last_upd: str,
     now_hkt: datetime,
 ) -> dict[str, Any] | None:
-    """Maintain a race's pre-off ~1-minute WIN odds snapshot and lock before jump.
+    """Maintain a race's pre-off ~1-minute WIN+PLA odds snapshot and lock before jump.
 
     Updates continuously on every 45s poll ONLY while:
       - The race has not jumped/finished (`r_status` & `pool_status` active, no winner),
@@ -361,7 +377,12 @@ def update_pre_off_entry(
 
     if (not already_locked) and is_pre_race and is_selling and before_cutoff and complete_field:
         clean_odds = {str(h): round(float(odds[str(h)]), 2) for h in sorted(declared_nos)}
-        body = {
+        clean_pla = {
+            str(h): round(float(place_odds[str(h)]), 2)
+            for h in sorted(declared_nos)
+            if place_odds and str(h) in place_odds and float(place_odds[str(h)]) > 1.0
+        }
+        body: dict[str, Any] = {
             "odds": clean_odds,
             "captured_at_hkt": now_hkt.isoformat(timespec="seconds"),
             "captured_hhmm": now_hkt.strftime("%H:%M"),
@@ -371,6 +392,8 @@ def update_pre_off_entry(
             "minutes_before_post": mtp_val,
             "sell_status": sell_status.upper(),
         }
+        if clean_pla:
+            body["place_odds"] = clean_pla
         digest = hashlib.sha256(
             json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         ).hexdigest()
@@ -543,6 +566,7 @@ def fetch_today_snapshot(
             pre_off_cache.get(rno),
             declared_nos=declared_by_race.get(rno, []),
             odds=r_entry["odds"],
+            place_odds=r_entry.get("place_odds"),
             r_status=r_entry["status"],
             pool_status=pool_st,
             sell_status=sell_st,
@@ -555,15 +579,18 @@ def fetch_today_snapshot(
             pre_off_cache[rno] = updated_po
             r_entry["pre_off"] = updated_po
 
-    # Populate official single-race dividends for finished races (cached after first fetch)
+    # Populate official single-race dividends for finished races (retry until all core pools including First4/Quartet publish)
     for rno in sorted(finished_races):
         cached = dividends_cache.get(rno)
-        if cached:
+        field_sz = len(declared_by_race.get(rno, []))
+        if _dividends_complete(cached, field_sz):
             races_payload[str(rno)]["dividends"] = cached
             continue
+        if cached:
+            races_payload[str(rno)]["dividends"] = cached
         try:
             divs = fetch_hkjc_race_dividends(target_date, chosen_venue, rno)
-            if divs:
+            if divs and len(divs) >= len(cached or []):
                 dividends_cache[rno] = divs
                 races_payload[str(rno)]["dividends"] = divs
         except Exception as exc:

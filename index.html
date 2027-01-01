@@ -1056,8 +1056,9 @@ function modelForRace(race){
   });
 }
 /* 按第二名 0.88、第三名 0.73、第四名 0.62 推算頭四名次序分佈，聚合九種玩法。 */
-function betDistributions(rows){
-  var hs=rows.filter(function(r){return typeof r.pModel==="number"&&isFinite(r.pModel)&&r.pModel>0;});
+function betDistributions(rows,usePro){
+  function probVal(r){return (usePro&&typeof r.pPro==="number"&&isFinite(r.pPro)&&r.pPro>0)?r.pPro:r.pModel;}
+  var hs=rows.filter(function(r){var v=probVal(r);return typeof v==="number"&&isFinite(v)&&v>0;});
   var n=hs.length;
   var maps={};BET_TYPES.forEach(function(t){maps[t.id]={};});
   if(!n){
@@ -1065,8 +1066,8 @@ function betDistributions(rows){
     BET_TYPES.forEach(function(t){empty[t.id]=[];});
     return empty;
   }
-  var total=hs.reduce(function(s,r){return s+r.pModel;},0)||1;
-  var p=hs.map(function(r){return r.pModel/total;});
+  var total=hs.reduce(function(s,r){return s+probVal(r);},0)||1;
+  var p=hs.map(function(r){return probVal(r)/total;});
   var placePlaces=n>=7?3:(n>=4?2:0);
   var qpAvail=n>=7;
   function add(type,idx,prob){
@@ -1166,12 +1167,14 @@ function reasonFor(raceNo,r,rows){
 }
 /* 狀態／優點／缺點。 */
 function horseProfile(r,rows,raceNo){
-  var ranked=rows.slice().sort(function(a,b){return b.pModel-a.pModel;});
+  var pOf=function(x){return typeof activeProbFor==="function"?activeProbFor(raceNo,x):x.pModel;};
+  var ranked=rows.slice().sort(function(a,b){return (pOf(b)-pOf(a))||(a.no-b.no);});
   var rank=ranked.findIndex(function(x){return x.no===r.no;})+1;
+  var curP=pOf(r);
   var status=r.odds!=null
-    ?"勝率排名第 "+rank+" 位，估計勝率 "+pct(r.pModel)+"；賠率 "+r.odds.toFixed(1)
+    ?"勝率排名第 "+rank+" 位，估計勝率 "+pct(curP)+"；賠率 "+r.odds.toFixed(1)
       +"，市場推算勝率約 "+pct(r.pMarket)+"。"
-     :"勝率排名第 "+rank+" 位，估計勝率 "+pct(r.pModel)+"。";
+     :"勝率排名第 "+rank+" 位，估計勝率 "+pct(curP)+"。";
   var pros=[],cons=[];
   if(r.odds!=null){
     if(r.odds<=6)pros.push("熱門：賠率 "+r.odds.toFixed(1)+"，獲市場看好");
@@ -2020,6 +2023,9 @@ function effectiveRaceFor(race){
   var fr=RACE_FREEZES&&RACE_FREEZES[String(race.raceNo)];
   var po=preOffForRace(race.raceNo);
   var synced=syncedOddsForRace(race.raceNo);
+  var liveEntry=LIVE_SYNC&&LIVE_SYNC.races&&LIVE_SYNC.races[String(race.raceNo)];
+  var liveScr=(!res&&!(po&&po.locked)&&liveEntry&&Array.isArray(liveEntry.scratched)&&liveEntry.scratched.length)
+    ?liveEntry.scratched.map(function(x){return +x;}):[];
   var ov=LIVE_OVERRIDES[race.raceNo];
   var hasOv=ov&&Object.keys(ov).length>0;
   var frOdds={},hasFr=false;
@@ -2032,9 +2038,12 @@ function effectiveRaceFor(race){
     });
   }
   var hasSync=!res&&!(po&&po.locked)&&synced&&Object.keys(synced).length>0;
-  if(!hasFr&&!hasSync&&!hasOv)return race;
+  if(!hasFr&&!hasSync&&!hasOv&&!liveScr.length)return race;
   var clone={};for(var k in race)clone[k]=race[k];
-  clone.runners=race.runners.map(function(r){
+  var baseRunners=liveScr.length
+    ?race.runners.filter(function(r){return liveScr.indexOf(+r.no)<0;})
+    :race.runners;
+  clone.runners=baseRunners.map(function(r){
     var nr={};for(var rk in r)nr[rk]=r[rk];
     if(hasFr&&frOdds[r.no]!=null)nr.odds=frOdds[r.no];
     if(hasSync){
@@ -2052,7 +2061,7 @@ function buildRaceModel(race){
   var byModel=rows.slice().sort(function(a,b){return b.pModel-a.pModel;});
   var byPro=applyProScoresToModel(race.raceNo,rows,byModel);
   /* 彩池組合分佈採延遲計算：切換至該場「玩法」分頁時方行運算並快取重用。 */
-  MODEL[race.raceNo]={race:eff,origRace:race,rows:rows,dist:null,
+  MODEL[race.raceNo]={race:eff,origRace:race,rows:rows,dist:null,distV2:null,distPro:null,
     hasOdds:rows.some(function(r){return r.odds!=null;}),
     byModel:byModel,byPro:byPro};
 }
@@ -2089,6 +2098,7 @@ function refreshSyncUi(){
   if(!state.showOddsEditor){
     autoPickUpcomingRace();
     renderOverview();renderPicker();renderReviewPanel();renderRace();
+    if(typeof SHEET!=="undefined"&&SHEET.no!=null)renderSheet(true);
     return;
   }
   var st=document.getElementById("loSyncText");
@@ -2359,8 +2369,15 @@ function bindLiveOddsEvents(raceNo){
   });
 }
 function distFor(m){
-  if(!m.dist)m.dist=betDistributions(m.rows);
-  return m.dist;
+  var usePro=!!(m&&m.race&&isProEvalActive(m.race.raceNo));
+  if(usePro){
+    if(!m.distPro)m.distPro=betDistributions(m.rows,true);
+    m.dist=m.distPro;
+    return m.distPro;
+  }
+  if(!m.distV2)m.distV2=betDistributions(m.rows,false);
+  m.dist=m.distV2;
+  return m.distV2;
 }
 
 function comboHorsesHtml(horses,ordered){
@@ -2369,11 +2386,12 @@ function comboHorsesHtml(horses,ordered){
   }).join('<span class="sep">'+(ordered?"→":"+")+'</span>');
 }
 
-function gapText(r){
+function gapText(r,raceNo){
   if(r.pMarket==null)return null;
-  var ppv=(r.pModel-r.pMarket)*100;
+  var curP=(raceNo!=null&&typeof activeProbFor==="function")?activeProbFor(raceNo,r):r.pModel;
+  var ppv=(curP-r.pMarket)*100;
   if(Math.abs(ppv)<0.05)return "與市場相若";
-  return ppv>0?"較市場高估 "+ppv.toFixed(1)+" 個百分點":"較市場低估 "+Math.abs(ppv).toFixed(1)+" 個百分點";
+  return ppv>0?"較市場看高 "+ppv.toFixed(1)+" 個百分點":"較市場看低 "+Math.abs(ppv).toFixed(1)+" 個百分點";
 }
 function ppText(v){return (v>=0?"+":"")+(v*100).toFixed(1)+"pp";}
 /* 步速分布：按跑法分組（近仗早段走位）。 */
@@ -2389,7 +2407,7 @@ function paceDistHtml(race,rows){
   var counted=groups.reduce(function(sum,g){return sum+g.horses.length;},0);
   var pr=PACE_RACES[race.raceNo];
   return '<div class="sub-card"><h4>步速分布</h4>'
-    +'<p class="hint">步速判斷：<strong>'+paceLabel(race.raceNo)+'</strong>（前領／跟前共 '+front+' 匹）。'+pr.line+'</p>'
+    +'<p class="hint">步速判斷：<strong>'+(paceLabel(race.raceNo)||"一般")+'</strong>（前領／跟前共 '+front+' 匹）。'+(pr&&pr.line?pr.line:"")+'</p>'
     +'<div class="pace-dist">'+groups.map(function(g){
         return '<div class="pace-row"><span class="pl">'+g.style+'</span>'
           +'<span class="track" aria-hidden="true"><i style="width:'+Math.max(4,(g.horses.length/Math.max(1,counted))*100)+'%;background:'+colors[g.style]+'"></i></span>'
@@ -2454,13 +2472,14 @@ function oddsChartHtml(race,rows){
 }
 /* 模型解釋：各因素近似貢獻（百分點）。 */
 function modelExplainHtml(race,r,rows){
+  var curP=activeProbFor(race.raceNo,r);
   var approx=r.pModel*(1-r.pModel);
   var parts=[
     ["評分／負磅（讓磅關係）",(r.parts.rating+r.parts.weight)*approx],
     ["騎師今季勝率",r.parts.jockey*approx],
     ["練馬師今季勝率",r.parts.trainer*approx]
   ];
-  var gap=gapText(r);
+  var gap=gapText(r,race.raceNo);
   var f=factorFor(race.raceNo,r.no);
   var formHtml="";
   if(f&&f.form&&f.form!=="-"){
@@ -2481,8 +2500,8 @@ function modelExplainHtml(race,r,rows){
   return '<div class="sub-card"><h4>模型解釋 · '+r.no+' 號 '+esc(r.horseZh)+'</h4>'
     +'<p class="hint">'
     +(r.odds!=null?'賠率 '+r.odds.toFixed(1)+'，市場推算勝率 '+pct(r.pMarket)+'；':'')
-    +'模型估計勝率 <strong>'+pct(r.pModel)+'</strong>'+(gap?'，'+gap:'')
-    +'。下方顯示各項因素對勝率之正負貢獻（百分點），綠色代表正面提升，紅色代表負面下調。</p>'
+    +'模型估計勝率 <strong>'+pct(curP)+'</strong>'+(gap?'，'+gap:'')
+    +'。下方顯示各項基準因素對勝率之正負貢獻（百分點），綠色代表正面提升，紅色代表負面下調。</p>'
     +'<p class="why-box"><strong>核心評估：</strong>'+esc(reasonFor(race.raceNo,r,rows))+'</p>'
     +'<div class="contrib">'+parts.map(function(pt){
         var v=pt[1],w=Math.min(50,Math.abs(v)*800);
@@ -2499,17 +2518,17 @@ function detailExtraHtml(race,r,rows){
   var ds=runnerDrawStat(race,r);
   var items=[];
   if(r.horseEn)items.push(["英文馬名",r.horseEn]);
-  items.push(["模型估計勝率",pct(r.pModel)]);
+  items.push(["模型估計勝率",pct(activeProbFor(race.raceNo,r))]);
   if(r.pMarket!=null)items.push(["市場推算勝率",pct(r.pMarket)]);
-  var gap=gapText(r);if(gap)items.push(["與市場差距",gap]);
+  var gap=gapText(r,race.raceNo);if(gap)items.push(["與市場差距",gap]);
   if(r.odds!=null)items.push(["獨贏賠率",r.odds.toFixed(1)+" 倍"]);
   if(pla!=null)items.push(["位置賠率",pla.toFixed(1)+" 倍"]);
   if(r.draw!=null)items.push(["檔位",r.draw+" 檔"+(ds?"（勝率 "+ds.win_pct.toFixed(1)+"%"+(ds.place_pct!=null?"・上名 "+ds.place_pct.toFixed(1)+"%":"")+"）":"")]);
   if(r.rating!=null)items.push(["評分",r.rating+" 分"]);
   if(r.weight!=null)items.push(["負磅",weightLabel(race.raceNo,r)]);
   if(r.horseWeight!=null)items.push(["排位體重",r.horseWeight+" 磅"]);
-  if(jStat)items.push(["騎師季績",r.jockey+" "+jStat[0]+" 戰 "+jStat[1]+" 冠（"+(jStat[1]/jStat[0]*100).toFixed(0)+"%）"]);
-  if(tStat)items.push(["練馬師季績",r.trainer+" "+tStat[0]+" 戰 "+tStat[1]+" 冠（"+(tStat[1]/tStat[0]*100).toFixed(0)+"%）"]);
+  if(jStat&&jStat[0]>0)items.push(["騎師季績",r.jockey+" "+jStat[0]+" 戰 "+jStat[1]+" 冠（"+(jStat[1]/jStat[0]*100).toFixed(0)+"%）"]);
+  if(tStat&&tStat[0]>0)items.push(["練馬師季績",r.trainer+" "+tStat[0]+" 戰 "+tStat[1]+" 冠（"+(tStat[1]/tStat[0]*100).toFixed(0)+"%）"]);
   var pace=paceFor(race.raceNo,r.no);
   if(pace)items.push(["步速跑法",pace.style+"（近 "+pace.n+" 仗）"]);
   return '<p class="why-box"><strong>評估依據：</strong>'+esc(reasonFor(race.raceNo,r,rows))+'</p>'
@@ -2886,21 +2905,22 @@ function renderReviewPanel(){
 }
 function renderOverview(){
   document.getElementById("overview").innerHTML=RACES.map(function(race){
-    var bm=MODEL[race.raceNo].byModel;
+    var m=MODEL[race.raceNo];
+    var bm=(isProEvalActive(race.raceNo)&&m.byPro)?m.byPro:m.byModel;
     var top=bm[0],rest=bm.slice(1,4);
-    var hasOdds=MODEL[race.raceNo].hasOdds;
-    var fav=hasOdds?MODEL[race.raceNo].rows.filter(function(r){return r.odds!=null;}).sort(function(a,b){return a.odds-b.odds;})[0]:null;
+    var hasOdds=m.hasOdds;
+    var fav=hasOdds?m.rows.filter(function(r){return r.odds!=null;}).sort(function(a,b){return a.odds-b.odds;})[0]:null;
     var rv=buildReviewData(race.raceNo);
     var resLine=rv&&rv.w1
       ?'<div class="ov-sub4" style="color:var(--accent);font-weight:800">已完場 · 冠 #'+rv.w1.no+' '+esc(rv.w1.name)+(rv.w1.sp!=null?' ('+rv.w1.sp.toFixed(1)+'倍)':'')+' · 頭 4 中 '+rv.hitsInTop4+' 匹</div>'
       :'';
     return '<button type="button" class="ov-card" data-race="'+race.raceNo+'" aria-label="查看第 '+race.raceNo+' 場">'
       +'<div class="ov-top"><span class="ov-race">'+esc(raceTitleText(race))+'</span><span class="ov-time mono">'+(rv?'已完場':race.postTime)+'</span></div>'
-      +'<div class="ov-meta">'+[race.cls,race.dist?race.dist+' 米':null,race.surface,race.runners.length+' 匹'].filter(Boolean).join(' · ')+'</div>'
-      +(function(){var cl=raceClarity(MODEL[race.raceNo].rows),pl=paceLabel(race.raceNo);return '<div class="ov-pace">'+(pl?'步速：'+pl+' · ':'')+'形勢：'+cl.label+'</div>';})()
-      +'<div class="ov-pick">第 1 位 <b>'+top.no+' 號 '+esc(top.horseZh)+'</b> <span class="ov-pct mono">'+pct(top.pModel)+'</span>'
+      +'<div class="ov-meta">'+[race.cls,race.dist?race.dist+' 米':null,race.surface,m.rows.length+' 匹'].filter(Boolean).join(' · ')+'</div>'
+      +(function(){var cl=raceClarity(m.rows),pl=paceLabel(race.raceNo);return '<div class="ov-pace">'+(pl?'步速：'+pl+' · ':'')+'形勢：'+cl.label+'</div>';})()
+      +'<div class="ov-pick">第 1 位 <b>'+top.no+' 號 '+esc(top.horseZh)+'</b> <span class="ov-pct mono">'+pct(activeProbFor(race.raceNo,top))+'</span>'
       +(top.odds!=null?' <span class="mono" style="color:var(--dim);font-size:12.5px">('+top.odds.toFixed(1)+'倍)</span>':'')
-      +'<div class="ov-sub4">'+rest.map(function(r,idx){return '第'+(idx+2)+'位 '+r.no+'號 '+esc(r.horseZh)+' '+pct(r.pModel);}).join(' · ')+'</div>'
+      +'<div class="ov-sub4">'+rest.map(function(r,idx){return '第'+(idx+2)+'位 '+r.no+'號 '+esc(r.horseZh)+' '+pct(activeProbFor(race.raceNo,r));}).join(' · ')+'</div>'
       +(resLine||(hasOdds&&fav&&fav.no!==top.no?'<div class="ov-sub4" style="color:var(--accent-bright);font-weight:700">市場大熱 '+fav.no+' 號 '+esc(fav.horseZh)+' · '+fav.odds.toFixed(1)+' 倍</div>':''))
       +'</div></button>';
   }).join("");
@@ -2934,7 +2954,7 @@ function renderPicker(){
   });
   var activeBtn=picker.querySelector('.race-btn[aria-pressed="true"]');
   if(activeBtn&&picker.scrollWidth>picker.clientWidth){
-    picker.scrollLeft=Math.max(0,activeBtn.offsetLeft-picker.clientWidth/2+activeBtn.clientWidth/2);
+    picker.scrollLeft=Math.max(0,activeBtn.offsetLeft-picker.clientWidth/2+activeBtn.offsetWidth/2);
   }
   if(focusRace&&document.activeElement===document.body){
     var fb=picker.querySelector('.race-btn[data-race="'+focusRace+'"]');
@@ -2960,7 +2980,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab-btn"),function(btn)
   btn.addEventListener("click",function(){
     state.tab=btn.getAttribute("data-tab");
     if(state.tab==="review")renderReviewPanel();
-    if(state.tab==="bet"&&(!MODEL[state.raceNo].dist||!document.querySelector(".combo")))renderRace();
+    if(state.tab==="bet"&&(!MODEL[state.raceNo][isProEvalActive(state.raceNo)?"distPro":"distV2"]||!document.querySelector(".combo")))renderRace();
     else applyTab();
     scrollToBar();
   });
@@ -3055,11 +3075,13 @@ function restoreUiState(ui){
 function compareHtml(race,rows,top3){
   var a=rows.filter(function(r){return r.no===state.cmpA;})[0]||top3[0];
   var b=rows.filter(function(r){return r.no===state.cmpB;})[0]||top3[1]||rows[1];
+  if(!a||!b)return "";
   if(a.no===b.no)b=rows.filter(function(r){return r.no!==a.no;})[0];
+  if(!b)return "";
   function options(sel){
     return rows.slice().sort(function(x,y){return x.no-y.no;}).map(function(r){
       return '<option value="'+r.no+'"'+(r.no===sel.no?" selected":"")+'>'
-        +r.no+' 號 '+esc(r.horseZh)+' · 估計勝率 '+pct(r.pModel)+'</option>';
+        +r.no+' 號 '+esc(r.horseZh)+' · 估計勝率 '+pct(activeProbFor(race.raceNo,r))+'</option>';
     }).join("");
   }
   function col(r){
@@ -3071,7 +3093,7 @@ function compareHtml(race,rows,top3){
     var gInfo=translateGear(r.gear||(f&&f.gear));
     var rawForm=(r.last6&&r.last6!=="-")?r.last6:((f&&f.form&&f.form!=="-")?f.form:null);
     var facts=[
-      ["估計勝率",pct(r.pModel)],
+      ["估計勝率",pct(activeProbFor(race.raceNo,r))],
       ["獨贏賠率",r.odds!=null?r.odds.toFixed(1)+" 倍":null],
       ["位置賠率",pla!=null?pla.toFixed(1)+" 倍":null],
       ["檔位",r.draw!=null?r.draw+" 檔":null],
@@ -3100,12 +3122,13 @@ function compareHtml(race,rows,top3){
       +'<h4>缺點</h4><ul>'+prof.cons.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+'</ul>'
       +'</div>';
   }
+  var pA=activeProbFor(race.raceNo,a),pB=activeProbFor(race.raceNo,b);
   var verdict;
-  if(Math.abs(a.pModel-b.pModel)<0.01){
-    verdict="兩駒勝算相當接近，估計勝率 "+pct(a.pModel)+" 對 "+pct(b.pModel)+"。";
+  if(Math.abs(pA-pB)<0.01){
+    verdict="兩駒勝算相當接近，估計勝率 "+pct(pA)+" 對 "+pct(pB)+"。";
   }else{
-    var hi=a.pModel>b.pModel?a:b,lo=a.pModel>b.pModel?b:a;
-    verdict="勝算較高賽駒："+hi.no+" 號 "+hi.horseZh+"，估計勝率 "+pct(hi.pModel)+" 對 "+pct(lo.pModel)+"。";
+    var hi=pA>pB?a:b,lo=pA>pB?b:a,pHi=pA>pB?pA:pB,pLo=pA>pB?pB:pA;
+    verdict="勝算較高賽駒："+hi.no+" 號 "+hi.horseZh+"，估計勝率 "+pct(pHi)+" 對 "+pct(pLo)+"。";
   }
   return '<details class="fold"><summary>雙駒實力對比（並排比較）</summary>'
     +'<section class="card" aria-label="雙駒實力對比">'
@@ -3335,7 +3358,7 @@ function renderRace(){
     +'<select class="select-horse" id="horseSelect">'
     +rows.slice().sort(function(a,b){return a.no-b.no;}).map(function(r){
         return '<option value="'+r.no+'"'+(r.no===selected.no?" selected":"")+'>'
-          +r.no+' 號 '+esc(r.horseZh)+'（'+esc(r.jockey)+'／'+esc(r.trainer)+'）· 勝率 '+pct(r.pModel)
+          +r.no+' 號 '+esc(r.horseZh)+'（'+esc(r.jockey)+'／'+esc(r.trainer)+'）· 勝率 '+pct(activeProbFor(race.raceNo,r))
           +(r.odds!=null?' · 賠率 '+r.odds.toFixed(1):'')+'</option>';
       }).join("")+'</select>'
     +paceDistHtml(race,rows)
@@ -3349,8 +3372,8 @@ function renderRace(){
     +'<input class="search-input" id="fieldSearch" type="search" aria-label="搜尋馬匹：可輸入馬名、騎師、練馬師或馬號" placeholder="搜尋馬名／騎師／練馬師／馬號" value="'+esc(state.query)+'" /></div>'
     +'<p class="hint">按估計勝率由高至低排列，點擊任何賽駒即可查看完整資料（近績、賠率走勢、晨操試閘、覆盤）；點擊 ☆ 可加入我的關注。 <span id="fieldCount"></span></p>'
     +'<p class="hint" id="fieldEmpty" style="display:none">找不到符合條件的賽駒，請嘗試其他關鍵字。</p>'
-    +'<div class="field">'+byModel.map(function(r,idx){
-        var prof=horseProfile(r,rows,race.raceNo);
+    +'<div class="field">'+activeList.map(function(r,idx){
+        var curP=activeProbFor(race.raceNo,r);
         var open=state.openNo===r.no;
         var mv=raceRes?"":oddsMovePillHtml(race.raceNo,r);
         var fpRunner=finishPillHtml(finMap[r.no]);
@@ -3362,7 +3385,7 @@ function renderRace(){
           +silk(r.no)
           +'<span class="runner-main"><span class="nm">'+esc(r.horseZh)+(fpRunner?' '+fpRunner:'')+'</span>'
           +'<span class="sub" style="display:block">'+[r.draw!=null?r.draw+" 檔":null,esc(r.jockey)+"／"+esc(r.trainer),r.rating!=null?r.rating+" 分":null,weightLabel(race.raceNo,r)].filter(Boolean).join(" · ")+'</span></span>'
-          +'<span class="runner-pct"><span class="lbl">勝率</span><span class="v mono">'+pct(r.pModel)+'</span>'
+          +'<span class="runner-pct"><span class="lbl">勝率</span><span class="v mono">'+pct(curP)+'</span>'
           +'<span class="rk mono"><span class="odds-chip">'+(r.odds!=null?r.odds.toFixed(1)+' 倍':'—')+'</span>'+(plaR!=null?' 位 '+plaR.toFixed(1):'')+mv+'</span></span>'
           +'<span class="chev" aria-hidden="true">›</span>'
           +'</button>'+favBtnHtml(r)+'</div>'
@@ -3370,7 +3393,7 @@ function renderRace(){
           +badgesHtml(race.raceNo,r,rows,"runner-tags")
           +paceBadgesHtml(race.raceNo,r)
           +factorBadgesHtml(race.raceNo,r)
-          +'<div class="bar" aria-hidden="true"><i style="width:'+Math.max(3,(r.pModel/maxP)*100)+'%"></i></div>'
+          +'<div class="bar" aria-hidden="true"><i style="width:'+Math.max(3,(curP/maxP)*100)+'%"></i></div>'
           +'</div>';
       }).join("")+'</div></section>';
 
@@ -3399,6 +3422,7 @@ function renderRace(){
   Array.prototype.forEach.call(document.querySelectorAll("[data-eval-mode]"),function(btn){
     btn.addEventListener("click",function(){
       state.evalMode=btn.getAttribute("data-eval-mode")||"pro";
+      renderOverview();
       renderRace();
     });
   });
@@ -3450,12 +3474,12 @@ function renderRace(){
     var head=["馬號","馬名","檔位","騎師","練馬師","負磅","評分","賠率","市場推算勝率","模型估計勝率","與市場差距(百分點)","步速跑法","近績名次","配備","休賽日數"];
     var lines=[head.map(cell).join(",")].concat(
       rows.slice().sort(function(a,b){return a.no-b.no;}).map(function(r){
-        var f=factorFor(race.raceNo,r.no),pace=paceFor(race.raceNo,r.no);
+        var f=factorFor(race.raceNo,r.no),pace=paceFor(race.raceNo,r.no),curP=activeProbFor(race.raceNo,r);
         return [r.no,r.horseZh,r.draw,r.jockey,r.trainer,r.weight,r.rating,
           r.odds!=null?r.odds.toFixed(1):"",
           r.pMarket!=null?(r.pMarket*100).toFixed(1)+"%":"",
-          (r.pModel*100).toFixed(1)+"%",
-          r.pMarket!=null?((r.pModel-r.pMarket)*100).toFixed(2):"",
+          (curP*100).toFixed(1)+"%",
+          r.pMarket!=null?((curP-r.pMarket)*100).toFixed(2):"",
           pace?pace.style:"",f&&f.form!=="-"?f.form:"",
           f&&f.gear!=="-"?f.gear:"",f?f.rest:""].map(cell).join(",");
       }));
@@ -3472,7 +3496,7 @@ function renderRace(){
       +top4.map(function(r,i){
           return medals2[i]+"："+r.no+" 號 "+r.horseZh
             +(r.odds!=null?" 賠率 "+r.odds.toFixed(1):"")
-            +" · 勝率 "+pct(r.pModel)+"（騎師 "+r.jockey+"）";
+            +" · 勝率 "+pct(activeProbFor(race.raceNo,r))+"（騎師 "+r.jockey+"）";
         }).join("\n")
       +(paceLabel(race.raceNo)?"\n步速判斷："+paceLabel(race.raceNo):"")
       +"\n所有概率均為統計估計，並不保證賽果；不設投注服務。18+";
@@ -3656,8 +3680,8 @@ function horseSheetHtml(raceNo,no){
   if(d&&d.conghua_return)kv.push(["從化回港",esc(d.conghua_return),false]);
   if(d&&d.new_trainer)kv.push(["轉投馬房",esc(d.new_trainer),false]);
   var jS=JOCKEY_STATS[r.jockey],tS=TRAINER_STATS[r.trainer];
-  if(jS)kv.push(["騎師季績",jS[0]+" 戰 "+jS[1]+" 冠（"+(jS[1]/jS[0]*100).toFixed(0)+"%）",false]);
-  if(tS)kv.push(["練馬師季績",tS[0]+" 戰 "+tS[1]+" 冠（"+(tS[1]/tS[0]*100).toFixed(0)+"%）",false]);
+  if(jS&&jS[0]>0)kv.push(["騎師季績",jS[0]+" 戰 "+jS[1]+" 冠（"+(jS[1]/jS[0]*100).toFixed(0)+"%）",false]);
+  if(tS&&tS[0]>0)kv.push(["練馬師季績",tS[0]+" 戰 "+tS[1]+" 冠（"+(tS[1]/tS[0]*100).toFixed(0)+"%）",false]);
   h+='<section class="hs-sec"><h3>晨操・試閘・獸醫・配備</h3><dl class="hs-kv">'
     +kv.map(function(it){return '<dt>'+it[0]+'</dt><dd'+(it[2]?' class="bad"':'')+'>'+it[1]+'</dd>';}).join("")
     +'</dl></section>';
@@ -3699,10 +3723,11 @@ function renderSheet(keepScroll){
   var m=MODEL[state.raceNo];
   var list=(isProEvalActive(state.raceNo)&&m.byPro)?m.byPro:m.byModel;
   SHEET.order=list.map(function(r){return r.no;});
+  var i=SHEET.order.indexOf(SHEET.no);
+  if(i<0){closeHorseSheet(true);return;}
   var st=body.scrollTop;
   body.innerHTML=horseSheetHtml(state.raceNo,SHEET.no);
   if(keepScroll)body.scrollTop=st;else body.scrollTop=0;
-  var i=SHEET.order.indexOf(SHEET.no);
   document.getElementById("sheetPrev").disabled=i<=0;
   document.getElementById("sheetNext").disabled=i<0||i>=SHEET.order.length-1;
   document.getElementById("sheetTitle").textContent="第 "+state.raceNo+" 場 · 排名第 "+(i+1)+" 位";
@@ -3745,6 +3770,7 @@ function stepHorseSheet(dir){
   document.getElementById("sheetCmp").addEventListener("click",function(){
     var no=SHEET.no,m=MODEL[state.raceNo];
     var list=(isProEvalActive(state.raceNo)&&m.byPro)?m.byPro:m.byModel;
+    if(!list||list.length<2)return;
     var a=state.cmpA||list[0].no;
     if(a===no)a=(list[0].no===no?list[1].no:list[0].no);
     state.cmpA=a;state.cmpB=no;state.tab="focus";
