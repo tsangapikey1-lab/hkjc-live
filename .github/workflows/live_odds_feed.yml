@@ -6,17 +6,17 @@ on:
     # Exits in ~2s on non-race days or once all races finish.
     # Sat & Sun day racing (11:52-18:52 HKT)
     - cron: '2,12,22,32,42,52 3-10 * * 0,6'
-    # Wednesday Happy Valley night racing (18:22-23:52 HKT)
-    - cron: '2,12,22,32,42,52 10-15 * * 3'
-    # Mon/Tue/Thu/Fri holiday & special meetings (11:52-23:52 HKT; exits in 2s on non-race days)
+    # Wednesday Happy Valley night racing (17:02-23:52 HKT; covers R1 18:40 T-1m lock)
+    - cron: '2,12,22,32,42,52 9-15 * * 3'
+    # Mon/Tue/Thu/Fri holiday & special meetings (11:02-23:52 HKT; exits in 2s on non-race days)
     - cron: '2,12,22,32,42,52 3-15 * * 1,2,4,5'
 
   workflow_dispatch:
     inputs:
       duration_sec:
-        description: 'Polling duration in seconds (default 510; use 1 for single quick sync)'
+        description: 'Polling duration in seconds (default 555; use 1 for single quick sync)'
         type: string
-        default: '510'
+        default: '555'
       date:
         description: 'Optional override race date (YYYY-MM-DD)'
         type: string
@@ -58,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           ARGS=(--branch live-odds --interval-sec 45)
-          DUR="${INPUT_DURATION:-510}"
+          DUR="${INPUT_DURATION:-555}"
           ARGS+=(--duration-sec "$DUR")
           if [ -n "${INPUT_DATE:-}" ]; then
             ARGS+=(--date "$INPUT_DATE")

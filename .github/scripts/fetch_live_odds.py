@@ -249,34 +249,173 @@ def fetch_hkjc_race_dividends(
     return parse_hkjc_dividends_html(html_doc)
 
 
-def _fetch_pm_win_odds(race_date: str, venue: str, race_no: int) -> tuple[dict[str, float], str, str]:
+IN_PLAY_OR_POST_STATUSES = DONE_STATUSES | {
+    "CLOSED",
+    "RUNNING",
+    "INTERIM",
+    "PROVISIONAL",
+    "AUTHORIZED",
+    "VOID",
+    "STOP_SELL",
+}
+
+
+def _meeting_matches_date_venue(meeting: dict[str, Any], target_date: str, venue: str) -> bool:
+    """Verify HKJC CARD_QUERY response actually belongs to target_date + venue.
+
+    On non-race days HKJC GraphQL may return the most recent meeting; runner IDs
+    are prefixed with `<YYYYMMDD><VENUE>` (e.g. `20270101ST01H436`).
+    """
+    prefix = f"{target_date.replace('-', '')}{venue.upper()}"
+    for ra in meeting.get("races") or []:
+        for ru in ra.get("runners") or []:
+            rid = str(ru.get("id") or "").strip().upper()
+            if rid:
+                return rid.startswith(prefix)
+    return False
+
+
+def _load_local_post_times(
+    target_date: str,
+    venue: str,
+    repo_root: Path | None = None,
+) -> dict[int, str]:
+    """Extract scheduled race post times (`YYYY-MM-DDTHH:MM:00+08:00`) from local index.html."""
+    root = repo_root if repo_root is not None else Path(__file__).resolve().parents[2]
+    out: dict[int, str] = {}
+    for fname in ("index.html", "web.html"):
+        fpath = root / fname
+        if not fpath.exists():
+            continue
+        try:
+            doc = fpath.read_text(encoding="utf-8", errors="replace")
+            m_meta = re.search(r"var\s+MEETING_META\s*=\s*(\{.*?\});", doc)
+            if not m_meta:
+                continue
+            meta = json.loads(m_meta.group(1))
+            if str(meta.get("date") or "")[:10] != target_date:
+                continue
+            if str(meta.get("venue") or "").upper() != venue.upper():
+                continue
+            m_races = re.search(r"var\s+RACES\s*=\s*(\[.*?\]);\n", doc)
+            if not m_races:
+                continue
+            for ra in json.loads(m_races.group(1)):
+                rno = _safe_int(ra.get("raceNo"))
+                pt = str(ra.get("postTime") or "").strip()
+                if rno and re.match(r"^\d{1,2}:\d{2}$", pt):
+                    hh, mm = pt.split(":")
+                    out[rno] = f"{target_date}T{int(hh):02d}:{int(mm):02d}:00+08:00"
+            if out:
+                return out
+        except Exception:
+            continue
+    return out
+
+
+def _compute_mtp(post_iso: str, now_hkt: datetime) -> float | None:
+    if not post_iso:
+        return None
+    try:
+        pt = datetime.fromisoformat(post_iso.replace("Z", "+00:00"))
+        if pt.tzinfo is None:
+            pt = pt.replace(tzinfo=HKT)
+        return round((pt.astimezone(HKT) - now_hkt.astimezone(HKT)).total_seconds() / 60.0, 2)
+    except ValueError:
+        return None
+
+
+def update_pre_off_entry(
+    existing: dict[str, Any] | None,
+    *,
+    declared_nos: list[int],
+    odds: dict[str, float],
+    r_status: str,
+    pool_status: str,
+    sell_status: str,
+    has_winner: bool,
+    post_iso: str,
+    last_upd: str,
+    now_hkt: datetime,
+) -> dict[str, Any] | None:
+    """Maintain a race's pre-off ~1-minute WIN odds snapshot and lock before jump.
+
+    Updates continuously on every 45s poll ONLY while:
+      - The race has not jumped/finished (`r_status` & `pool_status` active, no winner),
+      - HKJC WIN pool is actively accepting bets (`sell_status == 'START_SELL'`),
+      - Current time is at least 5s (`0.08` min) before scheduled post time (when known),
+      - Every declared active runner has valid WIN odds > 1.0.
+    The moment any cutoff is reached (`< 5s` to post or `STOP_SELL` / `CLOSED`),
+    the last valid pre-off snapshot is permanently marked `locked: True`.
+    """
+    already_locked = bool(existing and existing.get("locked"))
+    mtp_val = _compute_mtp(post_iso, now_hkt) if post_iso else None
+    before_cutoff = (mtp_val is None) or (mtp_val >= 0.08)
+    is_pre_race = (not has_winner) and (r_status.upper() not in IN_PLAY_OR_POST_STATUSES)
+    is_selling = (sell_status.upper() == "START_SELL") and (
+        pool_status.upper() not in IN_PLAY_OR_POST_STATUSES
+    )
+    complete_field = bool(declared_nos) and all(
+        str(h) in odds and float(odds[str(h)]) > 1.0 for h in declared_nos
+    )
+
+    if (not already_locked) and is_pre_race and is_selling and before_cutoff and complete_field:
+        clean_odds = {str(h): round(float(odds[str(h)]), 2) for h in sorted(declared_nos)}
+        body = {
+            "odds": clean_odds,
+            "captured_at_hkt": now_hkt.isoformat(timespec="seconds"),
+            "captured_hhmm": now_hkt.strftime("%H:%M"),
+            "captured_hhmmss": now_hkt.strftime("%H:%M:%S"),
+            "pool_update_hkt": last_upd or "",
+            "post_time_hkt": post_iso or "",
+            "minutes_before_post": mtp_val,
+            "sell_status": sell_status.upper(),
+        }
+        digest = hashlib.sha256(
+            json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        return {**body, "locked": False, "sha256": digest}
+
+    if existing:
+        if (not before_cutoff) or (not is_selling) or (not is_pre_race):
+            if not existing.get("locked"):
+                return {**existing, "locked": True}
+        return existing
+    return None
+
+
+def _fetch_pm_win_odds(race_date: str, venue: str, race_no: int) -> tuple[dict[str, float], str, str, str]:
     resp = _gql_post(
         ODDS_QUERY,
         {"date": race_date, "venueCode": venue, "oddsTypes": ["WIN", "PLA"], "raceNo": race_no},
     )
     meetings = (resp.get("data") or {}).get("raceMeetings") or []
     if not meetings:
-        return {}, "", ""
+        return {}, "", "", ""
     win_map: dict[str, float] = {}
     last_upd = ""
     pool_status = ""
+    sell_status = ""
     for pool in meetings[0].get("pmPools") or []:
         if str(pool.get("oddsType") or "").upper() != "WIN":
             continue
         pool_status = str(pool.get("status") or "")
+        sell_status = str(pool.get("sellStatus") or "")
         last_upd = str(pool.get("lastUpdateTime") or "")
         for node in pool.get("oddsNodes") or []:
             hno = _parse_comb_horse_no(node.get("combString"))
             val = _safe_float(node.get("oddsValue"))
             if hno is not None and val is not None:
                 win_map[str(hno)] = val
-    return win_map, last_upd, pool_status
+    return win_map, last_upd, pool_status, sell_status
 
 
 def fetch_today_snapshot(
     target_date: str,
     venue_hint: str = "",
     dividends_cache: dict[int, list[dict[str, str]]] | None = None,
+    pre_off_cache: dict[int, dict[str, Any]] | None = None,
+    post_times_cache: dict[int, str] | None = None,
 ) -> dict[str, Any] | None:
     venues = [venue_hint.upper()] if venue_hint.upper() in ("ST", "HV") else ["ST", "HV"]
     chosen_venue = ""
@@ -288,7 +427,7 @@ def fetch_today_snapshot(
             print(f"[warn] CARD_QUERY {target_date} {v} failed: {exc}", file=sys.stderr)
             continue
         meetings = (resp.get("data") or {}).get("raceMeetings") or []
-        if meetings and (meetings[0].get("races") or []):
+        if meetings and (meetings[0].get("races") or []) and _meeting_matches_date_venue(meetings[0], target_date, v):
             chosen_venue = v
             chosen_meeting = meetings[0]
             break
@@ -298,11 +437,21 @@ def fetch_today_snapshot(
 
     if dividends_cache is None:
         dividends_cache = {}
+    if pre_off_cache is None:
+        pre_off_cache = {}
+    if post_times_cache is None:
+        post_times_cache = {}
+
+    local_pts = _load_local_post_times(target_date, chosen_venue)
+    for rk, pt_iso in local_pts.items():
+        post_times_cache.setdefault(rk, pt_iso)
 
     now_hkt = datetime.now(HKT)
     m_status = str(chosen_meeting.get("status") or "").upper()
     cur_race = _safe_int(chosen_meeting.get("currentNumberOfRace"))
     races_payload: dict[str, Any] = {}
+    declared_by_race: dict[int, list[int]] = {}
+    has_winner_by_race: dict[int, bool] = {}
     active_races: list[int] = []
     finished_races: list[int] = []
 
@@ -313,16 +462,18 @@ def fetch_today_snapshot(
         r_status = str(ra.get("status") or "").upper()
         odds: dict[str, float] = {}
         scratched: list[int] = []
+        declared_nos: list[int] = []
         placings: list[dict[str, Any]] = []
         for ru in ra.get("runners") or []:
             hno = _safe_int(ru.get("no"))
             if not hno:
                 continue
             st = str(ru.get("status") or "")
-            if any(tok in st.lower() for tok in ("scratch", "withdraw", "standby")):
+            if any(tok in st.lower() for tok in ("scratch", "withdraw", "standby", "reserve")):
                 if any(tok in st.lower() for tok in ("scratch", "withdraw")):
                     scratched.append(hno)
                 continue
+            declared_nos.append(hno)
             w = _safe_float(ru.get("winOdds"))
             if w is not None:
                 odds[str(hno)] = w
@@ -339,8 +490,10 @@ def fetch_today_snapshot(
                     entry["dh"] = True
                 placings.append(entry)
 
+        declared_by_race[rno] = sorted(declared_nos)
         placings.sort(key=lambda x: (int(x["pos"]), int(x["no"])))
         has_winner = any(int(x["pos"]) == 1 for x in placings)
+        has_winner_by_race[rno] = has_winner
         top4 = [x for x in placings if int(x["pos"]) <= 4] or placings[:4]
 
         if r_status not in DONE_STATUSES:
@@ -350,24 +503,49 @@ def fetch_today_snapshot(
             "odds": odds,
             "scratched": sorted(scratched),
         }
+        if post_times_cache.get(rno):
+            race_entry["post_time_hkt"] = post_times_cache[rno]
         if has_winner and (r_status in RESULT_STATUSES or len(top4) >= 3):
             race_entry["top4"] = top4
             finished_races.append(rno)
         races_payload[str(rno)] = race_entry
 
-    # Overlay freshest WIN pool odds for all non-finished races
+    # Overlay freshest WIN pool odds for all non-finished races & maintain T-1m pre_off lock
+    pool_meta_by_race: dict[int, tuple[str, str, str]] = {}
     for rno in sorted(active_races):
         try:
-            pm_odds, last_upd, pool_st = _fetch_pm_win_odds(target_date, chosen_venue, rno)
+            pm_odds, last_upd, pool_st, sell_st = _fetch_pm_win_odds(target_date, chosen_venue, rno)
             if pm_odds:
                 races_payload[str(rno)]["odds"].update(pm_odds)
             if last_upd:
                 races_payload[str(rno)]["last_update"] = last_upd
             if pool_st:
                 races_payload[str(rno)]["pool_status"] = pool_st
+            if sell_st:
+                races_payload[str(rno)]["sell_status"] = sell_st
+            pool_meta_by_race[rno] = (last_upd, pool_st, sell_st)
         except Exception as exc:
             print(f"[warn] ODDS_QUERY R{rno} failed: {exc}", file=sys.stderr)
         time.sleep(0.12)
+
+    for rno_str, r_entry in races_payload.items():
+        rno = int(rno_str)
+        last_upd, pool_st, sell_st = pool_meta_by_race.get(rno, ("", "", "STOP_SELL"))
+        updated_po = update_pre_off_entry(
+            pre_off_cache.get(rno),
+            declared_nos=declared_by_race.get(rno, []),
+            odds=r_entry["odds"],
+            r_status=r_entry["status"],
+            pool_status=pool_st,
+            sell_status=sell_st,
+            has_winner=has_winner_by_race.get(rno, False),
+            post_iso=post_times_cache.get(rno, ""),
+            last_upd=last_upd,
+            now_hkt=now_hkt,
+        )
+        if updated_po:
+            pre_off_cache[rno] = updated_po
+            r_entry["pre_off"] = updated_po
 
     # Populate official single-race dividends for finished races (cached after first fetch)
     for rno in sorted(finished_races):
@@ -385,7 +563,7 @@ def fetch_today_snapshot(
         time.sleep(0.12)
 
     return {
-        "schema": "hkjc_live_odds_v2",
+        "schema": "hkjc_live_odds_v3",
         "date": target_date,
         "venue": chosen_venue,
         "meeting_status": m_status,
@@ -457,7 +635,7 @@ def main() -> int:
     parser.add_argument("--date", default="", help="Override HKT race date YYYY-MM-DD")
     parser.add_argument("--venue", default="", help="Optional venue hint ST/HV")
     parser.add_argument("--branch", default="live-odds", help="Target orphan branch")
-    parser.add_argument("--duration-sec", type=int, default=510, help="Max polling window in seconds")
+    parser.add_argument("--duration-sec", type=int, default=555, help="Max polling window in seconds")
     parser.add_argument("--interval-sec", type=int, default=45, help="Seconds between polls")
     parser.add_argument("--force-first", action="store_true", help="Always push first valid snapshot")
     parser.add_argument("--dry-run", action="store_true", help="Fetch once without pushing")
@@ -470,10 +648,19 @@ def main() -> int:
     start_mono = time.monotonic()
     remote = _read_remote_snapshot(repo, args.branch)
     dividends_cache: dict[int, list[dict[str, str]]] = {}
+    pre_off_cache: dict[int, dict[str, Any]] = {}
+    post_times_cache: dict[int, str] = {}
     if remote and remote.get("date") == target_date and isinstance(remote.get("races"), dict):
         for rk, rv in remote["races"].items():
-            if rk.isdigit() and isinstance(rv, dict) and rv.get("dividends"):
-                dividends_cache[int(rk)] = list(rv["dividends"])
+            if not rk.isdigit() or not isinstance(rv, dict):
+                continue
+            rno_i = int(rk)
+            if rv.get("dividends"):
+                dividends_cache[rno_i] = list(rv["dividends"])
+            if isinstance(rv.get("pre_off"), dict) and rv["pre_off"].get("odds"):
+                pre_off_cache[rno_i] = dict(rv["pre_off"])
+            if rv.get("post_time_hkt"):
+                post_times_cache[rno_i] = str(rv["post_time_hkt"])
 
     last_fp = "" if args.force_first else (_content_fingerprint(remote) if remote else "")
     pushes = 0
@@ -481,7 +668,13 @@ def main() -> int:
 
     while True:
         cycles += 1
-        snap = fetch_today_snapshot(target_date, venue_hint=args.venue, dividends_cache=dividends_cache)
+        snap = fetch_today_snapshot(
+            target_date,
+            venue_hint=args.venue,
+            dividends_cache=dividends_cache,
+            pre_off_cache=pre_off_cache,
+            post_times_cache=post_times_cache,
+        )
         if not snap:
             print(json.dumps({"status": "no_meeting_today", "date": target_date}, ensure_ascii=False))
             return 0
@@ -497,6 +690,8 @@ def main() -> int:
                 "active_races": snap["active_races"],
                 "finished_races": snap["finished_races"],
                 "dividends_loaded": sorted(dividends_cache.keys()),
+                "pre_off_locked": sorted(k for k, v in pre_off_cache.items() if v.get("locked")),
+                "post_times_loaded": sorted(post_times_cache.keys()),
                 "sample_finished": snap["races"].get(str(snap["finished_races"][-1])) if snap["finished_races"] else None,
                 "updated_hhmmss": snap["updated_hhmmss"],
             }, ensure_ascii=False))
