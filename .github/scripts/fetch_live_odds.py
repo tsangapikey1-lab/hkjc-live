@@ -130,6 +130,29 @@ ODDS_QUERY = (
     "}"
 )
 
+SUMMARY_QUERY = (
+    "\nquery rw_Summary ($dates: [String!]) {\n"
+    "  commonMeetings(dates: $dates, venueCodes: [\"ST\", \"HV\", \"S1\", \"S2\", \"S3\", \"S4\", \"S5\", \"S6\", \"S7\", \"S8\", \"S9\"]) {\n"
+    "    date\n    venueCode\n    startTime\n    totalNumberOfRace\n\n"
+    "    pmPools(oddsTypes: [WIN,PLA,QIN,QPL,CWA,CWB,CWC,IWN,FCT,TCE,TRI,FF,QTT,DBL,TBL,DT,TT,SixUP]) {\n"
+    "      id\n      jackpot\n      leg {\n        number\n        races\n      }\n"
+    "      dividends {\n        winComb\n        type\n        seq\n        partialUnit\n        guarantee\n        div\n        partial\n        status\n      }\n"
+    "      oddsType\n      hasCombs\n      estimatedDividend\n      comingleStatus\n      rebateRate\n      sellStatus\n      mergedPoolId\n      futureJackpot {\n        venCode\n        meetingDate\n        meetingID\n        firstLegRaceNo\n        mergedBetType\n        poolOrder\n        includeResFund\n        jackpot\n      }\n    }\n    isActive\n    jkSuspensions {\n      commencedOn\n      desc {\n        code\n        english\n        chinese\n      }\n      jockeyId\n      jockeyNms {\n        chinese\n        code\n        english\n      }\n      resumedOn\n      spsnTyp\n    }\n    foPools {\n      oddsType\n      oddsTypeDes {\n        chinese\n        english\n      }\n      instNo\n    }\n    stewards {\n      name_ch\n      name_en\n      role {\n        english\n        chinese\n        code\n      }\n      sequenceNumber\n    }\n    venueDes {\n      chinese\n      english\n      code\n    }\n    country {\n      namech\n      nameen\n      seq\n    }\n    penetrometerReadings {\n      reading\n      readingTime\n    }\n    hammerReadings {\n      readingTime\n      reading\n    }\n    meetingTrack_ch\n    meetingTrack_en\n    meetingType\n    meetingTrackCode\n    status\n    isSeasonLastMeeting\n    course {\n      chinese\n      code\n      english\n    }\n    races {\n      no\n      raceCourse {\n        code\n        displayCode\n        description_en\n        description_ch\n      }\n      raceTrack {\n        code\n        description_en\n        description_ch\n      }\n      go_ch\n      go_en\n      goCode\n      venueCode\n    }\n  }\n}\n"
+)
+
+WEATHER_QUERY = (
+    "\nquery Weather {\n  weather {\n    racecourse\n    sectional {\n      location\n      date\n      time\n"
+    "      avgCorrectedWindDirection\n      avgCorrectedWindSpeed\n      correctedGustDirection\n      correctedGustSpeed\n"
+    "      gpsPosition\n      supplyVoltage\n      status\n      isValid\n    }\n    weatherStation {\n      location\n"
+    "      date\n      time\n      avgCorrectedWindDirection\n      avgCorrectedWindSpeed\n      correctedGustDirection\n      correctedGustSpeed\n"
+    "      gpsPosition\n      supplyVoltage\n      relativeHumidity\n      temperature\n"
+    "      solarRadiation\n      sunshineHour\n      pressure\n      correctedGustSpeedDailyMax\n"
+    "      relativeHumidityDailyMax\n      relativeHumidityDailyMin\n      temperatureDailyMax\n      temperatureDailyMin\n"
+    "      rainFallPrecipitation1Min\n      rainFallPrecipitation10Min\n      rainPrecipitationDailyTotal\n"
+    "      soilVolumeticWaterContent\n      soilMoistureLoss1Min\n      soilMoistureLossDailyTotal\n      soilMoistureLoss24H\n"
+    "      status\n      isValid\n    }\n  }\n}\n\n  "
+)
+
 DONE_STATUSES = {"FINAL", "PAY", "PAYOUT", "RESULT", "CLOSED", "COMPLETED", "ABANDONED"}
 RESULT_STATUSES = {"FINAL", "PAY", "PAYOUT", "RESULT", "CLOSED", "COMPLETED"}
 SINGLE_RACE_POOLS = {
@@ -180,9 +203,14 @@ def _decode_http_bytes(raw: bytes, enc: str) -> str:
     return raw.decode("utf-8", errors="replace")
 
 
-def _gql_post(query: str, variables: dict[str, Any], timeout: int = 20) -> dict[str, Any]:
+def _gql_post(
+    query: str,
+    variables: dict[str, Any] | None,
+    timeout: int = 20,
+    operation_name: str = "racing",
+) -> dict[str, Any]:
     body = json.dumps({
-        "operationName": "racing",
+        "operationName": operation_name,
         "variables": variables,
         "query": query,
     }).encode("utf-8")
@@ -192,6 +220,79 @@ def _gql_post(query: str, variables: dict[str, Any], timeout: int = 20) -> dict[
     with urllib_request.urlopen(req, timeout=timeout) as resp:
         txt = _decode_http_bytes(resp.read(), resp.headers.get("Content-Encoding") or "")
         return json.loads(txt)
+
+
+def _fetch_live_track_status(
+    target_date: str,
+    venue: str,
+    include_weather: bool = True,
+) -> dict[str, Any]:
+    """Fetch live per-race official going, penetrometer, Clegg hammer, and on-track rainfall."""
+    venue_u = venue.upper()
+    out: dict[str, Any] = {
+        "penetrometer": "",
+        "penetrometer_time": "",
+        "hammer": "",
+        "hammer_time": "",
+        "going_by_race": {},
+        "weather": None,
+    }
+    try:
+        sm = _gql_post(SUMMARY_QUERY, {"dates": [target_date]}, timeout=10, operation_name="rw_Summary")
+        for m in (sm.get("data") or {}).get("commonMeetings") or []:
+            if str(m.get("venueCode") or "").upper() != venue_u:
+                continue
+            pens = [p for p in (m.get("penetrometerReadings") or []) if p and str(p.get("reading") or "").strip()]
+            if pens:
+                pens.sort(key=lambda p: str(p.get("readingTime") or ""), reverse=True)
+                out["penetrometer"] = str(pens[0]["reading"]).strip()
+                m_hm = re.search(r"T(\d{2}:\d{2})", str(pens[0].get("readingTime") or ""))
+                out["penetrometer_time"] = m_hm.group(1) if m_hm else ""
+            hams = [h for h in (m.get("hammerReadings") or []) if h and str(h.get("reading") or "").strip()]
+            if hams:
+                hams.sort(key=lambda h: str(h.get("readingTime") or ""), reverse=True)
+                out["hammer"] = str(hams[0]["reading"]).strip()
+                m_hm = re.search(r"T(\d{2}:\d{2})", str(hams[0].get("readingTime") or ""))
+                out["hammer_time"] = m_hm.group(1) if m_hm else ""
+            g_map: dict[str, str] = {}
+            for ra in m.get("races") or []:
+                rno = _safe_int(ra.get("no"))
+                go_ch = str(ra.get("go_ch") or "").strip()
+                if rno and go_ch:
+                    g_map[str(rno)] = go_ch
+            out["going_by_race"] = g_map
+            break
+    except Exception:
+        pass
+
+    if include_weather:
+        try:
+            w = _gql_post(WEATHER_QUERY, None, timeout=8, operation_name="Weather")
+            for rc in (w.get("data") or {}).get("weather") or []:
+                if str(rc.get("racecourse") or "").upper() != venue_u:
+                    continue
+                ws = rc.get("weatherStation") or {}
+                if isinstance(ws, list):
+                    ws = ws[0] if ws else {}
+                if isinstance(ws, dict) and ws:
+                    def _f1(v: Any) -> float | None:
+                        try:
+                            return round(float(v), 1)
+                        except (TypeError, ValueError):
+                            return None
+                    out["weather"] = {
+                        "time": str(ws.get("time") or "")[:5],
+                        "temp_c": _f1(ws.get("temperature")),
+                        "humidity_pct": _f1(ws.get("relativeHumidity")),
+                        "rain_10m_mm": _f1(ws.get("rainFallPrecipitation10Min")),
+                        "rain_daily_mm": _f1(ws.get("rainPrecipitationDailyTotal")),
+                        "soil_moisture_pct": _f1(ws.get("soilVolumeticWaterContent")),
+                        "wind_kph": _f1(ws.get("avgCorrectedWindSpeed")),
+                    }
+                break
+        except Exception:
+            pass
+    return out
 
 
 def parse_hkjc_dividends_html(html_doc: str) -> list[dict[str, str]]:
@@ -445,6 +546,8 @@ def fetch_today_snapshot(
     dividends_cache: dict[int, list[dict[str, str]]] | None = None,
     pre_off_cache: dict[int, dict[str, Any]] | None = None,
     post_times_cache: dict[int, str] | None = None,
+    going_cache: dict[int, str] | None = None,
+    track_cache: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
     venues = [venue_hint.upper()] if venue_hint.upper() in ("ST", "HV") else ["ST", "HV"]
     chosen_venue = ""
@@ -470,6 +573,10 @@ def fetch_today_snapshot(
         pre_off_cache = {}
     if post_times_cache is None:
         post_times_cache = {}
+    if going_cache is None:
+        going_cache = {}
+    if track_cache is None:
+        track_cache = {}
 
     local_pts = _load_local_post_times(target_date, chosen_venue)
     for rk, pt_iso in local_pts.items():
@@ -597,7 +704,33 @@ def fetch_today_snapshot(
             print(f"[warn] DIVIDENDS R{rno} failed: {exc}", file=sys.stderr)
         time.sleep(0.12)
 
-    return {
+    # Fetch live per-race official going, penetrometer, Clegg hammer & on-track rainfall (when races active)
+    track_live = _fetch_live_track_status(
+        target_date,
+        chosen_venue,
+        include_weather=bool(active_races),
+    )
+    live_going_map = track_live.get("going_by_race") or {}
+    for rk_g, gv in live_going_map.items():
+        if rk_g.isdigit() and gv:
+            going_cache[int(rk_g)] = gv
+    for rk_g in races_payload:
+        if rk_g.isdigit() and going_cache.get(int(rk_g)):
+            races_payload[rk_g]["going"] = going_cache[int(rk_g)]
+
+    if track_live.get("penetrometer"):
+        track_cache["penetrometer"] = track_live["penetrometer"]
+        if track_live.get("penetrometer_time"):
+            track_cache["penetrometer_time"] = track_live["penetrometer_time"]
+    if track_live.get("hammer"):
+        track_cache["hammer"] = track_live["hammer"]
+        if track_live.get("hammer_time"):
+            track_cache["hammer_time"] = track_live["hammer_time"]
+    if track_live.get("weather"):
+        track_cache["weather"] = track_live["weather"]
+    track_payload = dict(track_cache)
+
+    snap_out: dict[str, Any] = {
         "schema": "hkjc_live_odds_v3",
         "date": target_date,
         "venue": chosen_venue,
@@ -610,14 +743,24 @@ def fetch_today_snapshot(
         "source": "HKJC",
         "races": races_payload,
     }
+    if track_payload:
+        snap_out["track"] = track_payload
+    return snap_out
 
 
 def _content_fingerprint(payload: dict[str, Any]) -> str:
+    trk = payload.get("track") or {}
+    w = trk.get("weather") or {}
+    rain10 = float(w.get("rain_10m_mm") or 0.0) if isinstance(w, dict) else 0.0
+    rain_day = float(w.get("rain_daily_mm") or 0.0) if isinstance(w, dict) else 0.0
     stable = {
         "date": payload.get("date"),
         "venue": payload.get("venue"),
         "meeting_status": payload.get("meeting_status"),
         "current_race": payload.get("current_race"),
+        "penetrometer": trk.get("penetrometer") or "",
+        "hammer": trk.get("hammer") or "",
+        "rain_flag": (rain10 >= 0.5, int(rain_day)),
         "races": payload.get("races"),
     }
     raw = json.dumps(stable, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
@@ -685,7 +828,11 @@ def main() -> int:
     dividends_cache: dict[int, list[dict[str, str]]] = {}
     pre_off_cache: dict[int, dict[str, Any]] = {}
     post_times_cache: dict[int, str] = {}
+    going_cache: dict[int, str] = {}
+    track_cache: dict[str, Any] = {}
     if remote and remote.get("date") == target_date and isinstance(remote.get("races"), dict):
+        if isinstance(remote.get("track"), dict):
+            track_cache = dict(remote["track"])
         for rk, rv in remote["races"].items():
             if not rk.isdigit() or not isinstance(rv, dict):
                 continue
@@ -696,6 +843,8 @@ def main() -> int:
                 pre_off_cache[rno_i] = dict(rv["pre_off"])
             if rv.get("post_time_hkt"):
                 post_times_cache[rno_i] = str(rv["post_time_hkt"])
+            if rv.get("going"):
+                going_cache[rno_i] = str(rv["going"])
 
     last_fp = "" if args.force_first else (_content_fingerprint(remote) if remote else "")
     pushes = 0
@@ -709,6 +858,8 @@ def main() -> int:
             dividends_cache=dividends_cache,
             pre_off_cache=pre_off_cache,
             post_times_cache=post_times_cache,
+            going_cache=going_cache,
+            track_cache=track_cache,
         )
         if not snap:
             print(json.dumps({"status": "no_meeting_today", "date": target_date}, ensure_ascii=False))
